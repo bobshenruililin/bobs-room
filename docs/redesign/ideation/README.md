@@ -1,5 +1,7 @@
 # Bob’s Room 2.0 · ideation, round 1
 
+> **Superseded as the lead direction by [Round 2 · The Table](round-2-the-table.md).** Round 1 stays as the record: the photo analysis (§1–2) still applies, and the poster taught us what to avoid.
+
 **Status, 30 November 2026.** Exploration only. Nothing here is production art and nothing is wired into the site. This is the creative discussion for Bob to react to before any brief goes to Codex.
 
 Contents: [the rule we learned the hard way](#0--the-rule) · [what the photos say](#1--what-the-photos-say) · [shortlist](#2--shortlist-by-job) · [concepts](#3--concepts) · [storyboards](#4--storyboards) · [references](#5--references) · [Higgsfield, honestly](#6--higgsfield-honestly) · [the work](#7--the-work-curated) · [decisions for Bob](#8--decisions-for-bob)

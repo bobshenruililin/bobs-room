@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob · the table</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--table:#e9e3d6;--ink:#1d1a17;--soft:#6f675c}
+:root.night{--table:#24201b;--ink:#efe7d8;--soft:#a59a88}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--table);color:var(--ink);font-family:Newsreader,serif;overflow:hidden;transition:background 1.2s}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* window light falling across the table */
+body:after{content:"";position:fixed;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,244,220,.5) 42%,transparent 56%,transparent 60%,rgba(255,244,220,.35) 70%,transparent 82%);mix-blend-mode:soft-light}
+.night body:after{background:radial-gradient(circle at 78% 30%,rgba(255,190,110,.35),transparent 45%)}
+header{position:fixed;left:44px;top:38px;z-index:50;max-width:430px}
+header h1{font-weight:400;font-size:44px;letter-spacing:-.01em}
+header p{font-size:20px;color:var(--soft);margin-top:6px;line-height:1.35}
+header p i{color:var(--ink)}
+.hint{position:fixed;left:44px;bottom:34px;font:12px 'JetBrains Mono';color:var(--soft);letter-spacing:.08em;z-index:50}
+nav{position:fixed;right:40px;top:40px;display:flex;gap:22px;font:13px 'JetBrains Mono';z-index:50}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor}
+.print{position:absolute;background:#fbf8f1;padding:9px 9px 30px;box-shadow:0 1px 1px rgba(0,0,0,.18),0 6px 14px rgba(40,30,20,.18);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer}
+.print img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(.97)}
+.print figcaption{position:absolute;left:10px;bottom:7px;font:10.5px 'JetBrains Mono';color:#7d7468;letter-spacing:.04em}
+.print.back{background:#efe9dc}
+.print.back img{opacity:0}
+.print.back figcaption{left:50%;bottom:50%;transform:translate(-50%,50%);font:italic 15px Newsreader;color:#8a8070;white-space:nowrap}
+.print:hover,.print.lift{z-index:40;box-shadow:0 2px 2px rgba(0,0,0,.12),0 26px 40px rgba(40,30,20,.28)}
+@media (max-width:600px){header{left:20px;top:22px;right:20px}header h1{font-size:34px}header p{font-size:17px}nav{left:20px;right:20px;top:auto;bottom:22px;justify-content:space-between}.hint{display:none}}
+</style></head>
+<body>
+<header><h1>Bob Shen</h1><p>I study global health and build things for people: sites, games and tools. <i>Pick up a photo.</i></p></header>
+<nav><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a><a href="#" id="nt">Night</a></nav>
+<div id="t"></div>
+<div class="hint">BOB’S PHOTOGRAPHS · 9 ON THE TABLE · 2 FACE DOWN</div>
+<script>
+const P=[
+ [40,'blue climbing frame'],[52,'heat & health'],[78,'night, Hong Kong'],[3,'answering a statue'],
+ [26,'the fridge'],[34,'darkroom'],[63,'between the doors'],[75,'after hours'],[41,'blue hour'],
+ [0,'Carryistic'],[0,'Eating Simulator']];
+const phone=innerWidth<=600, W=innerWidth, H=innerHeight;
+// deterministic scatter
+let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+const t=document.getElementById('t');
+P.forEach(([n,cap],i)=>{
+ const f=document.createElement('figure');f.className='print'+(n?'':' back');
+ const w=phone?150+r()*40:190+r()*70, h=w*(r()>.5?1.28:.78);
+ const cx=phone? 20+r()*(W-w-40) : W*.36+r()*(W*.6-w);
+ const cy=phone? H*.30+r()*(H*.55-h) : H*.12+r()*(H*.78-h);
+ const rot=(r()-.5)*24;
+ f.style.cssText=`left:${cx}px;top:${cy}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);z-index:${i+1}`;
+ f.onmouseenter=()=>f.style.transform=`rotate(${rot*.4}deg) translateY(-6px) scale(1.04)`;
+ f.onmouseleave=()=>f.style.transform=`rotate(${rot}deg)`;
+ f.innerHTML=(n?`<img src="frames/${String(n).padStart(2,'0')}.jpg" alt="">`:'<img alt="">')+`<figcaption>${n?String(n).padStart(2,'0')+' · ':''}${cap}</figcaption>`;
+ t.append(f);
+});
+document.getElementById('nt').onclick=e=>{e.preventDefault();document.documentElement.classList.toggle('night')};
+if(location.search.includes('night'))document.documentElement.classList.add('night');
+</script>
+</body></html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob’s Room · the building</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Abril+Fatface&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#efe6d4;--ink:#1d1a17;--ochre:#d9a23a;--red:#d9532c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9dfcb;overflow:hidden;font-family:Inter,sans-serif;display:grid;place-items:center}
+#wrap{width:1000px;height:1506px;position:relative;transform-origin:center}
+#bld{position:absolute;inset:0;background:url(world-building.webp) 0 0/1000px 1506px}
+.room{position:absolute;overflow:hidden;background-image:url(world-building.webp);background-size:1000px 1506px;cursor:pointer;
+ transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}
+.room:hover,.room.on{transform:translateY(-4px) scale(1.025);box-shadow:0 0 0 4px #fbf6ea,0 14px 26px rgba(30,20,10,.35);z-index:5}
+.pol{position:absolute;background:#fbf8f1;padding:6px 6px 18px;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .7s cubic-bezier(.25,1.4,.4,1),opacity .5s}
+.pol img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s}
+.fig{position:absolute;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .3s;
+ filter:drop-shadow(1.5px 0 0 #f6efe0) drop-shadow(-1.5px 0 0 #f6efe0) drop-shadow(0 1.5px 0 #f6efe0) drop-shadow(0 -1.5px 0 #f6efe0) drop-shadow(4px 5px 0 rgba(30,20,10,.28))}
+.fig.hidden{transform:scale(.2);opacity:0}
+.bubble{position:absolute;background:#fbf8f1;color:var(--ink);font:italic 500 17px/1.2 'Cormorant Garamond';padding:6px 11px;border-radius:14px;box-shadow:2px 3px 0 rgba(0,0,0,.25);white-space:nowrap;opacity:0;transform:translateY(6px);transition:all .25s;z-index:4;pointer-events:none}
+.bubble.show{opacity:1;transform:none}
+.tag{position:absolute;left:6px;bottom:6px;background:var(--ink);color:var(--cream);font:700 10px Inter;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;opacity:0;transition:opacity .2s;z-index:4}
+.room:hover .tag,.room.on .tag{opacity:1}
+/* code-only placeholder actions; MAGI-2 clips replace these */
+@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-28px) rotate(-4deg)}55%{transform:translateY(0) scaleY(.92)}70%{transform:translateY(-8px)}}
+@keyframes wobble{0%,100%{transform:none}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+@keyframes lift{0%,100%{transform:none}35%{transform:translateY(-14px) scaleY(1.06)}50%{transform:translateY(-14px) scaleY(1.06)}70%{transform:scaleY(.94)}}
+@keyframes slide{0%,100%{transform:none}40%{transform:translateX(26px) rotate(3deg)}70%{transform:translateX(-6px)}}
+@keyframes spin{0%{transform:none}60%{transform:rotateY(360deg) translateY(-10px)}100%{transform:rotateY(360deg)}}
+@keyframes strain{0%,100%{transform:none}10%,30%,50%,70%{transform:translateX(-3px) scaleX(1.04)}20%,40%,60%,80%{transform:translateX(3px) scaleX(1.06)}}
+@keyframes float{0%,100%{transform:none}50%{transform:translateY(-22px)}}
+.act-hop{animation:hop .9s} .act-wobble{animation:wobble .9s} .act-lift{animation:lift 1s} .act-slide{animation:slide .9s}
+.act-spin{animation:spin 1s} .act-strain{animation:strain 1s} .act-float{animation:float 1.6s}
+#title{position:absolute;left:0;right:0;top:1318px;text-align:center;color:var(--cream);z-index:6}
+#title .k{font:700 12px Inter;letter-spacing:.3em;color:var(--ochre)}
+#title .b{font:400 104px/1 'Abril Fatface';letter-spacing:.03em}
+#title .s{font:italic 500 22px 'Cormorant Garamond';color:#cbbfa9;margin-top:6px}
+#hint{position:absolute;left:0;right:0;top:1468px;text-align:center;font:500 12px Inter;letter-spacing:.14em;color:#8f8676;z-index:6;text-transform:uppercase}
+/* the transition: back into the photo, then the work */
+#lens{position:fixed;inset:0;z-index:50;pointer-events:none;background:#1d1a17;opacity:0;transition:opacity .3s}
+#lens.on{opacity:1;pointer-events:auto}
+#lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+#lens .card{position:absolute;left:5vw;bottom:6vh;background:var(--cream);color:var(--ink);padding:14px 20px;transform:skew(-4deg);box-shadow:6px 6px 0 var(--red);opacity:0;transition:opacity .4s .2s}
+#lens.done .card{opacity:1}
+#lens .card h3{font:400 34px 'Abril Fatface'}#lens .card p{font:500 13px/1.5 Inter;margin-top:4px}
+#lens button{position:absolute;right:4vw;top:4vh;font:700 13px Inter;letter-spacing:.1em;background:var(--cream);border:0;padding:10px 14px;cursor:pointer}
+</style></head><body>
+<div id="wrap"><div id="bld"></div>
+ <div id="title"><div class="k">A LIFE IN ROOMS</div><div class="b">BOB’S ROOM</div><div class="s">Tap someone. Tap again to go in.</div></div>
+ <div id="hint">Fourteen photographs · twelve rooms · one roof</div>
+</div>
+<div id="lens"><img id="lp"><img id="lw" style="opacity:0"><div class="card"><h3 id="lt"></h3><p id="ld"></p></div><button id="back">← BACK TO THE BUILDING</button></div>
+<script>
+const W=1000,H=1506;
+// rooms: [x0,y0,x1,y1] · figures: id, aspect, photo, centreX (room-local), height, flip, action, bubble, destination, credit line, capture
+const R=[
+ {r:[40,22,960,250],cast:[
+   {id:'p40b',a:.566,ph:'40',cx:700,h:185,act:'hop',say:'hi, I’m Bob.',to:'About Bob',cr:'Global health at HKU · builder of sites, games and tools'},
+   {id:'p19',a:.504,ph:'19',cx:380,h:150,top:36,act:'hop',say:'all work, this way →',to:'All work',cr:'Every project, one index'}]},
+ {r:[55,285,345,525],cast:[{id:'p03b',a:.597,ph:'03',cx:150,h:150,act:'wobble',say:'(the statue is not impressed)',to:'Side quest · answer the museum',cr:'Six statues, six answers'}]},
+ {r:[358,285,645,525],cast:[{id:'p34',a:.63,ph:'34',cx:120,h:200,act:'lift',say:'developing…',to:'Six Flights',cr:'Course films and a notebook · group project',cap:'sixflights'}]},
+ {r:[655,285,945,525],cast:[{id:'p26b',a:.447,ph:'26',cx:95,h:205,flip:1,act:'slide',say:'today’s special: one duck.',to:'Eating Simulator',cr:'A finished game · link to come'}]},
+ {r:[55,543,345,775],cast:[{id:'p63',a:.432,ph:'63',cx:150,h:190,act:'slide',say:'next stop: the other side.',to:'Crossing Lives',cr:'Research: Jamie Ko · interactive visualisation: Bob',cap:'crossing'}]},
+ {r:[358,543,645,775],cast:[{id:'p09',a:.352,ph:'09',cx:143,h:200,act:'spin',say:'I’d like to thank the fridge.',to:'Writing',cr:'City Literary Awards 2026'}]},
+ {r:[655,543,945,775],cast:[{id:'p54',a:1.524,ph:'54',cx:140,h:140,act:'strain',say:'holding it together.',to:'Asterwind',cr:'Leadership paper theatre · group project',cap:'asterwind'}]},
+ {r:[55,795,345,1022],cast:[{id:'p52',a:.348,ph:'52',cx:145,h:195,act:'lift',say:'it’s getting hot in here.',to:'Heat & Health',cr:'Laidlaw research · Hong Kong'}]},
+ {r:[358,795,645,1022],cast:[{id:'p67b',a:.337,ph:'67',cx:185,h:218,act:'wobble',say:'baa.',to:'Say hello',cr:'Email · CV · GitHub'}]},
+ {r:[655,795,945,1022],cast:[{id:'p15',a:1.225,ph:'15',cx:200,h:150,act:'slide',say:'do not disturb.',to:'Where I’ve been',cr:'Field notes and photographs'}]},
+ {r:[55,1040,345,1285],cast:[{id:'p21',a:.5,ph:'21',cx:145,h:205,act:'hop',say:'10K. heart full.',to:'Pocket Rain',cr:'GX Foundation drinking-water story'}]},
+ {r:[358,1040,645,1285],cast:[{id:'p76',a:.626,ph:'76',cx:110,h:210,act:'lift',say:'carry-istic.',to:'Carryistic',cr:'Designed & built by Bob · art & photography by Carry',cap:'carryistic'}]},
+ {r:[655,1040,945,1285],cast:[{id:'p85',a:.594,ph:'85',cx:110,h:180,act:'float',say:'ommm… the old room is downstairs.',to:'The safehouse · Bob’s Room V1',cr:'The original walkable pixel room'}]},
+];
+const wrap=document.getElementById('wrap');let s=5;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+R.forEach((room,i)=>{
+ const [x0,y0,x1,y1]=room.r,w=x1-x0,h=y1-y0;
+ const el=document.createElement('div');el.className='room';el.style.cssText=`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;background-position:${-x0}px ${-y0}px`;
+ wrap.append(el);room.el=el;room.step=0;
+ room.cast.forEach((c,j)=>{
+  const fw=c.h*c.a, left=c.cx-fw/2, top=c.top??(h-c.h-12);
+  const pw=Math.min(w*.62,150), ph=pw*1.2, rot=(rnd()-.5)*18;
+  const pol=document.createElement('div');pol.className='pol';pol.style.cssText=`width:${pw}px;height:${ph}px;left:${c.cx-pw/2}px;top:${h/2-ph/2}px;transform:translateY(${-h-ph}px) rotate(${rot*3}deg)`;
+  pol.innerHTML=`<img src="frames/${c.ph}.jpg">`;el.append(pol);c.pol=pol;c.rot=rot;
+  const f=document.createElement('img');f.className='fig hidden';f.src=`figures/${c.id}.webp`;f.style.cssText=`left:${left}px;top:${top}px;width:${fw}px`+(c.flip?';scale:-1 1':'');el.append(f);c.f=f;
+  const b=document.createElement('div');b.className='bubble';b.textContent=c.say;b.style.left=Math.max(6,Math.min(w-200,left-20))+'px';b.style.top=Math.max(6,top-34)+'px';el.append(b);c.b=b;
+ });
+ const tag=document.createElement('div');tag.className='tag';tag.textContent=room.cast[0].to;el.append(tag);
+ el.onclick=()=>tap(room);
+});
+function tap(room){const c=room.cast[room.cast.length>1&&room.step%2?1:0];
+ if(!room.armed){ // first tap: the action
+  R.forEach(o=>{o.armed=false;o.el.classList.remove('on');o.cast.forEach(k=>k.b.classList.remove('show'))});
+  room.armed=true;room.el.classList.add('on');c.f.classList.remove(...[...c.f.classList].filter(k=>k.startsWith('act-')));void c.f.offsetWidth;c.f.classList.add('act-'+c.act);c.b.classList.add('show');
+ } else { open(room,c); } }
+function open(room,c){const L=document.getElementById('lens'),lp=document.getElementById('lp'),lw=document.getElementById('lw');
+ lp.src=`frames/${c.ph}.jpg`;lp.style.opacity=1;lp.style.transform='scale(.35)';lw.style.opacity=0;
+ document.getElementById('lt').textContent=c.to;document.getElementById('ld').textContent=c.cr;
+ L.classList.add('on');L.classList.remove('done');requestAnimationFrame(()=>lp.style.transform='scale(1)');
+ setTimeout(()=>{if(c.cap){lw.src=`captures/${c.cap}.webp`;lw.style.objectFit='cover';lw.style.opacity=1;lp.style.opacity=0;}L.classList.add('done')},1100);}
+document.getElementById('back').onclick=()=>{const L=document.getElementById('lens');L.classList.remove('on','done');R.forEach(o=>o.armed=false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('back').click()});
+// entrance: photos drop into their rooms, then paper Bob replaces real Bob
+function intro(skip){let k=0;R.forEach(room=>room.cast.forEach(c=>{const d=skip?0:250+k*140;k++;
+ setTimeout(()=>{c.pol.style.transform=`rotate(${c.rot}deg)`},d);
+ setTimeout(()=>{c.pol.style.opacity=0;c.pol.style.transform=`rotate(${c.rot}deg) scale(.85) translateY(20px)`;c.f.classList.remove('hidden')},skip?0:d+1500);}));}
+const q=new URLSearchParams(location.search);
+if(q.get('s')==='drop'){R.forEach(room=>room.cast.forEach(c=>{c.pol.style.transition='none';c.pol.style.transform=`rotate(${c.rot}deg)`}))}
+else if(q.get('s')==='half'){let k=0;R.forEach(room=>room.cast.forEach(c=>{c.pol.style.transition='none';c.pol.style.transform=`rotate(${c.rot}deg)`;if(k++%2){c.pol.style.opacity=0;c.f.style.transition='none';c.f.classList.remove('hidden')}}))}
+else if(q.get('s')==='rest'||q.get('s')==='tap'){R.forEach(room=>room.cast.forEach(c=>{c.pol.style.transition='none';c.pol.style.opacity=0;c.f.style.transition='none';c.f.classList.remove('hidden')}));
+ if(q.get('s')==='tap'){const room=R[+q.get('room')||11];room.el.classList.add('on');room.cast[0].b.classList.add('show')}}
+else intro();
+const fit=()=>{const k=Math.min(innerWidth/W,innerHeight/H);wrap.style.transform=`scale(${k})`};fit();addEventListener('resize',fit);
+</script>
+</body></html>

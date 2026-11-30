@@ -1,5 +1,11 @@
 # Round 3 · Kinetic Paper · a life in frames
 
+> **Latest direction (Bob, 30 Nov): the building.** Real photos drop into twelve rooms and a roof. A paper Bob appears in each room. First tap: he does a funny action with his room. Second tap: into the work. Prototype: [`building.html`](building.html) · per-room actions and transitions: [transitions.md](transitions.md#update--the-building-bobs-pick-replacing-the-poster)
+>
+> ![The building at rest](boards/07-building-rest.webp)
+>
+> ![Drop → swap → rest → first tap → into the photo → the work](boards/08-building-sequence.webp)
+
 **Status, 30 November 2026.** This is the direction Bob picked: “This is exactly what I want.” Exploration assets, generated from contact-sheet crops, so they are not production art. Builds on [Round 2 · The Table](../round-2-the-table.md).
 
 **The idea in one line:** Bob’s real photographs land like Polaroids. In each one the real Bob is replaced by a cut-paper caricature of himself while the world around him stays photographic. The photos then dissolve, and the paper cast assembles into an ensemble movie poster that *is* the navigation.

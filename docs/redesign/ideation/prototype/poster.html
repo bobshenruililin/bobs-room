@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob — panel poster prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz@1,6..72&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121010;--paper:#f2ede3;--cobalt:#1f5fd6;--red:#ff3b1f;--amber:#f2b33d;--green:#2fd65a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--paper);font-family:Newsreader,serif;overflow:hidden;height:100vh}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");z-index:9}
+.stage{position:relative;width:100vw;height:100vh}
+.title{position:absolute;left:3.2vw;top:4vh;z-index:5}
+.title h1{font-family:Anton;font-weight:400;font-size:min(30vh,19vw);line-height:.8;letter-spacing:-.01em;color:var(--paper)}
+.title .name{font:700 13px 'JetBrains Mono';letter-spacing:.32em;text-transform:uppercase;margin-top:1.4vh;color:#cfc4b0}
+.sticker{display:inline-block;margin-top:2.2vh;background:var(--red);color:#fff;font:700 15px 'JetBrains Mono';letter-spacing:.06em;padding:7px 12px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink),4px 4px 0 1px var(--paper)}
+.billing{position:absolute;left:3.2vw;bottom:3.5vh;width:31vw;font:500 11.5px/1.7 'JetBrains Mono';text-transform:uppercase;letter-spacing:.06em;color:#bfb49f;z-index:5}
+.billing b{color:var(--paper);font-weight:700}
+.billing .roles{display:block;margin-top:6px;color:#8f8676}
+.nav{position:absolute;right:2.4vw;top:2.6vh;display:flex;gap:8px;z-index:8}
+.nav a{font:700 12px 'JetBrains Mono';color:var(--paper);text-decoration:none;border:1.5px solid #4a433b;padding:7px 11px;text-transform:uppercase;letter-spacing:.08em;background:rgba(18,16,16,.7)}
+.nav a.on{background:var(--paper);color:var(--ink)}
+.panel{position:absolute;overflow:visible;cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.2,1.2),filter .3s}
+.panel .frame{position:absolute;inset:0;overflow:hidden;border:5px solid var(--ink);outline:2px solid var(--paper);background:#000}
+.panel img.ph{width:100%;height:100%;object-fit:cover;display:block;transition:filter .35s}
+.panel .lbl{position:absolute;left:-4px;bottom:-14px;background:var(--paper);color:var(--ink);font:700 11px 'JetBrains Mono';padding:4px 7px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transform:rotate(-2deg);z-index:3}
+.panel .lbl i{font-style:normal;color:var(--red)}
+.panel:hover,.panel.hot{transform:var(--rot) scale(1.06);z-index:6}
+.panel:hover img.ph,.panel.hot img.ph{filter:none!important}
+.panel .cut{position:absolute;pointer-events:none;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 0 rgba(0,0,0,.55))}
+.d-cobalt{filter:url(#duo-cobalt)} .d-red{filter:url(#duo-red)} .d-amber{filter:url(#duo-amber)} .d-green{filter:url(#duo-green)} .d-ink{filter:url(#duo-ink)}
+.mini{position:absolute;right:2.4vw;bottom:3vh;width:112px;height:112px;border-radius:50%;border:3px solid var(--paper);background:radial-gradient(circle,#1d2a22 0 60%,#121010 61%);z-index:8;overflow:hidden}
+.mini:after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border:9px solid transparent;border-bottom:16px solid var(--red);transform:translate(-50%,-70%)}
+.mini span{position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid #fff}
+.minilbl{position:absolute;right:2.4vw;bottom:calc(3vh + 120px);font:700 10px 'JetBrains Mono';letter-spacing:.12em;color:#8f8676;z-index:8}
+/* phone */
+@media (max-width:600px){
+ body{overflow:auto;height:auto}
+ .stage{height:auto;min-height:100vh;padding-bottom:40px}
+ .title{position:relative;left:auto;top:auto;padding:22px 18px 0}
+ .title h1{font-size:34vw}
+ .billing{position:relative;left:auto;bottom:auto;width:auto;padding:18px}
+ .nav{position:fixed;top:auto;bottom:14px;left:14px;right:14px;justify-content:space-between}
+ .nav a{flex:1;text-align:center;padding:12px 4px}
+ .mini,.minilbl{display:none}
+ .grid{position:relative;height:auto;padding:10px 18px 90px;display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+ .panel{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;aspect-ratio:3/4}
+ .panel.wide{grid-column:span 2;aspect-ratio:16/10}
+}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <filter id="duo-cobalt" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.04 0.12 0.95"/><feFuncG type="table" tableValues="0.06 0.37 0.93"/><feFuncB type="table" tableValues="0.18 0.84 0.89"/></feComponentTransfer></filter>
+  <filter id="duo-red" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.07 1 0.98"/><feFuncG type="table" tableValues="0.06 0.23 0.93"/><feFuncB type="table" tableValues="0.06 0.12 0.86"/></feComponentTransfer></filter>
+  <filter id="duo-amber" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.05 0.95 1"/><feFuncG type="table" tableValues="0.07 0.7 0.95"/><feFuncB type="table" tableValues="0.16 0.24 0.8"/></feComponentTransfer></filter>
+  <filter id="duo-green" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.04 0.18 0.95"/><feFuncG type="table" tableValues="0.08 0.84 0.98"/><feFuncB type="table" tableValues="0.06 0.35 0.88"/></feComponentTransfer></filter>
+  <filter id="duo-ink" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0.07 0.07 0.95 0.95"/><feFuncG type="discrete" tableValues="0.06 0.06 0.93 0.93"/><feFuncB type="discrete" tableValues="0.06 0.06 0.89 0.89"/></feComponentTransfer></filter>
+ </defs>
+</svg>
+<div class="stage">
+ <div class="title"><h1>BOB</h1><div class="name">Shen Ruililin · Hong Kong</div><div class="sticker">LIFE IS A GAME. PLAY IT.</div></div>
+ <nav class="nav"><a class="on" href="#">Work</a><a href="#">Play</a><a href="#">About</a><a href="#">Contact</a></nav>
+ <div class="grid" id="grid"></div>
+ <div class="billing"><b>A Bob Shen production</b> · global health at HKU · research · games · sites for other people’s work
+  <span class="roles">Featuring Carryistic (for the artist Carry) · Crossing Lives (research by Jamie Ko · visualisation by Bob) · Laidlaw Heat &amp; Health · Asterwind · Six Flights · Eating Simulator · Bob’s Room</span></div>
+ <div class="minilbl">YOU ARE HERE</div><div class="mini"><span style="left:22px;top:30px"></span><span style="left:70px;top:22px;border-color:#2fd65a"></span><span style="left:30px;top:76px;border-color:#f2b33d"></span><span style="left:80px;top:70px;border-color:#ff3b1f"></span></div>
+</div>
+<div class="grain"></div>
+<script>
+const F=n=>`frames/${String(n).padStart(2,"0")}.jpg`;
+// x,y,w,h in vw/vh; rot deg; duotone; label; optional cut-out that breaks the frame
+const P=[
+ {n:40,x:36,y:8,w:21,h:58,r:-2,d:'cobalt',l:'00 · <i>Play</i> · about Bob',hot:0},
+ {n:78,x:58.5,y:6,w:17,h:28,r:2.5,d:'amber',l:'01 · <i>Carryistic</i>'},
+ {n:52,x:77,y:9,w:14,h:30,r:-3,d:'cobalt',l:'02 · <i>Heat &amp; health</i>'},
+ {n:63,x:59,y:38,w:13,h:27,r:-1.5,d:'red',l:'03 · <i>Crossing Lives</i>'},
+ {n:75,x:73.5,y:43,w:15,h:25,r:3,d:'amber',l:'04 · <i>Asterwind</i>'},
+ {n:34,x:36.5,y:69,w:13,h:26,r:3,d:'red',l:'05 · <i>Six Flights</i>'},
+ {n:26,x:51,y:69,w:13,h:26,r:-2.5,d:'green',l:'06 · <i>Eating Simulator</i>'},
+ {n:3,x:66,y:71,w:13,h:24,r:2,d:'cobalt',l:'★ <i>Side quest</i> · answer the museum',cut:{src:'cutouts/c03.webp',l:'-6%',t:'-26%',w:'112%'}},
+ {n:41,x:80.5,y:71,w:11,h:22,r:-3,d:'amber',l:'☾ <i>Safehouse</i> · the room'},
+ {n:19,x:20,y:44,w:0,h:0,r:0,d:'',l:'',jump:1},
+];
+const g=document.getElementById('grid');const phone=innerWidth<=600; if(!phone) g.style.cssText='position:absolute;inset:0';
+for(const p of P){
+ if(p.jump){if(phone)continue;const j=document.createElement('img');j.src='cutouts/c19.webp';j.className='cut';j.style.cssText='position:absolute;left:25vw;top:30vh;height:38vh;transform:rotate(8deg);z-index:7;pointer-events:none;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(10px 14px 0 rgba(0,0,0,.5))';g.append(j);continue}
+ const el=document.createElement('div');el.className='panel'+(p.w>16&&p.h<30?' wide':'');
+ el.style.cssText=phone?`--rot:rotate(${p.r}deg);transform:rotate(${p.r}deg)`:`left:${p.x}vw;top:${p.y}vh;width:${p.w}vw;height:${p.h}vh;--rot:rotate(${p.r}deg);transform:rotate(${p.r}deg)`;
+ el.innerHTML=`<div class="frame"><img class="ph d-${p.d}" src="${F(p.n)}"></div><div class="lbl">${p.l}</div>`+(p.cut?`<img class="cut" src="${p.cut.src}" style="left:${p.cut.l};top:${p.cut.t};width:${p.cut.w}">`:'');
+ if(location.search==='?hot='+p.n)el.classList.add('hot');
+ g.append(el);
+}
+</script>
+</body></html>

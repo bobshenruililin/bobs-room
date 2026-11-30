@@ -277,9 +277,55 @@
       "last_attempt_at": null,
       "last_success_at": null,
       "result_count": null
+    },
+    {
+      "id": "employer-hkstp",
+      "name": "Hong Kong Science and Technology Parks Corporation",
+      "company": "Hong Kong Science and Technology Parks Corporation",
+      "type": "Employer",
+      "url": "https://careers.hkstp.org/job/Island-East-HKSTP-Summer-Internship-Programme-2027-HK-H/1370930466/",
+      "note": "One programme listing reviewed; employer board not exhaustively scanned.",
+      "checked_on": "2026-11-30",
+      "coverage": "One selected employer posting",
+      "collection_status": "partial",
+      "collection_complete": false,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "result_count": null
     }
   ],
   "jobs": [
+    {
+      "id": "hkstp-summer-internship-2027",
+      "company": "Hong Kong Science and Technology Parks Corporation",
+      "title": "HKSTP Summer Internship Programme 2027",
+      "locations": [
+        "Hong Kong"
+      ],
+      "category": "Operations",
+      "employment": "Internship",
+      "work_mode": "Not specified",
+      "duration_months": null,
+      "days_per_week": null,
+      "cohort": [],
+      "eligibility": "Undergraduate and postgraduate students of all disciplines; written and spoken English, full-time availability throughout the programme and eligibility to work in Hong Kong required. Chinese is an advantage.",
+      "salary_text": "Not disclosed.",
+      "summary": "Placement across AI and Data, Life and Health Technology, Startup Ecosystem, business development and other teams within HKSTP.",
+      "source_url": "https://careers.hkstp.org/job/Island-East-HKSTP-Summer-Internship-Programme-2027-HK-H/1370930466/",
+      "source_type": "Employer",
+      "checked_on": "2026-11-30",
+      "status": "listed",
+      "caveat": "Full-time, early July to end of August 2027, with a five-day work week. Pay and exact dates not stated. Application deadline 14 February 2027 at noon HKT; employer also says recruitment continues until filled.",
+      "evidence_note": "Employer page lists Apply now, eligibility, programme teams, five-day work week and application timeline. A listing does not guarantee an unfilled vacancy.",
+      "intake_text": "Summer 2027",
+      "verification": "page_read",
+      "duration_text": "Early July–end August 2027 · full-time",
+      "source_id": "employer-hkstp",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "last_fetched_at": null,
+      "hours_text": "Full-time · five-day work week"
+    },
     {
       "id": "hkpc-tech-healthtech-tcm-11137",
       "company": "Hong Kong Productivity Council",

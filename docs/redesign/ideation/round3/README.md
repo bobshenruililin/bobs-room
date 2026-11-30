@@ -88,3 +88,35 @@ Three earlier static layouts (pyramid, editorial dispatch, title-lockup sign) ar
 3. **Composition pass.** Three ensemble layouts from the final cast: portrait (phone), landscape key art (desktop), and the title-lockup variant.
 4. **The first transition.** One Higgsfield video: real Polaroid 26 → paper host steps out → lands in the poster. First and last frames prepared by us.
 5. **Codex brief** for the sequence once the layout is locked (positions as data, figures as WebP or AVIF with alpha, CSS transforms, reduced motion, phone layout).
+
+---
+
+## Update · the world, the layout, the transitions (later on 30 Nov)
+
+**Bob’s note on layout:** too dense in the middle and bottom, sparse on top, no real structure. **Fix:** a shared world for the cast to stand in, generated in Higgsfield in the same cut-paper style, empty of people.
+
+![Two worlds: hill city with the blue ring (chosen) and the building cross-section (alternative)](boards/06-two-worlds.webp)
+
+- **Chosen by Bob: the hill city** (left). Terraces stack like a poster pyramid, and the big blue ring echoes the climbing frame in photo 40. Figures get smaller the higher they stand, which gives depth.
+- Alternative kept: the building cross-section (twelve rooms plus a roof, French Dispatch style). It is the clearest for navigation, since every room is a button.
+
+![The ensemble poster on the hill city](boards/03-ensemble-poster.webp)
+
+`sequence.html` now uses the hill city. `sequence-flat.html` keeps the earlier flat-colour version. **Selection is pixel-accurate**: hover picks the figure whose own pixels are under the pointer, so overlaps never steal clicks.
+
+Next fixes: regenerate the hero (p40) **without** his own blue arcs, since they double the world’s ring, and in his real brown tee; give the statue figure a better perch; build the phone arrangement.
+
+### Transitions: plan first, then MAGI-2
+
+Plan and tools: [transitions.md](transitions.md). Options storyboard (every frame is a real prototype state or a real capture): [transitions-board.html](transitions-board.html)
+
+![Transition options](boards/05-transition-options.webp)
+
+| Moment | Options | My recommendation |
+| --- | --- | --- |
+| Entrance | A deal & swap · B develop · C pop-up book | **A**, with one MAGI-2 shot for the hero swap |
+| Enter a project | A action cut · B back into the photo · C tear | **B** as the default for every work; **A** (MAGI-2) for the 2–3 heroes |
+| Back | Reverse at double speed | — |
+| Day → night | Code grade, plus a MAGI-2 glow loop for the safehouse window | — |
+
+**No video generated yet**, by Bob’s request. Once he picks, the first MAGI-2 tests are: (1) hero swap on print 40, (2) log lift → Carryistic action cut, (3) a goat idle loop with the video background remover.

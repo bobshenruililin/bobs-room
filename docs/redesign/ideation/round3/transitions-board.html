@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Transition options · storyboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#1d1a17;color:#efe6d4;font-family:Inter,sans-serif;width:2000px;padding:44px 52px}
+h1{font:700 60px 'Cormorant Garamond'}
+.sub{font:italic 500 24px 'Cormorant Garamond';color:#cbbfa9;margin:4px 0 22px}
+h2{font:700 15px Inter;letter-spacing:.22em;text-transform:uppercase;color:#d9a23a;margin:26px 0 8px;border-top:1px solid #3a332c;padding-top:16px}
+.opt{display:grid;grid-template-columns:300px repeat(4,1fr);gap:16px;margin:12px 0 22px;align-items:start}
+.opt .k{font:700 34px 'Cormorant Garamond';line-height:1.05}
+.opt .k small{display:block;font:500 15px/1.45 Inter;color:#cbbfa9;margin-top:8px}
+.opt .k em{display:block;font:700 12px Inter;letter-spacing:.14em;color:#e0532b;margin-top:10px;font-style:normal}
+.f{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:4px;background:#efe6d4}
+.f img,.f .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t{font:700 12px Inter;color:#1d1a17;background:#d9a23a;display:inline-block;padding:2px 7px;margin-top:7px}
+.c{font:500 14px/1.4 Inter;color:#d8ccb6;margin-top:5px}
+.rec{background:#e0532b;color:#fff;font:700 11px Inter;letter-spacing:.12em;padding:3px 8px;display:inline-block;margin-top:10px}
+</style></head><body>
+<h1>Transitions · options to choose from</h1>
+<div class="sub">Every frame is a real state of the prototype or a real project capture, composed in code. No video has been generated yet; the chosen options become the first MAGI-2 tests.</div>
+
+<h2>1 · The entrance · photos become the poster</h2>
+<div class="opt"><div class="k">A · Deal &amp; swap<small>Polaroids are dealt onto the table. On each one, paper Bob pops up over real Bob. The prints fall away and the cast flies up the hill to its terraces.</small><em>CODE · MAGI-2 FOR THE HERO SWAP ONLY</em><span class="rec">RECOMMENDED</span></div>
+ <div><div class="f"><img src="tframes/s1.webp"></div><span class="t">0.0–1.4 s</span><div class="c">14 real prints land.</div></div>
+ <div><div class="f"><img src="tframes/s2.webp"></div><span class="t">1.4–2.8 s</span><div class="c">Paper Bob replaces real Bob, print by print.</div></div>
+ <div><div class="f"><img src="tframes/mid.webp"></div><span class="t">2.8–3.6 s</span><div class="c">Prints drop; the world fades in; figures in flight.</div></div>
+ <div><div class="f"><img src="tframes/s3.webp"></div><span class="t">3.6–4.5 s</span><div class="c">Poster locked. BOB lands.</div></div>
+</div>
+<div class="opt"><div class="k">B · Develop<small>The prints land blank, like instant film. They develop into real photos, then the paper figures climb out of the prints and walk up into the world.</small><em>CODE · MAGI-2 FOR ONE “CLIMB OUT” SHOT</em></div>
+ <div><div class="f"><img src="tframes/s1.webp" style="filter:brightness(2.4) contrast(.35) grayscale(1)"></div><span class="t">0.0 s</span><div class="c">Blank instant prints.</div></div>
+ <div><div class="f"><img src="tframes/s1.webp" style="filter:sepia(.7) contrast(.7) brightness(1.15)"></div><span class="t">1.2 s</span><div class="c">The photos develop.</div></div>
+ <div><div class="f"><img src="tframes/s2.webp"></div><span class="t">2.4 s</span><div class="c">Figures stand up out of their prints.</div></div>
+ <div><div class="f"><img src="tframes/s3.webp"></div><span class="t">4.5 s</span><div class="c">They have walked to their places.</div></div>
+</div>
+<div class="opt"><div class="k">C · Pop-up book<small>The world arrives flat, like a closed page, and unfolds upward. Each terrace rises on its fold and the figures pop up on paper tabs.</small><em>CODE (CSS 3D FOLDS) · MOST TACTILE, LEAST PHOTOGRAPHIC</em></div>
+ <div><div class="f" style="perspective:700px"><img src="tframes/s3.webp" style="transform:rotateX(78deg) translateY(40%);transform-origin:bottom"></div><span class="t">0.0 s</span><div class="c">Page lying flat.</div></div>
+ <div><div class="f" style="perspective:700px"><img src="tframes/s3.webp" style="transform:rotateX(48deg);transform-origin:bottom"></div><span class="t">1.0 s</span><div class="c">Unfolding.</div></div>
+ <div><div class="f" style="perspective:700px"><img src="tframes/s3.webp" style="transform:rotateX(18deg);transform-origin:bottom"></div><span class="t">2.0 s</span><div class="c">Terraces rise.</div></div>
+ <div><div class="f"><img src="tframes/s3.webp"></div><span class="t">3.0 s</span><div class="c">Standing.</div></div>
+</div>
+
+<h2>2 · Entering a project · example: the log lift → Carryistic, the train → Crossing Lives</h2>
+<div class="opt"><div class="k">A · Action cut<small>The figure performs its action and the action opens the work: the log swings down and unrolls into Carryistic’s rays (the rays Bob designed).</small><em>MAGI-2 · START = FIGURE STILL · END = REAL CAPTURE</em><span class="rec">RECOMMENDED FOR HEROES</span></div>
+ <div><div class="f"><img src="tframes/hot-p76.webp"></div><span class="t">hover</span><div class="c">The figure lifts and is labelled.</div></div>
+ <div><div class="f" style="background:#2c4cb5"><img src="figures/p76.webp" style="object-fit:contain;transform:scale(.85)"></div><span class="t">0.3 s · zoom</span><div class="c">The figure alone, full frame.</div></div>
+ <div><div class="f" style="background:#111"><img src="captures/carryistic.webp" style="object-position:58% 50%;opacity:.55"><img src="figures/p76.webp" style="object-fit:contain;transform:scale(.7) translateY(18%)"></div><span class="t">1.5 s · the action</span><div class="c">The log swings and the rays spill out.</div></div>
+ <div><div class="f"><img src="captures/carryistic.webp" style="object-position:58% 50%"></div><span class="t">3.0 s · the real site</span><div class="c">Cut to the live page on the matching frame.</div></div>
+</div>
+<div class="opt"><div class="k">B · Back into the photo<small>The figure steps back into its original Polaroid. The camera dives into the real photograph, which dissolves into the project. This is the most honest, and it is all code.</small><em>CODE · WORKS FOR EVERY PROJECT</em><span class="rec">RECOMMENDED DEFAULT</span></div>
+ <div><div class="f"><img src="tframes/hot-p63.webp"></div><span class="t">hover</span><div class="c">The train figure is chosen.</div></div>
+ <div><div class="f" style="background:#efe6d4"><img src="frames/63.jpg" style="inset:12% 10% 18% 10%;width:80%;height:70%;box-shadow:0 10px 30px rgba(0,0,0,.3);border:10px solid #fbf8f1;border-bottom-width:36px"><img src="figures/p63.webp" style="object-fit:contain;transform:scale(.45) translate(10%,22%)"></div><span class="t">0.4 s</span><div class="c">He steps back into the real print.</div></div>
+ <div><div class="f"><img src="frames/63.jpg"></div><span class="t">0.9 s</span><div class="c">Into the real photo, full frame.</div></div>
+ <div><div class="f"><img src="captures/crossing.webp" style="object-position:30% 50%"></div><span class="t">1.4 s</span><div class="c">Crossing Lives, credited to Jamie Ko’s research.</div></div>
+</div>
+<div class="opt"><div class="k">C · Tear<small>The poster tears open along a ragged paper line and the work is underneath. Fast and physical, and it fits the paper world.</small><em>CODE (SVG TORN MASK) · GOOD ON PHONES</em></div>
+ <div><div class="f"><img src="tframes/hot-p63.webp"></div><span class="t">tap</span><div class="c">Chosen.</div></div>
+ <div><div class="f"><img src="captures/crossing.webp" style="object-position:30% 50%"><img src="tframes/s3.webp" style="clip-path:polygon(0 0,100% 0,100% 38%,82% 42%,64% 37%,47% 44%,30% 39%,14% 45%,0 41%)"><img src="tframes/s3.webp" style="clip-path:polygon(0 63%,16% 58%,33% 64%,51% 57%,69% 63%,86% 59%,100% 62%,100% 100%,0 100%)"></div><span class="t">0.3 s</span><div class="c">The rip opens across the middle.</div></div>
+ <div><div class="f"><img src="captures/crossing.webp" style="object-position:30% 50%"><img src="tframes/s3.webp" style="clip-path:polygon(0 0,100% 0,100% 12%,82% 16%,64% 11%,47% 18%,30% 13%,14% 19%,0 15%)"><img src="tframes/s3.webp" style="clip-path:polygon(0 88%,16% 84%,33% 90%,51% 83%,69% 89%,86% 85%,100% 88%,100% 100%,0 100%)"></div><span class="t">0.6 s</span><div class="c">Halves peel away.</div></div>
+ <div><div class="f"><img src="captures/crossing.webp" style="object-position:30% 50%"></div><span class="t">0.8 s</span><div class="c">The work.</div></div>
+</div>
+
+<h2>3 · Back to the poster · and day → night</h2>
+<div class="opt"><div class="k">Back<small>Reverse of whichever entrance was used, at double speed. The figure is still lit when you land.</small><em>CODE · 400 MS</em></div>
+ <div><div class="f"><img src="captures/crossing.webp" style="object-position:30% 50%"></div><span class="t">Esc / swipe down</span><div class="c"></div></div>
+ <div><div class="f"><img src="frames/63.jpg"></div><span class="t">0.15 s</span><div class="c">Back into the photo.</div></div>
+ <div><div class="f"><img src="tframes/hot-p63.webp"></div><span class="t">0.4 s</span><div class="c">Home, with the train figure still selected.</div></div>
+ <div></div>
+</div>
+<div class="opt"><div class="k">Day → night<small>Same poster, same camera. The paper sky deepens, windows and lanterns glow, and the meditating figure’s mandala becomes a lit window: the way into the safehouse (V1 room).</small><em>CODE GRADE + ONE MAGI-2 LOOP FOR THE GLOW</em></div>
+ <div><div class="f"><img src="tframes/s3.webp"></div><span class="t">day</span><div class="c"></div></div>
+ <div><div class="f"><img src="tframes/s3.webp" style="filter:brightness(.72) saturate(.9) hue-rotate(-8deg)"><div class="bg" style="background:linear-gradient(#0d1b3a 0%,rgba(13,27,58,.55) 40%,rgba(13,27,58,.2) 70%);mix-blend-mode:multiply"></div></div><span class="t">dusk</span><div class="c"></div></div>
+ <div><div class="f"><img src="tframes/s3.webp" style="filter:brightness(.5) saturate(.8)"><div class="bg" style="background:linear-gradient(#081430,rgba(8,20,48,.6));mix-blend-mode:multiply"></div><div class="bg" style="background:radial-gradient(circle at 50% 16%,rgba(255,190,90,.75),transparent 9%),radial-gradient(circle at 18% 34%,rgba(255,190,90,.5),transparent 3%),radial-gradient(circle at 81% 34%,rgba(255,190,90,.5),transparent 3%);mix-blend-mode:screen"></div></div><span class="t">night</span><div class="c">The mandala glows: the safehouse is open.</div></div>
+ <div></div>
+</div>
+</body></html>

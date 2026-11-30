@@ -7,7 +7,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:#e6dcc8;overflow:hidden;font-family:Inter,sans-serif;display:grid;place-items:center}
-#wrap{width:1000px;height:1400px;transform-origin:center;position:relative}
+#wrap{width:1000px;height:1506px;transform-origin:center;position:relative}
 #c{position:absolute;inset:0;overflow:hidden;background:var(--cream)}
 #c:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;z-index:90;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .38 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -22,10 +22,14 @@ body{background:#e6dcc8;overflow:hidden;font-family:Inter,sans-serif;display:gri
 .pol.keep{opacity:1!important}
 .fig{position:absolute;cursor:pointer;filter:drop-shadow(0 0 0 #f6efe0) drop-shadow(2px 0 0 #f6efe0) drop-shadow(-2px 0 0 #f6efe0) drop-shadow(0 2px 0 #f6efe0) drop-shadow(0 -2px 0 #f6efe0) drop-shadow(5px 7px 0 rgba(30,20,10,.25))}
 .fig img{width:100%;display:block}
+.fig{pointer-events:none}
+.s3 .fig[data-tier="1"],.s4 .fig[data-tier="1"]{filter:saturate(.8) brightness(1.04) drop-shadow(0 0 0 #f6efe0) drop-shadow(2px 0 0 #f6efe0) drop-shadow(-2px 0 0 #f6efe0) drop-shadow(0 2px 0 #f6efe0) drop-shadow(0 -2px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.18))}
+.s3 .fig[data-tier="3"],.s4 .fig[data-tier="3"]{filter:drop-shadow(0 0 0 #f6efe0) drop-shadow(3px 0 0 #f6efe0) drop-shadow(-3px 0 0 #f6efe0) drop-shadow(0 3px 0 #f6efe0) drop-shadow(0 -3px 0 #f6efe0) drop-shadow(10px 14px 0 rgba(30,20,10,.32))}
+.s4 .fig.hot{filter:drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(12px 16px 0 rgba(30,20,10,.35))!important}
 .s0 .fig,.s1 .fig{opacity:0;transform:scale(.4) translateY(40px)}
 .fig .lbl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--cream);font:italic 500 18px 'Cormorant Garamond';padding:3px 10px;opacity:0;transition:opacity .2s}
 .s4 .fig.hot .lbl,.fig:hover .lbl{opacity:1}
-.s4 .fig:not(.hot){filter:grayscale(.35) brightness(.97)}
+.s4.has-hot .fig:not(.hot){opacity:.82}
 .s4 .fig.hot{transform:scale(1.06)}
 .title{position:absolute;left:0;right:0;text-align:center;z-index:60;opacity:0}
 .s3 .title,.s4 .title{opacity:1}
@@ -37,23 +41,24 @@ body{background:#e6dcc8;overflow:hidden;font-family:Inter,sans-serif;display:gri
 </style></head><body>
 <div id="wrap"><div id="c" class="s0"></div></div>
 <script>
-const W=1000,H=1400;
+const W=1000,H=1506;
 // id, aspect, source photo, poster box [x,y,w,z], destination
 const F=[
- ['p40',.747,'40',[285,120,430,20],'About Bob'],
- ['p76',.626,'76',[40,70,210,14],'Carryistic'],
- ['p85',.594,'85',[440,0,120,15],'The safehouse · Bob’s Room'],
- ['p19',.504,'19',[790,40,150,14],'All work'],
- ['p54',1.524,'54',[250,560,500,12],'Asterwind'],
- ['p09',.352,'09',[150,470,110,16],'Writing'],
- ['p21',.5,'21',[770,430,170,16],'Pocket Rain'],
- ['p63',.432,'63',[30,560,140,17],'Crossing Lives'],
- ['p03',.374,'03',[600,620,120,18],'Side quest · answer the museum'],
- ['p34',.63,'34',[440,760,190,19],'Six Flights'],
- ['p26',.555,'26',[200,760,260,22],'Eating Simulator'],
- ['p52',.348,'52',[760,690,210,23],'Heat & Health'],
- ['p67',.691,'67',[-20,820,330,24],'Say hello'],
- ['p15',1.225,'15',[640,990,280,65],'Where I’ve been'],
+ // id, aspect, photo, [centre x, feet y, height, z, tier], destination   (placed on the hill-city terraces)
+ ['p85',.594,'85',[495,247,150,3,1],'The safehouse · Bob’s Room'],
+ ['p19',.504,'19',[300,250,165,3,1],'All work'],
+ ['p76',.626,'76',[705,247,170,3,1],'Carryistic'],
+ ['p09',.352,'09',[262,432,178,5,1],'Writing'],
+ ['p54',1.524,'54',[495,432,140,5,1],'Asterwind'],
+ ['p63',.432,'63',[748,432,178,5,1],'Crossing Lives'],
+ ['p34',.63,'34',[250,634,205,7,2],'Six Flights'],
+ ['p52',.348,'52',[752,634,222,7,2],'Heat & Health'],
+ ['p15',1.225,'15',[78,566,112,6,2],'Where I’ve been'],
+ ['p21',.5,'21',[930,570,170,6,2],'Pocket Rain'],
+ ['p03',.374,'03',[205,936,300,9,2],'Side quest · answer the museum'],
+ ['p40',.747,'40',[500,936,520,10,2],'About Bob'],
+ ['p67',.691,'67',[120,1235,430,14,3],'Say hello'],
+ ['p26',.555,'26',[885,1235,455,14,3],'Eating Simulator'],
 ];
 let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
 function torn(){const p=[],n=26,j=1.4,q=(x,y)=>p.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`);
@@ -61,31 +66,43 @@ function torn(){const p=[],n=26,j=1.4,q=(x,y)=>p.push(`${x.toFixed(2)}% ${y.toFi
  for(let i=n;i>=0;i--)q(i/n*100,100-r()*j);for(let i=n;i>=0;i--)q(r()*j,i/n*100);return `polygon(${p})`}
 const c=document.getElementById('c');
 const field=(x,y,w,h,bg,z)=>{const d=document.createElement('div');d.className='field T';d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};z-index:${z};clip-path:${torn()}`;c.append(d)};
-field(-30,-30,1060,760,'var(--cobalt)',1);field(-30,690,1060,470,'var(--orange)',2);field(-30,1110,1060,330,'var(--ink)',50);
+c.insertAdjacentHTML('beforeend','<img class="field T" src="world-hillcity.webp" style="left:0;top:0;width:1000px;height:1506px;z-index:1">');field(-30,1196,1060,360,'var(--ink)',50);
 c.insertAdjacentHTML('beforeend',`<div class="hint T">Bob’s photographs</div>
-<div class="title T" style="top:1132px"><div style="font:700 12px Inter;letter-spacing:.28em;color:var(--ochre)">A LIFE IN FRAMES</div><div style="font:400 120px/1 'Abril Fatface';color:var(--cream);letter-spacing:.03em">BOB</div></div>
+<div class="title T" style="top:1236px"><div style="font:700 12px Inter;letter-spacing:.28em;color:var(--ochre)">A LIFE IN FRAMES</div><div style="font:400 120px/1 'Abril Fatface';color:var(--cream);letter-spacing:.03em">BOB</div></div>
 <div class="billing T"><b>Bob Shen</b> in a film still being made · with <b>Carryistic</b> · <b>Crossing Lives</b> (research by Jamie Ko) · <b>Heat &amp; Health</b> · <b>Eating Simulator</b> · <b>Asterwind</b> · <b>Six Flights</b></div>`);
 // polaroids scattered (state 1/2)
 const cols=4,pw=200,ph=240;
 F.forEach((f,i)=>{
  const col=i%cols,row=Math.floor(i/cols);
- const x=40+col*235+(r()-.5)*40, y=110+row*320+(r()-.5)*40, rot=(r()-.5)*16;
+ const x=40+col*235+(r()-.5)*40, y=120+row*340+(r()-.5)*40, rot=(r()-.5)*16;
  f.pol={x,y,rot};
  const p=document.createElement('figure');p.className='pol T';p.style.cssText=`left:${x}px;top:${y}px;width:${pw}px;height:${ph}px;transform:rotate(${rot}deg)`;
  p.innerHTML=`<img src="frames/${f[2]}.jpg"><b>${f[2]} · ${f[4]}</b>`;c.append(p);f.pe=p;
  const g=document.createElement('div');g.className='fig T';g.innerHTML=`<img src="figures/${f[0]}.webp"><span class="lbl">${f[4]}</span>`;c.append(g);f.ge=g;
- g.onmouseenter=()=>{F.forEach(o=>o.ge.classList.remove('hot'));g.classList.add('hot')};
+ const im=new Image();im.src=`figures/${f[0]}.webp`;im.onload=()=>{const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);f.alpha=x;f.nw=im.naturalWidth;f.nh=im.naturalHeight};
 });
 function place(st){
  c.className='s'+st;
  F.forEach(f=>{const g=f.ge,[id,a,,box]=f;
   if(st<3){ // figure stands on its polaroid
    const h=Math.min(220,170/a), w=h*a; g.style.cssText=`left:${f.pol.x+pw/2-w/2}px;top:${f.pol.y+ph-h-10}px;width:${w}px;z-index:30;transform:rotate(${f.pol.rot*.5}deg)`;
-  } else { g.style.cssText=`left:${box[0]}px;top:${box[1]}px;width:${box[2]}px;z-index:${box[3]+20}`; }
+  } else { const w=box[2]*a; g.style.cssText=`left:${box[0]-w/2}px;top:${box[1]-box[2]}px;width:${w}px;z-index:${box[3]+20}`; }
+  g.dataset.tier=st<3?'':box[4];
  });
 }
+// pick the topmost figure whose own pixels are under the pointer (not its bounding box)
+function pick(ev){const k=document.getElementById('wrap').getBoundingClientRect(),sc=k.width/W;
+ const px=(ev.clientX-k.left)/sc,py=(ev.clientY-k.top)/sc;
+ const order=[...F].sort((a,b)=>(+b.ge.style.zIndex)-(+a.ge.style.zIndex));
+ for(const f of order){if(!f.alpha)continue;const l=parseFloat(f.ge.style.left),t=parseFloat(f.ge.style.top),w=parseFloat(f.ge.style.width),h=w/f[1];
+  if(px<l||py<t||px>l+w||py>t+h)continue;const ix=Math.floor((px-l)/w*f.nw),iy=Math.floor((py-t)/h*f.nh);
+  if(f.alpha.getImageData(ix,iy,1,1).data[3]>40)return f;}return null}
+c.addEventListener('pointermove',ev=>{if(!c.className.match(/s[34]/))return;const f=pick(ev);
+ F.forEach(o=>o.ge.classList.toggle('hot',o===f));c.classList.toggle('has-hot',!!f);c.style.cursor=f?'pointer':'default'});
+c.addEventListener('pointerleave',()=>{F.forEach(o=>o.ge.classList.remove('hot'));c.classList.remove('has-hot')});
+c.addEventListener('click',ev=>{const f=pick(ev);if(f)alert('Open: '+f[4])});
 const q=new URLSearchParams(location.search), fixed=q.get('s');
-if(fixed!==null){place(+fixed); if(q.get('hot'))F.find(f=>f[0]===q.get('hot')).ge.classList.add('hot');}
+if(fixed!==null){place(+fixed); if(q.get('hot')){F.find(f=>f[0]===q.get('hot')).ge.classList.add('hot');document.getElementById('c').classList.add('has-hot');}}
 else{place(0);[[1,300],[2,1700],[3,3200]].forEach(([st,t])=>setTimeout(()=>place(st),t));}
 const fit=()=>{const k=Math.min(innerWidth/W,innerHeight/H);document.getElementById('wrap').style.transform=`scale(${k})`};fit();addEventListener('resize',fit);
 </script>

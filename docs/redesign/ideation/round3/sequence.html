@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob · a life in frames (sequence study)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Abril+Fatface&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#efe6d4;--ink:#1d1a17;--cobalt:#2c4cb5;--orange:#d9532c;--ochre:#d9a23a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e6dcc8;overflow:hidden;font-family:Inter,sans-serif;display:grid;place-items:center}
+#wrap{width:1000px;height:1400px;transform-origin:center;position:relative}
+#c{position:absolute;inset:0;overflow:hidden;background:var(--cream)}
+#c:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;z-index:90;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .38 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.T{transition:all 1.1s cubic-bezier(.2,.9,.25,1)}
+.field{position:absolute;opacity:0}
+.s3 .field,.s4 .field{opacity:1}
+.pol{position:absolute;background:#fbf8f1;padding:10px 10px 34px;box-shadow:0 2px 3px rgba(0,0,0,.18),0 10px 22px rgba(40,30,20,.2);z-index:5}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol b{position:absolute;left:12px;bottom:9px;font:500 11px Inter;color:#7d7468;letter-spacing:.05em}
+.s0 .pol{opacity:0}
+.s3 .pol,.s4 .pol{opacity:0;transform:scale(.9) translateY(30px)!important}
+.pol.keep{opacity:1!important}
+.fig{position:absolute;cursor:pointer;filter:drop-shadow(0 0 0 #f6efe0) drop-shadow(2px 0 0 #f6efe0) drop-shadow(-2px 0 0 #f6efe0) drop-shadow(0 2px 0 #f6efe0) drop-shadow(0 -2px 0 #f6efe0) drop-shadow(5px 7px 0 rgba(30,20,10,.25))}
+.fig img{width:100%;display:block}
+.s0 .fig,.s1 .fig{opacity:0;transform:scale(.4) translateY(40px)}
+.fig .lbl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--cream);font:italic 500 18px 'Cormorant Garamond';padding:3px 10px;opacity:0;transition:opacity .2s}
+.s4 .fig.hot .lbl,.fig:hover .lbl{opacity:1}
+.s4 .fig:not(.hot){filter:grayscale(.35) brightness(.97)}
+.s4 .fig.hot{transform:scale(1.06)}
+.title{position:absolute;left:0;right:0;text-align:center;z-index:60;opacity:0}
+.s3 .title,.s4 .title{opacity:1}
+.billing{position:absolute;left:70px;right:70px;bottom:44px;text-align:center;font:500 15px/1.55 'Cormorant Garamond';letter-spacing:.12em;text-transform:uppercase;color:#d9ccb4;z-index:61;opacity:0}
+.billing b{color:var(--cream)}
+.s3 .billing,.s4 .billing{opacity:1}
+.hint{position:absolute;left:0;right:0;top:40px;text-align:center;font:italic 500 30px 'Cormorant Garamond';color:var(--ink);z-index:70;opacity:0}
+.s1 .hint,.s2 .hint{opacity:1}
+</style></head><body>
+<div id="wrap"><div id="c" class="s0"></div></div>
+<script>
+const W=1000,H=1400;
+// id, aspect, source photo, poster box [x,y,w,z], destination
+const F=[
+ ['p40',.747,'40',[285,120,430,20],'About Bob'],
+ ['p76',.626,'76',[40,70,210,14],'Carryistic'],
+ ['p85',.594,'85',[440,0,120,15],'The safehouse · Bob’s Room'],
+ ['p19',.504,'19',[790,40,150,14],'All work'],
+ ['p54',1.524,'54',[250,560,500,12],'Asterwind'],
+ ['p09',.352,'09',[150,470,110,16],'Writing'],
+ ['p21',.5,'21',[770,430,170,16],'Pocket Rain'],
+ ['p63',.432,'63',[30,560,140,17],'Crossing Lives'],
+ ['p03',.374,'03',[600,620,120,18],'Side quest · answer the museum'],
+ ['p34',.63,'34',[440,760,190,19],'Six Flights'],
+ ['p26',.555,'26',[200,760,260,22],'Eating Simulator'],
+ ['p52',.348,'52',[760,690,210,23],'Heat & Health'],
+ ['p67',.691,'67',[-20,820,330,24],'Say hello'],
+ ['p15',1.225,'15',[640,990,280,65],'Where I’ve been'],
+];
+let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+function torn(){const p=[],n=26,j=1.4,q=(x,y)=>p.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`);
+ for(let i=0;i<=n;i++)q(i/n*100,r()*j);for(let i=0;i<=n;i++)q(100-r()*j,i/n*100);
+ for(let i=n;i>=0;i--)q(i/n*100,100-r()*j);for(let i=n;i>=0;i--)q(r()*j,i/n*100);return `polygon(${p})`}
+const c=document.getElementById('c');
+const field=(x,y,w,h,bg,z)=>{const d=document.createElement('div');d.className='field T';d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};z-index:${z};clip-path:${torn()}`;c.append(d)};
+field(-30,-30,1060,760,'var(--cobalt)',1);field(-30,690,1060,470,'var(--orange)',2);field(-30,1110,1060,330,'var(--ink)',50);
+c.insertAdjacentHTML('beforeend',`<div class="hint T">Bob’s photographs</div>
+<div class="title T" style="top:1132px"><div style="font:700 12px Inter;letter-spacing:.28em;color:var(--ochre)">A LIFE IN FRAMES</div><div style="font:400 120px/1 'Abril Fatface';color:var(--cream);letter-spacing:.03em">BOB</div></div>
+<div class="billing T"><b>Bob Shen</b> in a film still being made · with <b>Carryistic</b> · <b>Crossing Lives</b> (research by Jamie Ko) · <b>Heat &amp; Health</b> · <b>Eating Simulator</b> · <b>Asterwind</b> · <b>Six Flights</b></div>`);
+// polaroids scattered (state 1/2)
+const cols=4,pw=200,ph=240;
+F.forEach((f,i)=>{
+ const col=i%cols,row=Math.floor(i/cols);
+ const x=40+col*235+(r()-.5)*40, y=110+row*320+(r()-.5)*40, rot=(r()-.5)*16;
+ f.pol={x,y,rot};
+ const p=document.createElement('figure');p.className='pol T';p.style.cssText=`left:${x}px;top:${y}px;width:${pw}px;height:${ph}px;transform:rotate(${rot}deg)`;
+ p.innerHTML=`<img src="frames/${f[2]}.jpg"><b>${f[2]} · ${f[4]}</b>`;c.append(p);f.pe=p;
+ const g=document.createElement('div');g.className='fig T';g.innerHTML=`<img src="figures/${f[0]}.webp"><span class="lbl">${f[4]}</span>`;c.append(g);f.ge=g;
+ g.onmouseenter=()=>{F.forEach(o=>o.ge.classList.remove('hot'));g.classList.add('hot')};
+});
+function place(st){
+ c.className='s'+st;
+ F.forEach(f=>{const g=f.ge,[id,a,,box]=f;
+  if(st<3){ // figure stands on its polaroid
+   const h=Math.min(220,170/a), w=h*a; g.style.cssText=`left:${f.pol.x+pw/2-w/2}px;top:${f.pol.y+ph-h-10}px;width:${w}px;z-index:30;transform:rotate(${f.pol.rot*.5}deg)`;
+  } else { g.style.cssText=`left:${box[0]}px;top:${box[1]}px;width:${box[2]}px;z-index:${box[3]+20}`; }
+ });
+}
+const q=new URLSearchParams(location.search), fixed=q.get('s');
+if(fixed!==null){place(+fixed); if(q.get('hot'))F.find(f=>f[0]===q.get('hot')).ge.classList.add('hot');}
+else{place(0);[[1,300],[2,1700],[3,3200]].forEach(([st,t])=>setTimeout(()=>place(st),t));}
+const fit=()=>{const k=Math.min(innerWidth/W,innerHeight/H);document.getElementById('wrap').style.transform=`scale(${k})`};fit();addEventListener('resize',fit);
+</script>
+</body></html>

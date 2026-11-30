@@ -1,5 +1,7 @@
 # Round 2 · The Table
 
+> **Next: [Round 3 · Kinetic Paper](round3/README.md)**, the direction Bob picked.
+
 **Status, 30 November 2026.** Storyboard for discussion. It replaces the round-1 poster as the lead direction. Bob’s notes on round 1: the poster is eye-catching but reads as generated, with no thought behind it; he’s not “poppy” and prefers something classy; hand drawing and tracing appeal (Florence is a favourite); duotone is too extreme; full colour is good; each piece can have its own style, the way every Carryistic work has its own treatment; the site must impress **builders**. Bob designed Carryistic himself, so the rays are his own move, not hers.
 
 Bob’s new idea, which this round builds on: **photos are thrown on the ground, each pops up into a caricature, and at the end the characters gather into a sign, like a GTA title.**

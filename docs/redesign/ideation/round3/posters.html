@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob · ensemble poster studies</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Abril+Fatface&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#efe6d4;--ink:#1d1a17;--cobalt:#2747b8;--orange:#e0532b;--ochre:#d9a23a;--sage:#8fa68a}
+*{box-sizing:border-box;margin:0}
+body{background:#2b2723;padding:40px;display:flex;flex-wrap:wrap;gap:40px;font-family:Inter,sans-serif}
+.poster{position:relative;width:1000px;height:1400px;overflow:hidden;background:var(--cream)}
+.poster:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;z-index:50;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .38 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.torn{position:absolute;overflow:hidden}
+.torn img{width:100%;height:100%;object-fit:cover;display:block}
+.field{position:absolute}
+.fig{position:absolute;filter:drop-shadow(6px 8px 0 rgba(30,20,10,.28))}
+.fig img{width:100%;display:block}
+.edge{filter:drop-shadow(0 0 0 #f6efe0) drop-shadow(2px 0 0 #f6efe0) drop-shadow(-2px 0 0 #f6efe0) drop-shadow(0 2px 0 #f6efe0) drop-shadow(0 -2px 0 #f6efe0) drop-shadow(5px 7px 0 rgba(30,20,10,.25))}
+.billing{position:absolute;left:60px;right:60px;bottom:46px;text-align:center;font:500 15px/1.55 'Cormorant Garamond';letter-spacing:.12em;text-transform:uppercase;color:var(--ink);z-index:40}
+.billing b{font-weight:700}
+.tag{font:700 12px Inter;letter-spacing:.24em;text-transform:uppercase}
+.label{position:absolute;background:var(--cream);color:var(--ink);font:italic 500 19px 'Cormorant Garamond';padding:3px 10px;z-index:45;box-shadow:2px 3px 0 rgba(0,0,0,.2)}
+.caption{position:absolute;left:0;right:0;top:-34px;text-align:center;color:#d8cdb8;font:700 13px Inter;letter-spacing:.2em}
+</style></head><body>
+
+<!-- P1 · THE PYRAMID: hero large at the top, supporting cast rising from a title band -->
+<div class="poster" id="p1">
+ <div class="field" data-torn style="left:-40px;top:-40px;width:1080px;height:860px;background:var(--cobalt)"></div>
+ <div class="field" data-torn style="left:-40px;top:780px;width:1080px;height:700px;background:var(--orange)"></div>
+ <div class="torn" data-torn style="left:40px;top:330px;width:300px;height:380px;transform:rotate(-4deg)"><img src="frames/26.jpg"></div>
+ <div class="torn" data-torn style="left:650px;top:300px;width:300px;height:400px;transform:rotate(3deg)"><img src="frames/52.jpg"></div>
+ <div class="fig" style="left:230px;top:40px;width:540px;z-index:10"><img src="figures/p40.webp"></div>
+ <div class="fig edge" style="left:-20px;top:520px;width:360px;z-index:12"><img src="figures/p26.webp"></div>
+ <div class="fig edge" style="left:745px;top:430px;width:220px;z-index:12"><img src="figures/p52.webp"></div>
+ <div class="fig edge" style="left:450px;top:790px;width:110px;z-index:13"><img src="figures/p03.webp"></div>
+ <div class="field" data-torn style="left:-30px;top:1090px;width:1060px;height:360px;background:var(--ink);z-index:30"></div>
+ <div style="position:absolute;left:0;right:0;top:1120px;text-align:center;z-index:31">
+  <div class="tag" style="color:var(--ochre)">A life in frames</div>
+  <div style="font:400 128px/1 'Abril Fatface';color:var(--cream);letter-spacing:.03em">BOB</div>
+ </div>
+ <div class="billing" style="color:#d9ccb4"><b>Bob Shen</b> in a film still being made · with <b>Carryistic</b> · <b>Crossing Lives</b> (research by Jamie Ko) · <b>Heat &amp; Health</b> · <b>Eating Simulator</b> · <b>Asterwind</b></div>
+</div>
+
+<!-- P2 · THE DISPATCH: editorial; each paper Bob steps out of his own real photograph -->
+<div class="poster" id="p2">
+ <div style="position:absolute;left:0;right:0;top:56px;text-align:center;z-index:30">
+  <div style="font:italic 500 26px 'Cormorant Garamond';color:#6b5f50">The collected adventures of</div>
+  <div style="font:700 120px/1 'Cormorant Garamond';color:var(--ink);letter-spacing:.06em">BOB SHEN</div>
+  <div class="tag" style="color:#8a7d6a;margin-top:6px">Research · Builds · Side quests · Hong Kong</div>
+ </div>
+ <div class="torn" data-torn style="left:90px;top:320px;width:370px;height:420px;transform:rotate(-2deg)"><img src="frames/03.jpg"></div>
+ <div class="torn" data-torn style="left:540px;top:310px;width:370px;height:420px;transform:rotate(1.5deg)"><img src="frames/40.jpg"></div>
+ <div class="torn" data-torn style="left:90px;top:800px;width:370px;height:400px;transform:rotate(1deg)"><img src="frames/26.jpg"></div>
+ <div class="torn" data-torn style="left:540px;top:790px;width:370px;height:410px;transform:rotate(-1.5deg)"><img src="frames/52.jpg"></div>
+ <div class="fig edge" style="left:380px;top:520px;width:90px;z-index:20"><img src="figures/p03.webp"></div>
+ <div class="fig edge" style="left:770px;top:520px;width:200px;z-index:20"><img src="figures/p40.webp"></div>
+ <div class="fig edge" style="left:330px;top:910px;width:160px;z-index:20"><img src="figures/p26.webp"></div>
+ <div class="fig edge" style="left:840px;top:960px;width:72px;z-index:20"><img src="figures/p52.webp"></div>
+ <div class="label" style="left:96px;top:742px">i. The statue</div>
+ <div class="label" style="left:546px;top:732px">ii. The climb</div>
+ <div class="label" style="left:96px;top:1196px">iii. The fridge</div>
+ <div class="label" style="left:546px;top:1196px">iv. The poster</div>
+ <div class="billing"><b>Starring Bob</b> as the researcher, the builder and the host · featuring <b>Carryistic</b> (designed &amp; built by Bob, art by Carry) · <b>Crossing Lives</b> (research by Jamie Ko, visualisation by Bob)</div>
+</div>
+
+<!-- P3 · THE SIGN: title lockup; the cast lives in and around giant cut-paper letters -->
+<div class="poster" id="p3" style="background:#e9dcc3">
+ <div class="field" data-torn style="left:-30px;top:-30px;width:1060px;height:600px;background:var(--ochre)"></div>
+ <div class="torn" data-torn style="left:110px;top:80px;width:780px;height:420px;transform:rotate(-1.5deg)"><img src="frames/41.jpg" style="object-position:50% 40%"></div>
+ <div class="fig" style="left:345px;top:230px;width:330px;z-index:14"><img src="figures/p40.webp"></div>
+ <div class="fig edge" style="left:-10px;top:600px;width:270px;z-index:12"><img src="figures/p26.webp"></div>
+ <div class="fig edge" style="left:800px;top:560px;width:190px;z-index:12"><img src="figures/p52.webp"></div>
+ <div id="letters" style="position:absolute;left:40px;right:40px;top:590px;height:440px;display:flex;justify-content:center;gap:10px;z-index:16"></div>
+ <div class="field" data-torn style="left:-30px;top:1010px;width:1060px;height:440px;background:var(--ink);z-index:20"></div>
+ <div class="fig edge" style="left:448px;top:745px;width:104px;z-index:22"><img src="figures/p03.webp"></div>
+ <div style="position:absolute;left:0;right:0;top:1090px;text-align:center;z-index:30;color:var(--cream)">
+  <div style="font:italic 500 40px 'Cormorant Garamond'">Life is a game. Play it.</div>
+ </div>
+ <div class="billing" style="color:#d9ccb4">A Bob Shen production · <b>Carryistic</b> · <b>Crossing Lives</b> · <b>Heat &amp; Health</b> · <b>Eating Simulator</b> · <b>Asterwind</b> · <b>Six Flights</b> · <b>Bob’s Room</b></div>
+</div>
+
+<script>
+// deterministic torn-paper edges
+let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;
+function torn(){const pts=[];const n=28,j=1.6;
+ const push=(x,y)=>pts.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`);
+ for(let i=0;i<=n;i++)push(i/n*100,r()*j);
+ for(let i=0;i<=n;i++)push(100-r()*j,i/n*100);
+ for(let i=n;i>=0;i--)push(i/n*100,100-r()*j);
+ for(let i=n;i>=0;i--)push(r()*j,i/n*100);
+ return `polygon(${pts.join(',')})`;}
+document.querySelectorAll('[data-torn]').forEach(e=>{e.style.clipPath=torn()});
+// cut-paper letters
+const L=document.getElementById('letters');
+[['B','var(--orange)',-4],['O','var(--cobalt)',3],['B','var(--orange)',-2]].forEach(([c,col,rot])=>{
+ const d=document.createElement('div');d.textContent=c;
+ d.style.cssText=`font:400 420px/1 'Abril Fatface';color:${col};transform:rotate(${rot}deg);filter:drop-shadow(8px 10px 0 rgba(29,26,23,.3));clip-path:${torn()}`;L.append(d)});
+</script>
+</body></html>

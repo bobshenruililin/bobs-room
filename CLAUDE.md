@@ -55,3 +55,7 @@ Prior proposed URL map for eventual release: / for the cover, /room for the enha
 - The earlier astra-room-reimagined branch at 6b38670 is an optional reference for the editorial entrance. Current work starts from the live repository baseline.
 - For each approved scene, Opus can append a worker brief here or link one from the PR: frame and intent, source references, required assets, action into and out of the scene, phone framing, and a visible acceptance criterion. Codex returns the commit, preview and assets for review.
 - For portraits, Bob can upload candid references in chat, labeled “reference only” or “okay to show on the site.” Keep private originals out of the public repository. Choose crops and establish likeness with one paired frame before generating a full set. Codex can use the connected Higgsfield tools once Bob and Opus select the direction.
+
+## Photographic storyboard reading
+
+Open [the photo sourcebook](docs/redesign/photo-sourcebook/README.md) before the first visual review. It includes a ranked shortlist, four illustrated storyboard strips, the climbing-frame cover experiment, the lakeside alternate and a numbered catalog of all 90 photos. Start by comparing the cover invitation in frame 40 with the quiet entrance in frame 57.

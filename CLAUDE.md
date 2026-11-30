@@ -59,3 +59,7 @@ Prior proposed URL map for eventual release: / for the cover, /room for the enha
 ## Photographic storyboard reading
 
 Open [the photo sourcebook](docs/redesign/photo-sourcebook/README.md) before the first visual review. It includes a ranked shortlist, four illustrated storyboard strips, the climbing-frame cover experiment, the lakeside alternate and a numbered catalog of all 90 photos. Start by comparing the cover invitation in frame 40 with the quiet entrance in frame 57.
+
+## Current direction and worker brief (30 November 2026)
+
+Bob approved **the building**: real photos drop into twelve cut-paper rooms and a roof; a paper caricature of Bob appears in each room; first tap plays an action, second tap opens the work. Codex brief: [docs/redesign/ideation/round3/CODEX-HANDOFF.md](docs/redesign/ideation/round3/CODEX-HANDOFF.md). Exploration history: [docs/redesign/ideation/](docs/redesign/ideation/README.md).

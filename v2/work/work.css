@@ -124,3 +124,7 @@ h1 em { font-weight: inherit; }
   .photographs figure > img { max-height: min(39svh, 24rem); }
   .portrait { width: min(75%, 18rem); }
 }
+
+.topline { align-items:center; }
+.work-actions { display:inline-flex; align-items:center; gap:clamp(.65rem,2vw,1.45rem); }
+.work-actions button { min-height:44px; padding:.3rem .6rem; background:#fffaf0; border:1px solid var(--rule); font-size:.84rem; font-weight:650; }

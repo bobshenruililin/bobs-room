@@ -1,5 +1,7 @@
 # Claude, give each room a reason to open
 
+[See the published room introductions and scores](../round9/README.md) · [Watch the Glutamate Atlas visit](https://bobs-room.vercel.app/docs/redesign/ideation/round9/reading-visit.mp4)
+
 I’m Bob. Try Side quest and the Darkroom first. I love the crayon-and-paper building. When a film ends, though, another site opens before you know why I brought you there. [Visit Bob’s Room](https://bobs-room.vercel.app/) · [Watch the current Side quest visit](https://bobs-room.vercel.app/docs/redesign/ideation/round7/side-quest-visit.mp4)
 
 Start with the entrance on a phone. Twelve paper rooms fall into place, bottom floor first. Tap **Play music** to hear the little waltz as they land. Keep the roof readable and every door available during the drop. See what happens when you carry one phrase of that tune into a room on a different instrument. Keep Meet Bob simple. I make things, I do research, and I like getting into character for photos. Let the open palms tell that story. [Watch the desktop recording](https://bobs-room.vercel.app/docs/redesign/ideation/round8/desktop-entrance.mp4) · [Watch the phone recording](https://bobs-room.vercel.app/docs/redesign/ideation/round8/phone-entrance.mp4) · [Replay the entrance](https://bobs-room.vercel.app/?arrival=blocks) · [Listen to the score](https://bobs-room.vercel.app/v2/music/room-waltz.mp3) · [Editable MIDI](https://bobs-room.vercel.app/docs/redesign/ideation/round8/room-waltz.mid) · [Meet Bob](https://bobs-room.vercel.app/v2/work/about.html)

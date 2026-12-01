@@ -621,7 +621,9 @@ let viewportShape=BobFilms.format();
 window.addEventListener('resize',()=>{
   const shape=BobFilms.format(),rotated=shape!==viewportShape;
   viewportShape=shape;
-  render();
+  // A phone can report its final viewport while the first prints are decoding.
+  const waitingForArrival=$('b').classList.contains('waiting-for-prints');
+  render(waitingForArrival);
   if(!active)return;
   if($('full').classList.contains('direct'))return;
   if(rotated&&$('full').classList.contains('projecting')){

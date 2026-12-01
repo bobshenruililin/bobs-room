@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob’s Room · layout studies</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Abril+Fatface&family=Inter:wght@500;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#efe6d4;--paper:#f6efe0;--ink:#1d1a17;--red:#d9532c;--desk:#2a2420}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Inter,sans-serif;background:var(--desk);overflow:hidden;color:var(--ink)}
+.grain:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .38 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.v{display:none;position:absolute;inset:0}
+body[data-v="book"] #book,body[data-v="booksel"] #book,body[data-v="scrap"] #scrap,body[data-v="floors"] #floors,
+body[data-v="pbook1"] #pbook1,body[data-v="pbook2"] #pbook2,body[data-v="pfloors"] #pfloors{display:block}
+/* ---------- A · the book ---------- */
+#book{display:none;place-items:center}
+body[data-v^="book"] #book{display:grid}
+.spread{position:relative;display:flex;height:min(92vh,880px);aspect-ratio:1.33;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.page{position:relative;flex:1;background:var(--paper);overflow:hidden}
+.page.l{border-radius:6px 0 0 6px}.page.r{border-radius:0 6px 6px 0}
+.page.l:before,.page.r:before{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:3;pointer-events:none}
+.page.l:before{right:0;background:linear-gradient(90deg,transparent,rgba(60,40,20,.22))}
+.page.r:before{left:0;background:linear-gradient(-90deg,transparent,rgba(60,40,20,.22))}
+.bld{position:absolute;inset:3% 4% 3% 6%;background:url(world-building.webp) top center/contain no-repeat}
+.rp{position:absolute;inset:7% 9% 6% 12%;display:flex;flex-direction:column}
+.rp h1{font:400 84px/0.95 'Abril Fatface';letter-spacing:.01em}
+.rp .lede{font:italic 500 24px/1.35 'Cormorant Garamond';margin:14px 0 22px;color:#5d5246}
+.toc{list-style:none;padding:0;columns:2;column-gap:28px;font:500 15px/1.95 'Cormorant Garamond'}
+.toc li{display:flex;gap:6px;break-inside:avoid}.toc b{font-weight:700;font-size:17px}
+.toc i{flex:1;border-bottom:1px dotted #b4a790;margin:0 4px 7px}
+.toc span{font:500 11px Inter;letter-spacing:.06em;color:#8f8676;padding-top:6px}
+.foot{margin-top:auto;display:flex;gap:18px;font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase}
+.foot a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.hl{position:absolute;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--red);border-radius:2px;z-index:4}
+.pinned{position:relative;width:64%;align-self:center;background:#fbf8f1;padding:10px 10px 38px;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-3deg);margin:8px 0 18px}
+.pinned img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.pinned .tape{position:absolute;top:-12px;left:38%;width:70px;height:24px;background:rgba(230,215,170,.8);transform:rotate(4deg)}
+.pinned .hw{position:absolute;left:14px;bottom:6px;font:500 22px Caveat;color:#5d5246}
+.rp h2{font:400 46px/1 'Abril Fatface'}.rp .cred{font:500 13px/1.5 Inter;color:#5d5246;margin-top:8px}
+.turn{position:absolute;right:0;bottom:0;width:90px;height:90px;background:linear-gradient(225deg,var(--desk) 50%,#e7ddc8 50%);filter:drop-shadow(-3px -3px 4px rgba(0,0,0,.2));z-index:6}
+.turnlbl{position:absolute;right:100px;bottom:22px;font:500 22px Caveat;color:var(--red);z-index:6}
+/* ---------- B · scrapbook margins ---------- */
+#scrap{background:var(--cream)}
+#scrap .bld{left:50%;width:min(56vh,40vw);right:auto;transform:translateX(-50%);inset-block:2vh 2vh}
+.mpol{position:absolute;background:#fbf8f1;padding:7px 7px 26px;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.mpol img{width:100%;height:100%;object-fit:cover;display:block}
+.mpol b{position:absolute;left:9px;bottom:4px;font:500 17px Caveat;font-weight:500;color:#5d5246}
+#scrap .ttl{position:absolute;left:3vw;top:4vh;font:400 46px/0.95 'Abril Fatface'}
+#scrap .nav{position:absolute;right:3vw;top:5vh;display:flex;gap:16px;font:700 12px Inter;letter-spacing:.14em}
+/* ---------- C · decomposed floors ---------- */
+#floors{background:var(--cream)}
+#floors .ttl{position:absolute;left:3vw;top:3.5vh;font:400 42px 'Abril Fatface'}
+#floors .row{position:absolute;left:0;top:13vh;right:0;bottom:7vh;display:flex;gap:14px;padding:0 3vw;overflow:hidden}
+.crop{flex:0 0 auto;height:100%;background:url(world-building.webp) no-repeat;border-radius:3px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+#floors .hint{position:absolute;left:3vw;bottom:2.5vh;font:500 20px Caveat;color:#5d5246}
+/* ---------- phone ---------- */
+.phone{background:var(--paper)}
+#pbook1 .bld{inset:9% 3% 4% 3%}
+#pbook1 .ttl,#pbook2 .ttl{position:absolute;left:0;right:0;top:2.2%;text-align:center;font:400 34px 'Abril Fatface'}
+#pbook2 .rp{inset:6% 8% 5% 8%}
+#pbook2 .toc{columns:1;font-size:15px;line-height:1.75}
+.pg{position:absolute;bottom:1.4%;left:0;right:0;text-align:center;font:500 18px Caveat;color:#8f8676}
+#pfloors .list{position:absolute;inset:7% 0 0;overflow:hidden;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+#pfloors .ttl{position:absolute;left:16px;top:1.6%;font:400 30px 'Abril Fatface'}
+.rc{flex:0 0 auto;width:100%;aspect-ratio:1.21;background:url(world-building.webp) no-repeat;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.18);position:relative}
+.rc em{position:absolute;left:8px;bottom:8px;background:var(--ink);color:var(--cream);font:700 10px Inter;letter-spacing:.12em;padding:3px 7px;font-style:normal;text-transform:uppercase}
+</style></head>
+<body class="grain">
+<!-- A · BOOK -->
+<div class="v" id="book"><div class="spread">
+ <div class="page l"><div class="bld"></div><div class="hl" id="hl" style="display:none"></div></div>
+ <div class="page r"><div class="rp" id="rp"></div><div class="turn"></div><div class="turnlbl" id="tl">turn the page →</div></div>
+</div></div>
+<!-- B · SCRAPBOOK -->
+<div class="v" id="scrap"><div class="bld"></div><div class="ttl">Bob’s<br>Room</div>
+ <div class="nav"><span>WORK</span><span>ABOUT</span><span>CONTACT</span></div></div>
+<!-- C · FLOORS -->
+<div class="v" id="floors"><div class="ttl">Bob’s Room</div><div class="row" id="row"></div><div class="hint">← the building, floor by floor →</div></div>
+<!-- PHONE -->
+<div class="v phone" id="pbook1"><div class="ttl">Bob’s Room</div><div class="bld"></div><div class="pg">swipe for contents &amp; contact →</div></div>
+<div class="v phone" id="pbook2"><div class="rp" id="prp"></div><div class="pg">← back to the building</div></div>
+<div class="v phone" id="pfloors"><div class="ttl">Bob’s Room</div><div class="list" id="plist"></div></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'book';document.body.dataset.v=v;
+const ROOMS=[['Roof','About',22,40,960,250],['Gallery','Side quest',285,55,345,525],['Darkroom','Six Flights',285,358,645,525],['Kitchen','Eating Simulator',285,655,945,525],
+['Train','Crossing Lives',543,55,345,775],['Stage','Writing',543,358,645,775],['Gym','Asterwind',543,655,945,775],
+['Library','Heat & Health',795,55,345,1022],['Reading room','Say hello',795,358,645,1022],['Balcony','Where I’ve been',795,655,945,1022],
+['Finish line','Pocket Rain',1040,55,345,1285],['Log cabin','Carryistic',1040,358,645,1285],['Meditation','The original room',1040,655,945,1285]];
+const toc=()=>'<ul class="toc">'+ROOMS.map((r,i)=>`<li><b>${r[1]}</b><i></i><span>${r[0].toUpperCase()}</span></li>`).join('')+'</ul>';
+const home=`<h1>Bob’s<br>Room</h1><div class="lede">I study global health and build things for people: sites, games and tools. Every room is something I made, or something that made me.</div>${toc()}<div class="foot"><a>All work</a><a>CV</a><a>Say hello</a></div>`;
+const rp=document.getElementById('rp');
+if(v==='booksel'){rp.innerHTML=`<div class="tag" style="font:700 11px Inter;letter-spacing:.2em;color:#d9532c">ROOM 1·3 · THE KITCHEN</div>
+ <div class="pinned"><span class="tape"></span><img src="frames/26.jpg"><span class="hw">№ 26 · the fridge</span></div>
+ <h2>Eating Simulator</h2><div class="cred">A finished game about eating, made by Bob. Today’s special: one duck.</div>
+ <div class="foot" style="margin-top:18px"><a>Play</a><a>How it was made</a></div>`;
+ const hl=document.getElementById('hl');hl.style.display='block';
+ // map room rect to page: world 1000x1506 drawn with contain inside .bld
+ requestAnimationFrame(()=>{const b=document.querySelector('#book .bld').getBoundingClientRect(),p=document.querySelector('#book .page.l').getBoundingClientRect();
+  const k=Math.min(b.width/1000,b.height/1506),ox=b.left-p.left+(b.width-1000*k)/2,oy=b.top-p.top;const r=[655,285,945,525];
+  Object.assign(hl.style,{left:ox+r[0]*k+'px',top:oy+r[1]*k+'px',width:(r[2]-r[0])*k+'px',height:(r[3]-r[1])*k+'px'})});
+ document.getElementById('tl').textContent='turn the page to play →';}
+else rp.innerHTML=home;
+document.getElementById('prp').innerHTML=home.replace('<h1>Bob’s<br>Room</h1>','<h1 style="font-size:52px">Contents</h1>');
+// B: polaroids in the margins
+if(v==='scrap'){const S=document.getElementById('scrap');const P=[['40','the climb'],['26','the fridge'],['03','the statue'],['63','the train'],['76','the log'],['52','the poster'],['67','the goat'],['21','10K']];
+ let s=3;const r=()=>(s=(s*9301+49297)%233280)/233280;
+ P.forEach((p,i)=>{const left=i<4,j=i%4;const d=document.createElement('div');d.className='mpol';
+  const w=Math.min(innerWidth*.13,190),h=w*1.15;d.style.cssText=`width:${w}px;height:${h+19}px;top:${12+j*21}vh;${left?'left':'right'}:${(left?4:4)+(j%2)*7}vw;transform:rotate(${(r()-.5)*14}deg)`;
+  d.innerHTML=`<img src="frames/${p[0]}.jpg" style="height:${h-7}px"><b>№ ${p[0]} · ${p[1]}</b>`;S.append(d)})}
+// C: floors as crops
+if(v==='floors'){const row=document.getElementById('row');const H=row.clientHeight;const k=H/(250-22);
+ ROOMS.forEach(r=>{const w=r[4]-r[3],h=r[5]-r[2],kk=H/h;const c=document.createElement('div');c.className='crop';c.style.width=w*kk+'px';c.style.backgroundSize=`${1000*kk}px ${1506*kk}px`;c.style.backgroundPosition=`${-r[3]*kk}px ${-r[2]*kk}px`;row.append(c)})}
+if(v==='pfloors'){const L=document.getElementById('plist');ROOMS.slice(1).forEach(r=>{const W=L.clientWidth-28,kk=W/(r[4]-r[3]);const c=document.createElement('div');c.className='rc';
+ c.style.height=(r[5]-r[2])*kk+'px';c.style.aspectRatio='auto';c.style.backgroundSize=`${1000*kk}px ${1506*kk}px`;c.style.backgroundPosition=`${-r[3]*kk}px ${-r[2]*kk}px`;c.innerHTML=`<em>${r[0]} · ${r[1]}</em>`;L.append(c)})}
+</script>
+</body></html>

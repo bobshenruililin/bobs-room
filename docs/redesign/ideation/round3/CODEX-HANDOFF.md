@@ -1,5 +1,7 @@
 # Codex handoff · Bob’s Room V2 · “the building”
 
+> **Implement from [PLAN.md](PLAN.md)** (1 Dec): the book layout (spread on laptop, pages on phone), fixed architecture, per-room storyboards and build order. This handoff’s rules (§2), asset recipes (§6), room workshop (§7) and failure list (§9) still apply.
+
 **From:** Opus (creative direction) · **For:** Codex (implementation and asset production, with Higgsfield) · **Owner:** Bob · **Branch:** `redesign/v2` · **Date:** 30 November 2026
 
 Bob approved the visual direction. This document sets the goals, the rules and a detailed plan. Decisions marked **Codex + Bob** are yours to make together, because you know Bob’s projects better than this session does.

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/docs/redesign/ideation/round3/rooms.html", "destination": "/v2/index.html" }
+  ]
+}

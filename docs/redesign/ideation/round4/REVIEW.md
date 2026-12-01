@@ -4,6 +4,8 @@ Enter at `/v2/` on the redesign preview. Open any window, or add `?room=cabin&ta
 
 Bob asked for moments a stranger can recognise. He mentioned Mickey Mouse, Doraemon, GTA, Minecraft and Lego as examples of that familiarity. Opus’s original genres still fit. The cabin pays off like a music video because the destination actually has fifteen coloured rays. The train changes cities because the next screen asks whose day crosses a border. The connection belongs to each project.
 
+[Watch the phone recording](review/darkroom-on-phone.mp4) to see Darkroom B go from rocking the tray to Bob’s actual darkroom photograph and into the opening of Yan’s notebook. [See the three shots in the opening](films/opening/sequence.jpg).
+
 ## Three rooms to screen together
 
 | Room | What to watch for | What the visitor does next |

@@ -1,0 +1,133 @@
+{
+  "balcony": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "cabin": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "darkroom": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "finish": {
+    "wide": [
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "gallery": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "gym": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "kitchen": {
+    "wide": [
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "library": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "meditation": {
+    "wide": [
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "opening": {
+    "wide": true,
+    "phone": true
+  },
+  "reading": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "roof": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "stage": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  },
+  "train": {
+    "wide": [
+      "a",
+      "b"
+    ],
+    "phone": [
+      "a",
+      "b"
+    ]
+  }
+}

@@ -102,7 +102,7 @@ On first visit, an 8–10 s **cold open** in Bob’s favourite style (to choose 
 
 The gallery exemplar was **blocked by the provider’s content filter** (the room’s statue is a classical nude). The screening build uses a regenerated **robed** statue and two new takes in each orientation.
 
-Prototype notes: films that need seeking (`scrub`, `hold`) must be served with HTTP range support. Vercel does this. The prototype loads them as blobs so they also work on the local dev server.
+Prototype notes: films that need seeking (`scrub`, `hold`) must be served with HTTP range support. Vercel does this. The local dev server also accepts byte ranges. The player buffers gesture-driven films for accurate scrubbing on static hosts.
 
 ## 10 · The prompts, room by room (render these)
 

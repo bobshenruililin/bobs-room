@@ -1,25 +1,455 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bob’s Room · The films</title>
-  <script>
-    const building = new URL('../docs/redesign/ideation/round3/rooms.html', location.href);
-    building.search = location.search;
-    building.hash = location.hash;
-    location.replace(building.href);
-  </script>
-  <link rel="stylesheet" href="work/work.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob’s Room</title>
+<base href="/docs/redesign/ideation/round3/">
+<script>
+  // Preserve a repository prefix on project Pages as well as the full historical prototype URL.
+  const entry=location.pathname.match(/^(.*)\/(?:v2(?:\/index\.html|\/)?|docs\/redesign\/ideation\/round3\/rooms\.html)$/);
+  if(entry?.[1])document.querySelector('base').href=entry[1]+'/docs/redesign/ideation/round3/';
+  // On a first visit, request the sky before the twelve rooms behind it.
+  const openingQuery=new URLSearchParams(location.search);
+  let firstVisit=!['room','open','clean'].some(key=>openingQuery.has(key)) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{if(localStorage.getItem('bobs-room-opening'))firstVisit=false;}catch{}
+  const openingShape=innerWidth<innerHeight?'phone':'wide';
+  const openingPoster='grid/opening-'+openingShape+'.webp';
+  function preloadRoomImage(href){
+    const link=document.createElement('link');
+    link.rel='preload';link.as='image';link.fetchPriority='high';link.href=href;
+    document.head.append(link);
+  }
+  if(firstVisit)preloadRoomImage(openingPoster);
+  preloadRoomImage(matchMedia('(max-width:600px) and (orientation:portrait)').matches?'grid/roof-phone.webp':'grid/world.webp');
+</script>
+
+<style>
+:root{--paper:#efe4cf;--slab:#e6d8bd;--ink:#1d1a17;--red:#d9532c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--slab);font-family:Inter,sans-serif;color:var(--ink)}
+body.fit{overflow:hidden}
+#b{position:relative;width:100vw}
+.cell{position:absolute;overflow:hidden;background:#c9b998 no-repeat;cursor:pointer;border:0;padding:0;
+ box-shadow:inset 0 0 0 1px rgba(60,40,20,.25),inset 0 10px 18px rgba(40,25,10,.25);transition:filter .2s}
+.cell:hover,.cell:focus-visible{filter:brightness(1.06) saturate(1.08);outline:3px solid #fbf6ea;outline-offset:-3px;z-index:2}
+.cell img.fig{position:absolute;pointer-events:none;transform-origin:50% 100%;
+ filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
+.cell .nm{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#efe6d4;font:700 10px Inter;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;opacity:0;transition:opacity .15s}
+.cell:hover .nm,.cell:focus-visible .nm{opacity:1}
+.roof{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#2747b8 no-repeat}
+.roof h1{position:absolute;left:3vw;top:50%;transform:translateY(-50%);font:400 clamp(40px,6.4vw,104px)/0.9 'Abril Fatface';color:#fbf6ea;text-shadow:3px 4px 0 rgba(29,26,23,.35);z-index:3}
+.filler{background:var(--paper);display:grid;place-items:center}
+.filler svg{width:62%;height:62%;opacity:.85}
+.filler .hw{position:absolute;left:10px;bottom:6px;font:500 18px Caveat;color:#7d7060}
+/* full-bleed room */
+#full{position:fixed;inset:0;z-index:20;display:none;background:#000 no-repeat}
+#full.on{display:block}
+#full img.fig{position:absolute;transform-origin:50% 100%;filter:drop-shadow(3px 0 0 #f6efe0) drop-shadow(-3px 0 0 #f6efe0) drop-shadow(0 3px 0 #f6efe0) drop-shadow(0 -3px 0 #f6efe0) drop-shadow(8px 10px 0 rgba(30,20,10,.3))}
+#full .bar{position:absolute;left:0;right:0;bottom:0;padding:22px 4vw 26px;background:linear-gradient(transparent,rgba(20,16,12,.85) 40%);color:#efe6d4;display:flex;align-items:flex-end;gap:24px}
+#full h2{font:400 clamp(30px,4.4vw,64px)/1 'Abril Fatface'}#full p{font:500 14px/1.5 Inter;opacity:.85;margin-top:6px}
+#full .go{margin-left:auto;font:700 13px Inter;letter-spacing:.12em;background:#efe6d4;color:var(--ink);padding:12px 16px;white-space:nowrap}
+#full .x{position:absolute;right:3vw;top:3vh;font:700 13px Inter;letter-spacing:.12em;background:#efe6d4;padding:9px 12px;cursor:pointer}
+#full .say{position:absolute;background:#fbf8f1;font:italic 500 22px 'Cormorant Garamond';padding:8px 14px;border-radius:16px;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+#full .photo{position:absolute;inset:0;background:#111 center/cover no-repeat;transition:opacity .6s;animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+#full .paper{position:absolute;inset:0;z-index:1}
+#full .paper img.fig{z-index:2}
+#full .bar,#full .x,#full .say{z-index:5}
+#full .dots{display:flex;gap:6px;margin-top:10px}#full .dots i{width:7px;height:7px;border-radius:50%;background:rgba(239,230,212,.4)}#full .dots i.on{background:#efe6d4}
+#hello{position:fixed;right:16px;bottom:16px;transition:all .2s;z-index:30;background:var(--ink);color:#efe6d4;font:700 13px Inter;letter-spacing:.1em;padding:12px 16px;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.3);text-decoration:none}
+body.open #hello{top:16px;bottom:auto;right:150px}
+.cell.drop{filter:brightness(1.15);outline:4px dashed #fbf6ea;outline-offset:-6px}
+.roof h1{pointer-events:none}
+.roof img.fig{position:absolute;z-index:3;filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
+body{-webkit-user-select:none;user-select:none}
+@media (min-aspect-ratio:61/100),(max-aspect-ratio:45/100){.grounded-portrait #fv{object-fit:contain;background:#260d0d}}
+#fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;display:none;background:#000}
+#full .hint{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:6;background:rgba(20,16,12,.75);color:#efe6d4;font:500 22px Caveat,cursive;padding:6px 16px;border-radius:20px;display:none;pointer-events:none}
+#full .snd{position:absolute;left:3vw;top:3vh;z-index:6;font:700 12px Inter;letter-spacing:.12em;background:#efe6d4;padding:9px 12px;cursor:pointer;display:none}
+@font-face{font-family:'Abril Fatface';src:url('../../../../assets/fonts/fraunces-latin.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Inter;src:url('../../../../assets/fonts/dm-sans-latin.woff2') format('woff2');font-display:swap}
+button,select{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #3864cb;outline-offset:-3px}
+[hidden]{display:none!important}
+#full .paper{touch-action:none;overflow:hidden}
+#full .hint{display:block;max-width:92vw;text-align:center;font:600 15px/1.3 Inter,sans-serif;top:auto;bottom:20%}
+#full .x,#full .snd,.film-controls button,.film-controls select,#intro button{position:static;display:inline-block;border:0;border-radius:3px;color:#211a13;background:#f2e8d7;padding:9px 12px;font:700 12px/1.25 Inter,sans-serif;min-height:40px}
+.film-controls{position:absolute;inset:12px auto auto 12px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:5px;max-width:calc(100% - 146px)}
+#full .go{text-decoration:none}
+#full .bar{pointer-events:none;transition:opacity .18s ease}
+#full.projecting .bar,#full.projecting .say{opacity:0!important;pointer-events:none}
+#full .bar a{pointer-events:auto}
+body.open #hello{right:12px;top:12px;font-size:11px}
+#intro{position:fixed;inset:0;z-index:25;background:#17151f}
+#intro video{display:block;width:100%;height:100%;object-fit:cover}
+#intro button{position:absolute;top:12px;left:12px}
+#fplate{position:absolute;inset:1.2% 0;width:100%;height:97.6%;object-fit:contain;z-index:1}
+#fpaper.has-plate::before{content:"";position:absolute;inset:-22px;background:inherit;filter:blur(18px) brightness(.64)}
+#fcapture{position:absolute;z-index:4;transform:translate(-50%,-50%);width:clamp(74px,12vw,160px);height:clamp(65px,12vh,115px);border:1px dashed #f7edd0;border-radius:50%;background:transparent;box-shadow:0 0 0 1px #392d24a8;cursor:grab}
+#fcapture:hover,#fcapture:focus-visible{border:2px solid #fff8d5;box-shadow:0 0 0 2px #50442a}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.roof .hero{transition:transform .2s ease}.roof:hover .hero,.roof:focus-visible .hero{transform:rotate(-4deg)}}
+#flens{position:absolute;z-index:4;width:clamp(108px,17vmin,220px);aspect-ratio:1;border:2px solid #f6ead0;border-radius:50%;box-shadow:0 3px 14px #20191282;pointer-events:none}
+#namecard{position:absolute;left:5%;bottom:24%;padding:9px 13px;color:#302515;background:#efdbb0;font:700 clamp(16px,2.3vw,38px)/1.25 Inter,sans-serif;transform:rotate(-3deg);z-index:4}
+.clean #full .film-controls,.clean #full .bar,.clean #full .say,.clean #hello{display:none!important}
+@media(prefers-reduced-motion:reduce){#full .photo{animation:none!important}*{scroll-behavior:auto!important}}
+@media(max-width:540px){.film-controls{max-width:calc(100% - 122px)}#full .bar{gap:8px;padding:18px 14px}.film-controls button,.film-controls select,#full .x,#full .snd{font-size:11px;padding:7px}#full .hint{bottom:25%}}
+</style></head>
 <body>
-  <main class="no-js">
-    <h1>Bob’s Room</h1>
-    <p><a href="../docs/redesign/ideation/round3/rooms.html">Enter the building</a></p>
-    <nav aria-label="Portfolio">
-      <a href="work/about.html">Meet Bob</a> · <a href="work/gallery.html">Photographs</a> ·
-      <a href="../assets/Shen-Ruililin-CV.pdf">Read the CV</a> · <a href="mailto:bobshenruililin@gmail.com">Say hello</a>
-    </nav>
-  </main>
-</body>
-</html>
+<main id="b" aria-label="Bob’s Room"></main>
+<noscript><h1>Bob’s Room</h1><nav aria-label="Portfolio"><a href="../../../../v2/work/about.html">Meet Bob</a> · <a href="../../../../v2/work/gallery.html">Photographs</a> · <a href="../../../../assets/Shen-Ruililin-CV.pdf">Read my CV</a></nav></noscript><nav aria-label="Contact"><a id="hello">SAY HELLO</a></nav>
+<div id="full" role="dialog" aria-labelledby="ft">
+  <div class="photo" id="fp"></div>
+  <div class="paper" id="fpaper"><img id="fplate" alt="" hidden><img class="fig" id="ff" alt=""><video id="fv" playsinline muted preload="metadata" aria-labelledby="ft"></video><span id="namecard" hidden>BOB · global health · builds things</span></div>
+  <canvas id="flens" aria-hidden="true" hidden></canvas>
+  <button id="fcapture" type="button" aria-label="Catch the map" hidden></button>
+  <div class="film-controls">
+    <button type="button" class="x" id="fx">← Building</button>
+    <select id="ftake" aria-label="Film take" hidden></select>
+    <button type="button" id="fplay" hidden>Play film</button>
+    <button type="button" id="freplay" hidden>Replay</button>
+    <button type="button" id="fskip" hidden>Show photo</button>
+    <button type="button" class="snd" id="fsnd" aria-pressed="false" hidden>Sound off</button>
+  </div>
+  <div class="hint" id="fh" role="status" hidden></div><div class="say" id="fs"></div>
+  <div class="bar"><div><h2 id="ft"></h2><p id="fbridge" hidden></p><p id="fc"></p><div class="dots" id="fd"></div></div><a class="go" id="fgo">GO IN →</a></div>
+</div>
+<div id="intro" hidden><video muted playsinline></video><button type="button">Skip opening</button></div>
+<script src="../../../../v2/work/destinations.js"></script>
+<script src="room-films.js"></script>
+<script>
+const WORLD='world-building.webp';
+const smallGrid=matchMedia('(max-width:600px) and (orientation:portrait)');
+// Rooms decomposed from the building (production: each room is generated as its own image with bleed)
+const ROOF={r:[40,22,960,250],cast:[{id:'p40b',a:.566,cx:700,h:185},{id:'p19',a:.504,cx:380,h:150,top:36}]};
+const R=[
+ {n:'Gallery',to:'Side quest',r:[55,285,345,525],c:{id:'p03b',a:.597,cx:150,h:150},say:'the statue is not impressed.',cr:'Six statues, six answers',ph:['03','64','69','65']},
+ {n:'Darkroom',to:'Six Flights',r:[358,285,645,525],c:{id:'p34',a:.63,cx:120,h:200},say:'developing…',cr:'Course films · group project',ph:['34']},
+ {n:'Kitchen',to:'Eating Simulator',r:[655,285,945,525],c:{id:'p26b',a:.447,cx:95,h:205,flip:1},say:'today’s special: one duck.',cr:'A finished game',ph:['26','17']},
+ {n:'Train',to:'Crossing Lives',r:[55,543,345,775],c:{id:'p63',a:.432,cx:150,h:190},say:'next stop: the other side.',cr:'Research: Jamie Ko · interactive visualisation: Bob',ph:['63']},
+ {n:'Stage',to:'CV',r:[358,543,645,775],c:{id:'p09',a:.352,cx:143,h:200},say:'I’d like to thank the fridge.',cr:'Education, research, awards (incl. City Literary Awards 2026) · PDF',ph:['09']},
+ {n:'Gym',to:'Asterwind',r:[655,543,945,775],c:{id:'p54',a:1.524,cx:140,h:140},say:'holding it together.',cr:'Leadership paper theatre · group project',ph:['54']},
+ {n:'Library',to:'Heat & Health',r:[55,795,345,1022],c:{id:'p52',a:.348,cx:145,h:195},say:'it’s getting hot in here.',cr:'Laidlaw research · Hong Kong',ph:['52']},
+ {n:'Reading room',to:'Glutamate Atlas',r:[358,795,645,1022],c:{id:'p67b',a:.337,cx:185,h:218},say:'baa.',cr:'Research visualisation · pairing to confirm',ph:['67']},
+ {n:'Balcony',to:'GX Board Counter',r:[655,795,945,1022],c:{id:'p15',a:1.225,cx:200,h:150},say:'do not disturb.',cr:'Technology for people · pairing to confirm',ph:['15']},
+ {n:'Finish line',to:'Pocket Rain',r:[55,1040,345,1285],c:{id:'p21',a:.5,cx:145,h:205},say:'10K. heart full.',cr:'GX Foundation story',ph:['21','33']},
+ {n:'Log cabin',to:'Carryistic',r:[358,1040,645,1285],c:{id:'p76',a:.626,cx:110,h:210},say:'carry-istic.',cr:'Designed & built by Bob · art & photography by Carry',ph:['76','47']},
+ {n:'Meditation',to:'The original room',r:[655,1040,945,1285],c:{id:'p85',a:.594,cx:110,h:180},say:'ommm… the old room is through here.',cr:'Bob’s Room V1',ph:['85','78']},
+];
+const NAT=290/240; // natural room aspect
+const GAP=6;
+// Twelve rooms always on one screen: try every split of 12 and flex the roof height and an optional side margin
+function layout(W,H){
+ const N=R.length, portrait=W/H<0.9;
+ const roofMin=H*(portrait?0.1:0.12), roofMax=H*0.3;
+ let best=null;
+ for(const c of [2,3,4,6]){const r=N/c;
+  for(const side of (portrait?[false]:[false,true])){
+   const sMin=side?W*0.14:0, sMax=side?W*0.32:0;
+   for(let i=0;i<=24;i++)for(let j=0;j<=(side?24:0);j++){
+    const roofH=roofMin+(roofMax-roofMin)*i/24, sideW=sMin+(sMax-sMin)*j/24;
+    const cw=(W-sideW-GAP*(c+1))/c, ch=(H-roofH-GAP*(r+1))/r; if(cw<40||ch<40)continue;
+    const cost=Math.abs(Math.log((cw/ch)/NAT)) + 0.25*(roofH/H-0.12) + (side?0.02:0);
+    if(!best||cost<best.cost)best={c,r,cw,ch,roofH,sideW,cost,side};}}}
+ return best;
+}
+function cover(el,rect,cw,ch,cast){ // cover-crop the room to the box, keeping the character fully visible when possible
+ const [x0,y0,x1,y1]=rect,w=x1-x0,h=y1-y0;let k=Math.max(cw/w,ch/h);
+ const fx=cast?Math.min(1,Math.max(0,(cast.cx/w))):0.5, ox=(w*k-cw)*fx;
+ let oy=(h*k-ch);                                   // default: bottom-aligned (floor visible)
+ if(cast&&cast.h){const figTop=((cast.top!=null?cast.top:(h-cast.h-12)))*k, head=0.06*ch;
+  if(figTop-oy<head)oy=Math.max(0,figTop-head);}      // head-safe: lift the crop until the head clears
+ if(el.classList.contains('roof')&&smallGrid.matches){
+  el.style.backgroundImage='url(grid/roof-phone.webp)';el.style.backgroundSize=`${w*k}px ${h*k}px`;el.style.backgroundPosition=`${-ox}px ${-oy}px`;
+ }else{
+  el.style.backgroundImage=`url(${el.id==='fpaper'?WORLD:smallGrid.matches?'grid/world-phone.webp':'grid/world.webp'})`;el.style.backgroundSize=`${1000*k}px ${1506*k}px`;el.style.backgroundPosition=`${-x0*k-ox}px ${-y0*k-oy}px`;
+ }
+
+ return {k,ox,oy,h};
+}
+function figure(parent,c,geo,cw,ch){const img=document.createElement('img');img.className='fig';img.src=`grid/figures/${c.id}.webp`;img.alt='';
+ const fh=Math.min(c.h*geo.k,ch*.80,cw*.94/c.a),fw=fh*c.a;
+ const top=Math.min(ch-fh,Math.max(ch*.06,(geo.h-12)*geo.k-geo.oy-fh));
+ img.style.cssText=`width:${fw}px;left:${Math.max(0,Math.min(cw-fw,c.cx*geo.k-fw/2-geo.ox))}px;top:${top}px`+(c.flip?';transform:scaleX(-1)':'');parent.append(img);return img}
+function buildRoof(roof,BW,RH){
+ const geo=cover(roof,ROOF.r,BW,RH,{cx:560});            // whole roof image, cover crop, floor kept
+ const [x0,y0]=ROOF.r, S=(wx,wy)=>[(wx-x0)*geo.k-geo.ox,(wy-y0)*geo.k-geo.oy];
+ const add=(id,a,h,ax,ay,rot)=>{const im=document.createElement('img');im.className='fig';im.alt='';im.src=`grid/figures/${id}.webp`;im.draggable=false;
+  const w=h*a;im.dataset.w=w;im.dataset.h=h;im.dataset.angle=rot||0;im.style.cssText=`width:${w}px;left:${ax-w/2}px;top:${ay-h}px`+(rot?`;transform:rotate(${rot}deg)`:'');roof.append(im);return im};
+ const [dx,dy]=S(706,246), [tx,ty]=S(330,124);
+ const hero=add('p40b',.566,Math.min(RH*0.78,RH-8),dx,dy);hero.classList.add('hero');
+ const leap=add('p19',.504,RH*0.42,tx+RH*0.12,ty+RH*0.05,-6);
+ enableDrag(hero);
+}
+// Use the rotated image bounds so the leaping figure clears both the title and the roof edge.
+function resolve(roof,figures){
+ const bounds=roof.getBoundingClientRect();
+ const blocked=[roof.querySelector('h1'),document.getElementById('hello')].filter(Boolean).map(el=>{
+   const r=el.getBoundingClientRect();
+   return {left:r.left-bounds.left,right:r.right-bounds.left,top:r.top-bounds.top,bottom:r.bottom-bounds.top};
+ });
+ for(const figure of figures){
+   let w=Number(figure.dataset.w),h=Number(figure.dataset.h);
+   const originX=parseFloat(figure.style.left)+w/2,foot=parseFloat(figure.style.top)+h;
+   const angle=Number(figure.dataset.angle)*Math.PI/180;
+   for(let attempt=0;attempt<18;attempt++,w*=.85,h*=.85){
+     const boxW=Math.abs(Math.cos(angle))*w+Math.abs(Math.sin(angle))*h;
+     const boxH=Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h;
+     const headroom=bounds.height*.06+1;
+     if(boxH+headroom>bounds.height)continue;
+     const top=Math.max(headroom,Math.min(bounds.height-boxH,foot-h/2-boxH/2));
+     const left=Math.max(2,Math.min(bounds.width-boxW-2,originX-boxW/2));
+     const positions=[left,...blocked.map(b=>b.right+6).filter(x=>x>=left).sort((a,b)=>a-b),
+       ...blocked.map(b=>b.left-boxW-6).filter(x=>x<=left).sort((a,b)=>b-a)];
+     const x=positions.find(x=>x>=1&&x+boxW<bounds.width&&blocked.every(b=>
+       x+boxW<=b.left-2||x>=b.right+2||top+boxH<=b.top-2||top>=b.bottom+2));
+     if(x===undefined)continue;
+     figure.style.width=w+'px';figure.style.left=(x+(boxW-w)/2)+'px';figure.style.top=(top+(boxH-h)/2)+'px';
+     blocked.push({left:x,right:x+boxW,top,bottom:top+boxH});break;
+   }
+ }
+}
+function render(){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
+ if(!L)return;
+ document.body.classList.add('fit');b.style.height=H+'px';
+ // optional side margin: paper, title in black
+ if(L.side){const sd=document.createElement('div');sd.className='side';sd.style.cssText=`position:absolute;left:0;top:0;bottom:0;width:${L.sideW}px;background:var(--paper)`;
+  sd.innerHTML=`<h1 style="position:absolute;left:12%;right:8%;bottom:9%;font:400 ${Math.min(L.sideW*0.26,110)}px/0.9 'Abril Fatface';color:var(--ink)">Bob’s<br>Room</h1>`;b.append(sd);}
+ const X0=L.sideW, BW=W-L.sideW;
+ const roof=document.createElement('div');roof.className='roof';roof.style.cssText=`left:${X0}px;width:${BW}px;height:${L.roofH}px`;b.append(roof);
+ buildRoof(roof,BW,L.roofH);
+ roof.style.cursor='pointer';roof.tabIndex=0;roof.dataset.room='Roof';roof.setAttribute('role','button');roof.setAttribute('aria-label','Bob’s Room roof: About Bob');
+ roof.onclick=()=>open(roofRoom);
+ roof.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();roof.click()}};
+ if(!L.side)roof.insertAdjacentHTML('beforeend',`<h1 style="font-size:${Math.min(L.roofH*0.36,104)}px">Bob’s<br>Room</h1>`);
+ resolve(roof,[...roof.querySelectorAll('img.fig')]);
+ R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
+  const x=X0+GAP+col*(L.cw+GAP),y=L.roofH+GAP+row*(L.ch+GAP);
+  const btn=document.createElement('button');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;
+  b.append(btn);const geo=cover(btn,room.r,L.cw,L.ch,room.c);const cast=figure(btn,room.c,geo,L.cw,L.ch);
+  if(room.n==='Gallery'){
+    btn.style.backgroundImage='url(grid/gallery.webp)';btn.style.backgroundSize='cover';btn.style.backgroundPosition='center';cast.style.opacity='0';
+  }
+  btn.dataset.room=room.n;btn.setAttribute('aria-label',`${room.n}: ${room.to}`);
+  btn.insertAdjacentHTML('beforeend',`<span class="nm">${room.to}</span>`);btn.onclick=()=>open(room);});
+ window.__L=L;
+}
+const roofRoom={n:'Roof',to:'About Bob',r:ROOF.r,c:ROOF.cast[0],say:'hi, I’m Bob.',cr:'Global health at HKU · I build sites, games and tools for people',ph:['40','46','74']};
+let cyc=0,film=null,tearFrame=0,generation=0,active=null,currentTake='a',entrance=null;
+const $=id=>document.getElementById(id);
+const slug=room=>BobFilms.idFor(room.n);
+const requestedRoom=value=>[roofRoom,...R].find(room=>slug(room)===value||room.n.toLowerCase().replace(/ /g,'-')===value)||(/^\d+$/.test(value||'')?R[Number(value)]:null);
+const hasDestinations=!!window.BobDestinations;
+if(hasDestinations)$('hello').href=BobDestinations.contactURL;
+function disposeFilm(){
+  generation++;
+  entrance?.cancel();entrance=null;
+  clearInterval(cyc);cancelAnimationFrame(tearFrame);
+  if(film)film.stop();
+  film=null;
+  $('namecard').hidden=true;
+}
+function enableDrag(hero){let ghost=null,dx=0,dy=0,over=null,moved=false;
+ hero.addEventListener('click',e=>e.stopPropagation());
+ hero.addEventListener('pointercancel',()=>{ghost?.remove();ghost=null;hero.style.opacity=1;over?.classList.remove('drop');over=null;});
+ hero.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=hero.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;moved=false;
+  ghost=hero.cloneNode();ghost.style.cssText=`position:fixed;z-index:40;width:${r.width}px;left:${r.left}px;top:${r.top}px;pointer-events:none;transform:rotate(-8deg) scale(1.08);transition:transform .15s`;
+  document.body.append(ghost);hero.style.opacity=.25;hero.setPointerCapture(e.pointerId)});
+ hero.addEventListener('pointermove',e=>{if(!ghost)return;moved=true;ghost.style.left=e.clientX-dx+'px';ghost.style.top=e.clientY-dy+'px';
+  ghost.style.display='none';const el=document.elementFromPoint(e.clientX,e.clientY);ghost.style.display='';const cell=el&&el.closest('.cell');
+  if(over&&over!==cell)over.classList.remove('drop');over=cell;if(cell)cell.classList.add('drop')});
+ hero.addEventListener('pointerup',e=>{if(!ghost)return;const target=over;hero.style.opacity=1;
+  if(target&&moved){const r=target.getBoundingClientRect();ghost.style.transition='all .35s cubic-bezier(.3,1.4,.5,1)';ghost.style.left=r.left+r.width/2-parseFloat(ghost.style.width)/2+'px';ghost.style.top=r.top+r.height*0.25+'px';ghost.style.transform='scale(.6)';
+   setTimeout(()=>{ghost.remove();ghost=null;target.classList.remove('drop');target.click()},360)}
+  else{ghost.remove();ghost=null;if(!moved)document.querySelector('.roof').click()}over=null});}
+function torn(frac){const n=24,pts=[];let t=7;const r=()=>(t=(t*9301+49297)%233280)/233280;
+ pts.push('0% 0%','100% 0%');for(let i=n;i>=0;i--){pts.push(`${i/n*100}% ${Math.max(0,(1-frac)*100+(r()-.5)*6)}%`)}return `polygon(${pts.join(',')})`}
+function drawPaper(room){
+  const W=innerWidth,H=innerHeight,c=room.c,geo=cover($('fpaper'),room.r,W,H,c);
+  const height=Math.min(c.h*geo.k,H*.72,W*.90/c.a),width=height*c.a;
+  const feet=(geo.h-12)*geo.k-geo.oy;
+  const left=Math.max(0,Math.min(W-width,c.cx*geo.k-geo.ox-width/2));
+  const top=Math.max(H*.06,Math.min(H-height,feet-height));
+  const plate=$('fplate'),paper=$('fpaper');
+  const containPlate=(room.n==='Gallery'&&BobFilms.format()==='wide')||(room.n==='Darkroom'&&BobFilms.format()==='phone'&&innerWidth/innerHeight>.61);
+  plate.hidden=!containPlate;paper.classList.toggle('has-plate',containPlate);
+  const plateOnly=room.n==='Gallery'||(room.n==='Darkroom'&&BobFilms.format()==='phone');
+  if(plateOnly){
+    const plateURL='../round4/films/'+slug(room)+'/'+BobFilms.format()+'-start.jpg';
+    if(containPlate)plate.src=plateURL;
+    paper.style.backgroundImage='url('+plateURL+')';
+    paper.style.backgroundSize='cover';paper.style.backgroundPosition=room.n==='Gallery'?'center bottom':'center';
+  }
+  $('fp').style.backgroundPosition=room.n==='Darkroom'?(BobFilms.format()==='phone'?'80% center':'center 60%'):'center';
+  paper.classList.toggle('grounded-portrait',room.n==='Darkroom'&&BobFilms.format()==='phone');
+  const ff=$('ff');ff.hidden=plateOnly;ff.src='figures/'+c.id+'.webp';
+  ff.style.cssText='width:'+width+'px;left:'+left+'px;top:'+top+'px;'+(c.flip?'transform:scaleX(-1)':'');
+  const say=$('fs');say.textContent=room.say;say.style.left=Math.max(12,left+width*.5-64)+'px';say.style.top=Math.max(12,top-55)+'px';say.style.opacity=1;
+}
+function setURL(room,method='replaceState'){
+  const url=new URL(location.href);
+  for(const key of ['open','room','take','stay','clean'])url.searchParams.delete(key);
+  if(room){url.searchParams.set('room',slug(room));if(currentTake!=='a')url.searchParams.set('take',currentTake);}
+  const openedFromBuilding=!!room&&(method==='pushState'||history.state?.openedFromBuilding===true);
+  history[method]({openedFromBuilding},'',url);
+}
+function tear(room,stay,fromFilm=false){
+  cancelAnimationFrame(tearFrame);clearInterval(cyc);
+  $('full').classList.remove('projecting');$('full').querySelector('.bar').inert=false;
+  const ph=room.ph||[],p=$('fpaper'),say=$('fs'),photo=$('fp'),dots=$('fd');
+  if(!ph.length)return;
+  let k=0;
+  function show(){
+    photo.style.backgroundImage='url(frames/'+ph[k]+'.jpg)';
+    photo.style.animation='none';
+    void photo.offsetWidth;photo.style.animation='';
+    [...dots.children].forEach((dot,i)=>dot.classList.toggle('on',i===k));
+  }
+  show();
+  const proof=window.BobDestinations?.rooms?.[room.n];
+  if(proof&&!stay){$('fbridge').textContent=proof.bridge||'';$('fbridge').hidden=!proof.bridge;}
+  const reduced=BobFilms.motion.matches;
+  const t0=performance.now()+(reduced||stay==='mid'?0:fromFilm?75:900);
+  function step(now){
+    const frac=Math.max(0,Math.min(1,(now-t0)/(reduced?180:760)));
+    if(reduced)p.style.opacity=1-frac;
+    else p.style.clipPath=torn(stay==='mid'?Math.min(.5,frac):frac);
+    say.style.opacity=1-frac;
+    if(frac<1&&!(stay==='mid'&&frac>=.5)){tearFrame=requestAnimationFrame(step);return;}
+    if(stay!=='mid')p.style.visibility='hidden';
+    if(ph.length>1&&!stay&&!reduced)cyc=setInterval(()=>{k=(k+1)%ph.length;show()},3200);
+  }
+  tearFrame=requestAnimationFrame(step);
+}
+async function open(room,stay,fromURL=false,resume=null){
+  if(!room)return;
+  const previous=active;
+  BobFilms.clearWarm();disposeFilm();
+  const version=generation;
+  active=room;
+  if(!fromURL&&!stay&&previous!==room)currentTake='a';
+  if(!fromURL&&!stay)setURL(room,previous?'replaceState':'pushState');
+  const F=$('full'),P=$('fpaper'),take=$('ftake');
+  $('b').inert=true;F.classList.add('on');document.body.classList.add('open');
+  P.style.clipPath='none';P.style.opacity=1;P.style.visibility='visible';
+  F.classList.remove('projecting');F.querySelector('.bar').inert=false;
+  if(!previous&&!fromURL&&!stay&&!BobFilms.motion.matches){
+    const origin=document.querySelector('[data-room="'+room.n+'"]').getBoundingClientRect();
+    entrance=F.animate([
+      {transformOrigin:'top left',transform:'translate('+origin.left+'px,'+origin.top+'px) scale('+origin.width/innerWidth+','+origin.height/innerHeight+')'},
+      {transformOrigin:'top left',transform:'none'}
+    ],{duration:390,easing:'cubic-bezier(.18,.77,.24,1)'});
+  }
+  drawPaper(room);
+  $('ft').textContent=room.to;$('fc').textContent=room.cr;
+  const a=$('fgo');a.hidden=!hasDestinations;
+  $('fbridge').hidden=true;
+  if(hasDestinations){
+    a.href=BobDestinations.destinationFor(room.n);
+    const proof=BobDestinations.rooms?.[room.n];
+    if(proof?.title)$('ft').textContent=proof.title;
+    a.textContent=proof?.action||'Go in →';
+    $('fc').textContent=proof?.credit||room.cr;
+  }
+  $('fd').replaceChildren(...room.ph.map(()=>document.createElement('i')));
+  $('fp').style.backgroundImage='url(frames/'+room.ph[0]+'.jpg)';
+  take.hidden=true;$('freplay').hidden=true;
+  if(previous!==room&&!stay)$('fx').focus({preventScroll:true});
+  if(stay==='paper')return;
+  if(stay){tear(room,stay);return;}
+  const assets=await BobFilms.available;
+  if(generation!==version)return;
+  const info=BobFilms.details(room.n,assets,currentTake);
+  if(BobFilms.motion.matches){
+    if(info&&room.n!=='Gallery'&&!(room.n==='Darkroom'&&BobFilms.format()==='phone')){
+      P.style.backgroundImage='url('+info.poster+')';P.style.backgroundSize='cover';P.style.backgroundPosition='center';$('ff').hidden=true;
+    }
+    tear(room);return;
+  }
+  if(!info){tear(room);return;}
+  currentTake=info.active;
+  if(info.choices.length>1){
+    take.replaceChildren(...info.choices.map(value=>new Option('Take '+value.toUpperCase(),value)));
+    take.value=currentTake;take.hidden=false;
+  }
+  $('fs').style.opacity=0;
+  F.classList.add('projecting');F.querySelector('.bar').inert=true;
+  if(entrance)await entrance.finished.catch(()=>{});
+  if(generation!==version)return;
+  $('freplay').hidden=false;
+  film=BobFilms.play(info,()=>{if(generation===version)tear(room,null,true);},resume);
+}
+function closeRoom(changeURL=true){
+  const room=active;if(!room)return;
+  disposeFilm();active=null;$('full').classList.remove('on');document.body.classList.remove('open');$('b').inert=false;
+  if(changeURL)setURL(null);
+  document.querySelector('[data-room="'+room.n+'"]')?.focus({preventScroll:true});
+}
+$('fx').onclick=()=>{if(history.state?.openedFromBuilding)history.back();else closeRoom();};
+$('ftake').onchange=e=>{currentTake=e.target.value;setURL(active);open(active,null,true);};
+$('freplay').onclick=()=>open(active,null,true);
+$('fv').ontimeupdate=e=>{
+  const v=e.target;
+  $('namecard').hidden=active!==roofRoom||!v.duration||v.currentTime/v.duration<.80;
+};
+function readLocation(){
+  const q=new URLSearchParams(location.search);
+  currentTake=q.get('take')==='b'?'b':'a';
+  const room=requestedRoom(q.get('room')||q.get('open'));
+  if(q.get('clean'))document.body.classList.add('clean');
+  else document.body.classList.remove('clean');
+  if(room)open(room,q.get('stay'),true);
+  else closeRoom(false);
+}
+async function maybeIntro(){
+  if(!firstVisit||active)return;
+  const intro=$('intro'),v=intro.querySelector('video'),skip=intro.querySelector('button');
+  const controller=new AbortController(),events={signal:controller.signal};
+  function end(){
+    controller.abort();v.pause();v.removeAttribute('src');v.load();intro.hidden=true;
+    $('b').inert=false;document.querySelector('.roof')?.focus({preventScroll:true});
+  }
+  function remember(){try{localStorage.setItem('bobs-room-opening','1');}catch{}}
+  skip.addEventListener('click',()=>{remember();end();},events);v.addEventListener('playing',remember,events);v.addEventListener('ended',end,events);v.addEventListener('error',end,events);
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')end();},events);
+  BobFilms.motion.addEventListener('change',()=>{if(BobFilms.motion.matches)end();},events);
+  v.poster=openingPoster;
+  intro.hidden=false;$('b').inert=true;skip.focus({preventScroll:true});
+  const available=await BobFilms.available;
+  if(controller.signal.aborted)return;
+  if(!available.opening?.[openingShape]){end();return;}
+  v.src='../round4/films/opening/'+openingShape+'.mp4';
+  v.play().catch(()=>{if(!controller.signal.aborted)end();});
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)$('fx').click();});
+window.addEventListener('popstate',readLocation);
+function warmRoom(e){
+  const cell=e.target.closest('[data-room]');
+  if(cell&&!active)BobFilms.warm(cell.dataset.room);
+}
+$('b').addEventListener('pointerover',e=>{if(e.pointerType!=='touch')warmRoom(e);});
+$('b').addEventListener('focusin',warmRoom);
+$('b').addEventListener('pointerleave',BobFilms.clearWarm);
+render();document.fonts.ready.then(()=>{
+  const roof=document.querySelector('.roof');
+  if(roof?.querySelector('h1'))resolve(roof,[...roof.querySelectorAll('.fig')]);
+});
+let viewportShape=BobFilms.format();
+window.addEventListener('resize',()=>{
+  const shape=BobFilms.format(),rotated=shape!==viewportShape;
+  viewportShape=shape;
+  render();
+  if(!active)return;
+  if(rotated&&$('full').classList.contains('projecting')){
+    const video=$('fv');
+    const resume=Number.isFinite(video.duration)?{fraction:video.currentTime/video.duration,playing:!video.paused}:null;
+    open(active,null,true,resume);
+  }else if($('fpaper').style.visibility!=='hidden'){
+    const opacity=$('fs').style.opacity;
+    drawPaper(active);
+    $('fs').style.opacity=opacity;
+  }else if(active.n==='Darkroom'){
+    $('fp').style.backgroundPosition=shape==='phone'?'80% center':'center 60%';
+  }
+});
+readLocation();maybeIntro();
+</script>
+</body></html>

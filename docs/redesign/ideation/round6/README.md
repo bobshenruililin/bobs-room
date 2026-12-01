@@ -2,7 +2,7 @@
 
 For the published automatic films, two-level navigation and flat Side quest animation, use the [current handoff](../round7/README.md).
 
-[Visit the building](https://bobs-room.vercel.app/) · [Watch the Side quest hover](side-quest-hover.mp4) · [Watch an eleven-second visit](https://bobs-room.vercel.app/docs/redesign/ideation/round6/visit.mp4) · [Play Side quest](https://bobs-room.vercel.app/v2/?room=gallery)
+[Visit the building](https://bobshen.dev/) · [Watch the Side quest hover](side-quest-hover.mp4) · [Watch an eleven-second visit](https://bobshen.dev/docs/redesign/ideation/round6/visit.mp4) · [Play Side quest](https://bobshen.dev/v2/?room=gallery)
 
 ![The building on desktop](building.jpg)
 
@@ -14,7 +14,7 @@ For your next direction, open the Gallery on a phone and finish the visit. Choos
 
 ## What you can play
 
-**The roof.** One Bob pushes off the deck. Another swings from the climbing frame and reaches out. Hover or keyboard-focus the roof to set them off. The enlarged actors occupy 74% and 91% of the roof height on a 1440 × 900 screen. Tap **Swing in** to enter. After the film, the climbing-frame photo carries into the album. Turn to the research poster to read the study design, or to the awards photograph for *Temple of Cement*. [Roof comparison](roof.jpg) · [Meet Bob](https://bobs-room.vercel.app/v2/work/about.html) · [Research spread](about.jpg)
+**The roof.** One Bob pushes off the deck. Another swings from the climbing frame and reaches out. Hover or keyboard-focus the roof to set them off. The enlarged actors occupy 74% and 91% of the roof height on a 1440 × 900 screen. Tap **Swing in** to enter. After the film, the climbing-frame photo carries into the album. Turn to the research poster to read the study design, or to the awards photograph for *Temple of Cement*. [Roof comparison](roof.jpg) · [Meet Bob](https://bobshen.dev/v2/work/about.html) · [Research spread](about.jpg)
 
 **The windows.** Rest the pointer on a single room or tab to it. The Kitchen fridge opens and the duck startles Bob. A map escapes on the Balcony. In the Log cabin the hearth flares into the coloured rays that lead into Carry’s portfolio. These windows play a silent excerpt and hold the last frame. Side quest keeps its scene still and responds with a small lean. A phone tap opens the room immediately. The idle building downloads zero films. [Browser recording](visit.mp4) · [Window clips](hover/)
 
@@ -22,11 +22,11 @@ For your next direction, open the Gallery on a phone and finish the visit. Choos
 
 ![Bob’s photo and the landing-page window](side-quest.jpg)
 
-**Inside the gallery.** The previously published short film uses two jointed paper characters. A curved wrist gives Bob a tiny instruction to copy. His glance at the camera is the punchline. The film cuts to the real photograph with both palms visible. Continue into the exhibit and select **Spot the exchange**. Two marks locate the gestures that make the photograph work. The other five photographs have their own observations, from the discus that appears to need a catcher to the deckchair that repeats a stripe from the artwork. [The six photographs](https://bobs-room.vercel.app/v2/work/gallery.html) · [Exhibit screenshot](museum.jpg)
+**Inside the gallery.** The previously published short film uses two jointed paper characters. A curved wrist gives Bob a tiny instruction to copy. His glance at the camera is the punchline. The film cuts to the real photograph with both palms visible. Continue into the exhibit and select **Spot the exchange**. Two marks locate the gestures that make the photograph work. The other five photographs have their own observations, from the discus that appears to need a catcher to the deckchair that repeats a stripe from the artwork. [The six photographs](https://bobshen.dev/v2/work/gallery.html) · [Exhibit screenshot](museum.jpg)
 
 ![Three beats and the original photograph](gallery/storyboard.jpg)
 
-The two new Higgsfield MAGI-2 films use separately composed 1920 × 1080 and 1080 × 1920 shots. The final edit runs about 3.8 seconds, silent. The kitchen, finish-line and meditation exemplars retain their earlier performances. The archived Gallery takes are available under the take selector in review mode. [Wide cut](gallery/wide.mp4) · [Portrait cut](gallery/phone.mp4) · [Compare takes](https://bobs-room.vercel.app/v2/?room=gallery&review=1)
+The two new Higgsfield MAGI-2 films use separately composed 1920 × 1080 and 1080 × 1920 shots. The final edit runs about 3.8 seconds, silent. The kitchen, finish-line and meditation exemplars retain their earlier performances. The archived Gallery takes are available under the take selector in review mode. [Wide cut](gallery/wide.mp4) · [Portrait cut](gallery/phone.mp4) · [Compare takes](https://bobshen.dev/v2/?room=gallery&review=1)
 
 ## Two directions worth trying next
 
@@ -36,7 +36,7 @@ The two new Higgsfield MAGI-2 films use separately composed 1920 × 1080 and 108
 
 ## Source and playback notes
 
-- The public entry and `/v2/` use the same building. The first room lives at [original.html](https://bobs-room.vercel.app/original.html). The legacy `/#room-index` bookmark still opens its biography.
+- The public entry and `/v2/` use the same building. The first room lives at [original.html](https://bobshen.dev/original.html). The legacy `/#room-index` bookmark still opens its biography.
 - The three layers to edit are the building and player in [v2](../../../../v2/), the interaction settings in [room-films.js](../round3/room-films.js), and the project credits and destinations in [destinations.js](../../../../v2/work/destinations.js).
 - New Gallery master frames, the two web encodes in each shape, and the earlier hover study are in [gallery](gallery/). Higgsfield video jobs are `6f2ca00f-b34c-4961-abd5-0cd1df739967` (wide) and `c5b0246d-ba13-430f-a01f-5282cb4c25b3` (phone).
 - The prints use Bob’s supplied photographs. The darkroom has a 3072 × 4096 detail view. Eleven secondary pictures still have reference-size sources. Keep those at their own scale. [Photo inventory and resolution checks](../round5/PHOTOS.md)

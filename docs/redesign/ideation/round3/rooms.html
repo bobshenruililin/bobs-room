@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob’s Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Abril+Fatface&family=Inter:wght@500;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe4cf;--slab:#e6d8bd;--ink:#1d1a17;--red:#d9532c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--slab);font-family:Inter,sans-serif;color:var(--ink)}
+body.fit{overflow:hidden}
+#b{position:relative;width:100vw}
+.cell{position:absolute;overflow:hidden;background:#c9b998 no-repeat;cursor:pointer;border:0;padding:0;
+ box-shadow:inset 0 0 0 1px rgba(60,40,20,.25),inset 0 10px 18px rgba(40,25,10,.25);transition:filter .2s}
+.cell:hover,.cell:focus-visible{filter:brightness(1.06) saturate(1.08);outline:3px solid #fbf6ea;outline-offset:-3px;z-index:2}
+.cell img.fig{position:absolute;pointer-events:none;transform-origin:50% 100%;
+ filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
+.cell .nm{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#efe6d4;font:700 10px Inter;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;opacity:0;transition:opacity .15s}
+.cell:hover .nm,.cell:focus-visible .nm{opacity:1}
+.roof{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#2747b8 no-repeat}
+.roof h1{position:absolute;left:3vw;top:50%;transform:translateY(-50%);font:400 clamp(40px,6.4vw,104px)/0.9 'Abril Fatface';color:#fbf6ea;text-shadow:3px 4px 0 rgba(29,26,23,.35);z-index:3}
+.filler{background:var(--paper);display:grid;place-items:center}
+.filler svg{width:62%;height:62%;opacity:.85}
+.filler .hw{position:absolute;left:10px;bottom:6px;font:500 18px Caveat;color:#7d7060}
+/* full-bleed room */
+#full{position:fixed;inset:0;z-index:20;display:none;background:#000 no-repeat}
+#full.on{display:block}
+#full img.fig{position:absolute;transform-origin:50% 100%;filter:drop-shadow(3px 0 0 #f6efe0) drop-shadow(-3px 0 0 #f6efe0) drop-shadow(0 3px 0 #f6efe0) drop-shadow(0 -3px 0 #f6efe0) drop-shadow(8px 10px 0 rgba(30,20,10,.3))}
+#full .bar{position:absolute;left:0;right:0;bottom:0;padding:22px 4vw 26px;background:linear-gradient(transparent,rgba(20,16,12,.85) 40%);color:#efe6d4;display:flex;align-items:flex-end;gap:24px}
+#full h2{font:400 clamp(30px,4.4vw,64px)/1 'Abril Fatface'}#full p{font:500 14px/1.5 Inter;opacity:.85;margin-top:6px}
+#full .go{margin-left:auto;font:700 13px Inter;letter-spacing:.12em;background:#efe6d4;color:var(--ink);padding:12px 16px;white-space:nowrap}
+#full .x{position:absolute;right:3vw;top:3vh;font:700 13px Inter;letter-spacing:.12em;background:#efe6d4;padding:9px 12px;cursor:pointer}
+#full .say{position:absolute;background:#fbf8f1;font:italic 500 22px 'Cormorant Garamond';padding:8px 14px;border-radius:16px;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+#full .photo{position:absolute;inset:0;background:#111 center/cover no-repeat;transition:opacity .6s;animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+#full .paper{position:absolute;inset:0;z-index:1}
+#full .paper img.fig{z-index:2}
+#full .bar,#full .x,#full .say{z-index:5}
+#full .dots{display:flex;gap:6px;margin-top:10px}#full .dots i{width:7px;height:7px;border-radius:50%;background:rgba(239,230,212,.4)}#full .dots i.on{background:#efe6d4}
+#hello{position:fixed;right:16px;bottom:16px;transition:all .2s;z-index:30;background:var(--ink);color:#efe6d4;font:700 13px Inter;letter-spacing:.1em;padding:12px 16px;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.3);text-decoration:none}
+body.open #hello{top:16px;bottom:auto;right:150px}
+</style></head>
+<body>
+<div id="b"></div><a id="hello" href="mailto:hello@example.com">SAY HELLO</a>
+<div id="full"><div class="photo" id="fp"></div><div class="paper" id="fpaper"><img class="fig" id="ff"></div><div class="say" id="fs"></div><div class="x" id="fx">← BUILDING</div><div class="bar"><div><h2 id="ft"></h2><p id="fc"></p><div class="dots" id="fd"></div></div><span class="go">GO IN →</span></div></div>
+<script>
+const WORLD='world-building.webp';
+// Rooms decomposed from the building (production: each room is generated as its own image with bleed)
+const ROOF={r:[40,22,960,250],cast:[{id:'p40b',a:.566,cx:700,h:185},{id:'p19',a:.504,cx:380,h:150,top:36}]};
+const R=[
+ {n:'Gallery',to:'Side quest',r:[55,285,345,525],c:{id:'p03b',a:.597,cx:150,h:150},say:'the statue is not impressed.',cr:'Six statues, six answers',ph:['03','64','69','65']},
+ {n:'Darkroom',to:'Six Flights',r:[358,285,645,525],c:{id:'p34',a:.63,cx:120,h:200},say:'developing…',cr:'Course films · group project',ph:['34']},
+ {n:'Kitchen',to:'Eating Simulator',r:[655,285,945,525],c:{id:'p26b',a:.447,cx:95,h:205,flip:1},say:'today’s special: one duck.',cr:'A finished game',ph:['26','17']},
+ {n:'Train',to:'Crossing Lives',r:[55,543,345,775],c:{id:'p63',a:.432,cx:150,h:190},say:'next stop: the other side.',cr:'Research: Jamie Ko · interactive visualisation: Bob',ph:['63']},
+ {n:'Stage',to:'CV',r:[358,543,645,775],c:{id:'p09',a:.352,cx:143,h:200},say:'I’d like to thank the fridge.',cr:'Education, research, awards (incl. City Literary Awards 2026) · PDF',ph:['09']},
+ {n:'Gym',to:'Asterwind',r:[655,543,945,775],c:{id:'p54',a:1.524,cx:140,h:140},say:'holding it together.',cr:'Leadership paper theatre · group project',ph:['54']},
+ {n:'Library',to:'Heat & Health',r:[55,795,345,1022],c:{id:'p52',a:.348,cx:145,h:195},say:'it’s getting hot in here.',cr:'Laidlaw research · Hong Kong',ph:['52']},
+ {n:'Reading room',to:'Glutamate Atlas',r:[358,795,645,1022],c:{id:'p67b',a:.337,cx:185,h:218},say:'baa.',cr:'Research visualisation · pairing to confirm',ph:['67']},
+ {n:'Balcony',to:'GX Board Counter',r:[655,795,945,1022],c:{id:'p15',a:1.225,cx:200,h:150},say:'do not disturb.',cr:'Technology for people · pairing to confirm',ph:['15']},
+ {n:'Finish line',to:'Pocket Rain',r:[55,1040,345,1285],c:{id:'p21',a:.5,cx:145,h:205},say:'10K. heart full.',cr:'GX Foundation story',ph:['21','33']},
+ {n:'Log cabin',to:'Carryistic',r:[358,1040,645,1285],c:{id:'p76',a:.626,cx:110,h:210},say:'carry-istic.',cr:'Designed & built by Bob · art & photography by Carry',ph:['76','47']},
+ {n:'Meditation',to:'The original room',r:[655,1040,945,1285],c:{id:'p85',a:.594,cx:110,h:180},say:'ommm… the old room is through here.',cr:'Bob’s Room V1',ph:['85','78']},
+];
+const FILL=[ // filler rooms: production = generated Easter-egg rooms
+ {n:'Stairwell',svg:'<path d="M5 95 H25 V75 H45 V55 H65 V35 H85 V15 H95" fill="none" stroke="#7d7060" stroke-width="4"/>',hw:'stairs (no lift)'},
+ {n:'Broom closet',svg:'<rect x="30" y="10" width="40" height="85" fill="#cdbb98" stroke="#7d7060" stroke-width="3"/><circle cx="62" cy="55" r="3" fill="#7d7060"/>',hw:'staff only'},
+ {n:'Lift',svg:'<rect x="20" y="10" width="60" height="85" fill="#bfc3c4" stroke="#7d7060" stroke-width="3"/><line x1="50" y1="10" x2="50" y2="95" stroke="#7d7060" stroke-width="3"/>',hw:'out of order'},
+ {n:'Laundry',svg:'<rect x="25" y="25" width="50" height="60" rx="4" fill="#e9e3d6" stroke="#7d7060" stroke-width="3"/><circle cx="50" cy="58" r="16" fill="#9fb6c6" stroke="#7d7060" stroke-width="3"/>',hw:'socks: missing'}];
+const NAT=290/240; // natural room aspect
+const GAP=6;
+// Twelve rooms always on one screen: try every split of 12 and flex the roof height and an optional side margin
+function layout(W,H){
+ const N=R.length, portrait=W/H<0.9;
+ const roofMin=H*(portrait?0.1:0.12), roofMax=H*0.3;
+ let best=null;
+ for(const c of [2,3,4,6]){const r=N/c;
+  for(const side of (portrait?[false]:[false,true])){
+   const sMin=side?W*0.14:0, sMax=side?W*0.32:0;
+   for(let i=0;i<=24;i++)for(let j=0;j<=(side?24:0);j++){
+    const roofH=roofMin+(roofMax-roofMin)*i/24, sideW=sMin+(sMax-sMin)*j/24;
+    const cw=(W-sideW-GAP*(c+1))/c, ch=(H-roofH-GAP*(r+1))/r; if(cw<40||ch<40)continue;
+    const cost=Math.abs(Math.log((cw/ch)/NAT)) + 0.25*(roofH/H-0.12) + (side?0.02:0);
+    if(!best||cost<best.cost)best={c,r,cw,ch,roofH,sideW,cost,side};}}}
+ return best;
+}
+function cover(el,rect,cw,ch,cast){ // crop the room to the cell, biased to keep the character in frame
+ const [x0,y0,x1,y1]=rect,w=x1-x0,h=y1-y0,k=Math.max(cw/w,ch/h);
+ const fx=cast?Math.min(1,Math.max(0,(cast.cx/w))):0.5, ox=(w*k-cw)*fx, oy=(h*k-ch);
+ el.style.backgroundImage=`url(${WORLD})`;el.style.backgroundSize=`${1000*k}px ${1506*k}px`;el.style.backgroundPosition=`${-x0*k-ox}px ${-y0*k-oy}px`;
+ return {k,ox,oy,h};
+}
+function figure(parent,c,geo){const img=document.createElement('img');img.className='fig';img.src=`figures/${c.id}.webp`;img.alt='';
+ const fw=c.h*c.a*geo.k,fh=c.h*geo.k,top=(c.top!=null?c.top*geo.k:(geo.h-c.h-12)*geo.k)-geo.oy;
+ img.style.cssText=`width:${fw}px;left:${c.cx*geo.k-fw/2-geo.ox}px;top:${top}px`+(c.flip?';transform:scaleX(-1)':'');parent.append(img);return img}
+function render(){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
+ document.body.className='fit';b.style.height=H+'px';
+ // optional side margin: paper, title in black
+ if(L.side){const sd=document.createElement('div');sd.className='side';sd.style.cssText=`position:absolute;left:0;top:0;bottom:0;width:${L.sideW}px;background:var(--paper)`;
+  sd.innerHTML=`<h1 style="position:absolute;left:12%;right:8%;bottom:9%;font:400 ${Math.min(L.sideW*0.26,110)}px/0.9 'Abril Fatface';color:var(--ink)">Bob’s<br>Room</h1>`;b.append(sd);}
+ const X0=L.sideW, BW=W-L.sideW;
+ const roof=document.createElement('div');roof.className='roof';roof.style.cssText=`left:${X0}px;width:${BW}px;height:${L.roofH}px`;b.append(roof);
+ const g=cover(roof,ROOF.r,BW,L.roofH,{cx:620});ROOF.cast.forEach(c=>figure(roof,c,g));
+ roof.style.cursor='pointer';roof.onclick=()=>open({n:'Roof',to:'About Bob',r:ROOF.r,c:ROOF.cast[0],say:'hi, I’m Bob.',cr:'Global health at HKU · I build sites, games and tools for people',ph:['40','46','74']});
+ if(!L.side)roof.insertAdjacentHTML('beforeend',`<h1 style="font-size:${Math.min(L.roofH*0.36,104)}px">Bob’s<br>Room</h1>`);
+ R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
+  const x=X0+GAP+col*(L.cw+GAP),y=L.roofH+GAP+row*(L.ch+GAP);
+  const btn=document.createElement('button');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;
+  const geo=cover(btn,room.r,L.cw,L.ch,room.c);figure(btn,room.c,geo);btn.setAttribute('aria-label',`${room.n}: ${room.to}`);
+  btn.insertAdjacentHTML('beforeend',`<span class="nm">${room.to}</span>`);btn.onclick=()=>open(room);b.append(btn);});
+ window.__L=L;
+}
+let cyc=null;
+function torn(frac){const n=24,pts=[];let t=7;const r=()=>(t=(t*9301+49297)%233280)/233280;
+ pts.push('0% 0%','100% 0%');for(let i=n;i>=0;i--){pts.push(`${i/n*100}% ${Math.max(0,(1-frac)*100+(r()-.5)*6)}%`)}return `polygon(${pts.join(',')})`}
+function open(room,stay){const F=document.getElementById('full'),W=innerWidth,H=innerHeight,P=document.getElementById('fpaper');
+ const geo=cover(P,room.r,W,H,room.c);const ff=document.getElementById('ff');ff.src=`figures/${room.c.id}.webp`;
+ const c=room.c,fw=c.h*c.a*geo.k,top=(geo.h-c.h-12)*geo.k-geo.oy;ff.style.cssText=`width:${fw}px;left:${c.cx*geo.k-fw/2-geo.ox}px;top:${top}px`+(c.flip?';transform:scaleX(-1)':'');
+ const fs=document.getElementById('fs');fs.textContent=room.say;fs.style.left=Math.max(16,c.cx*geo.k-geo.ox-60)+'px';fs.style.top=Math.max(16,top-60)+'px';fs.style.opacity=1;
+ document.getElementById('ft').textContent=room.to;document.getElementById('fc').textContent=room.cr;
+ const ph=room.ph||[],fp=document.getElementById('fp'),fd=document.getElementById('fd');fd.innerHTML=ph.map(()=>'<i></i>').join('');
+ P.style.clipPath='none';F.classList.add('on');document.body.classList.add('open');clearInterval(cyc);
+ if(stay==='paper'||!ph.length)return;
+ let k=0;const show=()=>{fp.style.backgroundImage=`url(frames/${ph[k]}.jpg)`;fp.style.animation='none';void fp.offsetWidth;fp.style.animation='';[...fd.children].forEach((d,i)=>d.classList.toggle('on',i===k))};show();
+ // the paper tears away upward, revealing the real photograph
+ const t0=performance.now()+(stay==='mid'?0:1100),D=900;
+ const step=now=>{const f=Math.min(1,Math.max(0,(now-t0)/D));P.style.clipPath=torn(f);fs.style.opacity=1-f;if(stay==='mid'&&f>=.5){P.style.clipPath=torn(.5);return}if(f<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+ if(ph.length>1&&!stay)cyc=setInterval(()=>{k=(k+1)%ph.length;show()},2600);
+}
+document.getElementById('fx').onclick=()=>{clearInterval(cyc);document.getElementById('full').classList.remove('on');document.body.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('fx').click()});
+render();addEventListener('resize',render);
+const q=new URLSearchParams(location.search);if(q.get('open'))open(R[+q.get('open')],q.get('stay')||undefined);
+</script>
+</body></html>

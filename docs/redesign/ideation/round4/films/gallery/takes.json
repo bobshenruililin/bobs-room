@@ -13,8 +13,8 @@
       "duration_seconds": 5.2,
       "keyframe_interval": 25,
       "size_bytes": {
-        "mp4": 1151602,
-        "webm": 1469999
+        "mp4": 1354462,
+        "webm": 1139046
       }
     },
     {
@@ -26,8 +26,8 @@
       "duration_seconds": 5.2,
       "keyframe_interval": 25,
       "size_bytes": {
-        "mp4": 1300962,
-        "webm": 1410535
+        "mp4": 1362390,
+        "webm": 1439279
       }
     },
     {
@@ -39,8 +39,8 @@
       "duration_seconds": 5.2,
       "keyframe_interval": 25,
       "size_bytes": {
-        "mp4": 1242049,
-        "webm": 1476899
+        "mp4": 1349449,
+        "webm": 1483085
       }
     },
     {
@@ -52,9 +52,13 @@
       "duration_seconds": 5.2,
       "keyframe_interval": 25,
       "size_bytes": {
-        "mp4": 1239985,
-        "webm": 1494073
+        "mp4": 1347511,
+        "webm": 1401198
       }
     }
-  ]
+  ],
+  "finishing": {
+    "paper_edge": "Subject matte registered to the robed source frame and tracked through all 130 frames of each take.",
+    "default_take": "b"
+  }
 }

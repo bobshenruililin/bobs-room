@@ -8,11 +8,13 @@ Bob asked for moments a stranger can recognise. He mentioned Mickey Mouse, Dorae
 
 | Room | What to watch for | What the visitor does next |
 | --- | --- | --- |
-| Train, wide A | Scrub the ride. The cold carriage windows turn warm and the light reaches the seat. | Choose a person in *Crossing Lives* and follow their day across the border. Research by Jamie Ko. Interactive visualisation by Bob. |
+| Train, wide A | Scrub the ride. The cold carriage windows turn warm and the light reaches the seat. | Choose a field account in *Crossing Lives* and see which parts of life take place on each side. Research by Jamie Ko. Interactive visualisation by Bob. |
 | Log cabin, wide A | Pull the log toward the hearth. The fire grows beyond the stone surround. The last shot holds Bob in silhouette where the rays meet. | Follow one of fifteen rays into Carry’s artwork. Bob designed and built the site and the interactive rays. Carry made the art and photography. |
 | Darkroom, phone | Watch the sole of the shoe, the base of the developing stand and the strip of floor. Rock the tray. The picture emerging from it gives the visitor a page to work on. | Open Yan’s notebook in *Six Flights*. What the visitor writes affects Friday’s rooftop screening. |
 
 ![Darkroom portrait before and after. On the right the shoes meet the floor beside the developing stand.](review/darkroom-contact.jpg)
+
+![Screens from the cabin and train, from the final animated beat through the real picture into each published work.](review/film-photo-work.jpg)
 
 ## The other ten cuts
 

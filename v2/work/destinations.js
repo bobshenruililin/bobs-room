@@ -33,7 +33,7 @@
     },
     Train: {
       title: 'Crossing Lives',
-      bridge: 'The view changes at the border. Pick a person on the map and see which parts of their day happen on each side.',
+      bridge: 'The city outside the window changes. One person crosses for a repair. Another moves for work. Choose a field account to see what takes each across the border.',
       action: 'Follow a border crossing',
       credit: 'Research by Jamie Ko, AsiaGlobal Fellows · Interactive visualisation by Bob',
       href: 'https://bobshenruililin.github.io/jamie-crossing-lives-site/',

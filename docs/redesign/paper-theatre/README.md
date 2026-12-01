@@ -1,6 +1,6 @@
 # The drawer theatre
 
-[Play the cabinet](https://raw.githack.com/bobshenruililin/bobs-room/redesign/v2/docs/redesign/paper-theatre/index.html) · [Open the CV drawer](https://raw.githack.com/bobshenruililin/bobs-room/redesign/v2/docs/redesign/paper-theatre/index.html#stage) · [Give Claude the director’s prompt](PROMPT.md)
+[Play the cabinet](https://bobshenruililin.github.io/bobs-room/docs/redesign/paper-theatre/) · [Open the CV drawer](https://bobshenruililin.github.io/bobs-room/docs/redesign/paper-theatre/#stage) · [Give Claude the director’s prompt](PROMPT.md)
 
 Bob’s CV gets the first performance. A paper lamp interviews him and a slip bearing the name of his award-winning poem slides into the light. The playbill and PDF are available as soon as the drawer opens. Turn the theatre over for the caricature. Move the pointer over the print or tap **Show photograph** to uncover the ceremony photo. **Cabinet** and browser Back put the drawer away.
 

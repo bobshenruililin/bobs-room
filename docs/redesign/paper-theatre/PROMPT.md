@@ -1,6 +1,6 @@
 # Direct Bob’s drawer theatre
 
-Bob Shen’s creative brief for Claude, GPT or a human director. Begin with the working CV drawer and two short storyboards. [Play the rehearsal](https://raw.githack.com/bobshenruililin/bobs-room/redesign/v2/docs/redesign/paper-theatre/index.html) · [See the storyboards](https://github.com/bobshenruililin/bobs-room/blob/redesign/v2/docs/redesign/paper-theatre/review/two-stories.jpg)
+Bob Shen’s creative brief for Claude, GPT or a human director. Begin with the working CV drawer and two short storyboards. [Play the rehearsal](https://bobshenruililin.github.io/bobs-room/docs/redesign/paper-theatre/) · [See the storyboards](https://github.com/bobshenruililin/bobs-room/blob/redesign/v2/docs/redesign/paper-theatre/review/two-stories.jpg)
 
 ## The commission
 

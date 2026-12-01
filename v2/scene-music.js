@@ -122,5 +122,5 @@ window.BobScore = (() => {
     select(room, resume);
   } else update();
 
-  return { select, leave, stop, handoff, finishFilm, playEntrance() { if (room === 'building') play(); } };
+  return { select, leave, stop, handoff, finishFilm, isEnabled: () => enabled, playEntrance() { if (room === 'building') play(); } };
 })();

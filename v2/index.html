@@ -148,6 +148,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 @media(max-width:540px){.film-controls{max-width:calc(100% - 122px)}#full .bar{gap:8px;padding:18px 14px}.film-controls button,.film-controls select,#full .x,#full .snd{font-size:11px;padding:7px}#full .hint{bottom:25%}}
 </style>
 <link rel="stylesheet" href="../../../../v2/reveal.css">
+<link rel="stylesheet" href="../../../../v2/theatre/view.css">
 </head>
 <body>
 <div class="building-sound">
@@ -184,12 +185,29 @@ body.open #hello{right:12px;top:12px;font-size:11px}
   <div class="hint" id="fh" role="status" hidden></div><div class="say" id="fs"></div>
 
 </div>
+<dialog id="theatre-view" aria-labelledby="theatre-title">
+  <button type="button" class="theatre-close">← Building</button>
+  <div class="theatre-world"></div>
+  <div class="theatre-markers" aria-hidden="true"></div>
+  <div class="theatre-centre"><img class="theatre-still" alt="" hidden></div>
+  <article class="theatre-info">
+    <h2 id="theatre-title"></h2>
+    <p class="theatre-bridge"></p>
+    <p class="theatre-credit"></p>
+    <a class="theatre-destination"></a>
+  </article>
+  <div class="theatre-controls">
+    <p class="theatre-caption" aria-live="polite"></p>
+    <div class="theatre-actions" aria-label="Theatre actions"></div>
+  </div>
+</dialog>
 <script src="../../../../v2/work/destinations.js"></script>
 <script src="room-films.js"></script>
 <script src="../../../../v2/door.js"></script>
 <script src="../../../../v2/room-hovers.js"></script>
 <script src="../../../../v2/scene-music.js"></script>
 <script src="../../../../v2/arrival.js"></script>
+<script src="../../../../v2/theatre/view.js"></script>
 <script>
 const WORLD='world-building.webp';
 // Rooms decomposed from the building (production: each room is generated as its own image with bleed)
@@ -289,6 +307,7 @@ function wireDoor(link,room){
   address.searchParams.set('room',BobFilms.idFor(room.n));
   link.href=address.href;
   link.setAttribute('aria-label',room.n+' · '+room.to);
+  link.addEventListener('pointerenter',()=>window.BobTheatre?.warm(),{once:true});
   link.addEventListener('click',event=>{
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
     event.preventDefault();
@@ -489,6 +508,21 @@ $('fgo').addEventListener('click',event=>{
 });
 async function open(room,stay,fromURL=false,resume=null){
   if(!room)return;
+  const work=window.BobDestinations?.rooms[room.n];
+  if(window.BobTheatre && work && !stay && !reviewing && !document.body.classList.contains('clean') && screeningQuery.get('view') !== 'film'){
+    const previous=active;
+    BobArrival.settle();BobHovers.stop();disposeFilm();
+    $('full').classList.remove('on');document.body.classList.remove('open');$('b').inert=false;
+    active=room;
+    if(!fromURL){currentTake=defaultTake(room);setURL(room,previous?'replaceState':'pushState');}
+    BobScore.select(slug(room));
+    BobTheatre.show({
+      id:slug(room),room:room.n,work,link:BobDestinations.destinationFor(room.n),fromURL,
+      requestClose:()=>{if(history.state?.openedFromBuilding)history.back();else closeRoom();}
+    });
+    return;
+  }
+  if(window.BobTheatre?.open()) BobTheatre.unmount();
   const previous=active;
   BobArrival.settle();BobScore.leave();BobHovers.stop();disposeFilm();
   const version=generation;
@@ -581,6 +615,15 @@ async function open(room,stay,fromURL=false,resume=null){
 }
 function closeRoom(changeURL=true){
   const room=active;if(!room)return;
+  if(window.BobTheatre?.open()){
+    BobScore.select('building',{playing:false});
+    if(changeURL)setURL(null);
+    BobTheatre.hide(()=>{
+      active=null;
+      document.querySelector('[data-room="'+room.n+'"]')?.focus({preventScroll:true});
+    });
+    return;
+  }
   disposeFilm();BobScore.select('building',{playing:false});active=null;$('full').classList.remove('on');document.body.classList.remove('open');$('b').inert=false;
   if(changeURL)setURL(null);
   if(!document.querySelector('dialog[open]'))document.querySelector('[data-room="'+room.n+'"]')?.focus({preventScroll:true});
@@ -625,6 +668,7 @@ window.addEventListener('resize',()=>{
   const waitingForArrival=$('b').classList.contains('waiting-for-prints');
   render(waitingForArrival);
   if(!active)return;
+  if(window.BobTheatre?.open())return;
   if($('full').classList.contains('direct'))return;
   if(rotated&&$('full').classList.contains('projecting')){
     const video=$('fv');

@@ -14,3 +14,8 @@ done
 
 # The gallery plate already contains Bob, so the grid displays it without a cutout.
 convert ../round4/films/gallery/wide-start.jpg -resize '500x>' -strip -define webp:method=6 -quality 72 grid/gallery.webp
+
+# Load the largest phone tile and opening sky at their displayed size.
+convert world-building.webp -crop 920x228+40+22 +repage -resize 640x -strip -define webp:method=6 -quality 66 grid/roof-phone.webp
+convert ../round4/films/opening/phone-start.jpg -filter Lanczos -resize 400x -strip -define webp:method=6 -quality 48 grid/opening-phone.webp
+convert ../round4/films/opening/wide-start.jpg -filter Lanczos -resize 768x -strip -define webp:method=6 -quality 48 grid/opening-wide.webp

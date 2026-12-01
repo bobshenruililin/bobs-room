@@ -8,9 +8,9 @@ The short films still play automatically. Eleven rooms now hold on a photo, the 
 
 ## The music
 
-Each cue borrows the rising notes or the descending answer from the entrance waltz. In the Reading room a music box plays the phrase and a celesta repeats one high note after the first voice goes quiet. In the museum two plucked phrases answer each other like the open palms. The kitchen plays the tune in clipped clarinet notes. On the train, the guitar keeps moving beneath an accordion. [Reading room](https://bobs-room.vercel.app/v2/music/rooms/reading.mp3) · [Kitchen](https://bobs-room.vercel.app/v2/music/rooms/kitchen.mp3) · [Train](https://bobs-room.vercel.app/v2/music/rooms/train.mp3)
+The entrance is a six-second waltz for nylon guitar, piano and upright bass. The rooms have their own rhythms. A bassoon takes a crooked little step in the Kitchen. An accordion hangs over the guitar’s train rhythm. In Meditation, a low koto sounds beneath two breathy flute notes, with a rest between them. The Reading room passes its phrase from clarinet to electric piano. The room arrangements last 2.6 to 3.4 seconds and leave the project notes quiet. [Watch the entrance, Kitchen and Meditation](https://bobs-room.vercel.app/docs/redesign/ideation/round8/desktop-entrance.mp4) · [Meditation](https://bobs-room.vercel.app/v2/music/rooms/meditation.mp3) · [Kitchen](https://bobs-room.vercel.app/v2/music/rooms/kitchen.mp3) · [Reading room](https://bobs-room.vercel.app/v2/music/rooms/reading.mp3)
 
-Visitors can turn on music from the building or any scene. The choice follows them for the tab’s session. Each room plays its own cue once. Stop music switches off the next room too. Reduced motion and Data Saver take the visitor to the same note or local destination immediately.
+Music starts enabled. If the browser permits, the entrance plays once as the rooms fall. Otherwise the first room tap starts its cue, and **Play music** can start the entrance explicitly. **Sound on** is the mute switch. Its setting survives navigation and reloads, including during the silence after a cue. The circular arrow replays the entrance or the current room’s music. Skipping a film stops its cue. Reduced motion and Data Saver still lead straight to the note or local destination.
 
 ## Change a project
 

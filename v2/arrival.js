@@ -1,12 +1,9 @@
-// The first wood tap is at 420 ms. Twelve sixteenth notes seat the windows.
+// Paper windows settle in twelve steps, bottom floor first.
 window.BobArrival = (() => {
   const building = document.getElementById('b');
-  const button = document.getElementById('building-music');
-  const label = button.querySelector('.music-label');
-  const music = document.getElementById('room-waltz');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let generation = 0;
-  let replayOnPlay = false;
+
 
   function settle() {
     generation++;
@@ -22,7 +19,7 @@ window.BobArrival = (() => {
   }
 
   async function firstVisit(atlasUrl) {
-    if (reduced.matches) return;
+    if (reduced.matches) { BobScore.playEntrance(); return; }
     const ticket = ++generation;
     building.classList.add('waiting-for-prints');
     const atlas = new Image();
@@ -37,42 +34,14 @@ window.BobArrival = (() => {
       if (ticket !== generation) return;
       if (decoded) drop();
       else settle();
+      BobScore.playEntrance();
     } catch {
-      if (ticket === generation) settle();
+      if (ticket === generation) { settle(); BobScore.playEntrance(); }
     } finally {
       clearTimeout(deadline);
     }
   }
 
-  function quiet() {
-    replayOnPlay = false;
-    music.pause();
-    label.textContent = 'Play music';
-  }
-
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    if (!music.paused || replayOnPlay) {
-      BobScore.prefer(false);
-      quiet();
-      return;
-    }
-    replayOnPlay = true;
-    music.currentTime = 0;
-    music.play().catch(error => {
-      if (error.name !== 'AbortError') {
-        quiet();
-        label.textContent = 'Retry music';
-      }
-    });
-  });
-  music.addEventListener('playing', () => {
-    label.textContent = 'Stop music';
-    if (replayOnPlay) { BobScore.prefer(true); drop(); }
-    replayOnPlay = false;
-  });
-  music.addEventListener('ended', quiet);
-  music.addEventListener('pause', () => { label.textContent = 'Play music'; });
   building.addEventListener('animationend', event => {
     if (event.animationName === 'drop-print' && event.target.hasAttribute('data-last')) settle();
   });
@@ -84,10 +53,9 @@ window.BobArrival = (() => {
   });
   building.addEventListener('focusin', settle);
   reduced.addEventListener('change', settle);
-  window.addEventListener('pagehide', quiet);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { quiet(); settle(); }
+    if (document.hidden) settle();
   });
 
-  return { firstVisit, settle, quiet };
+  return { firstVisit, settle, drop };
 })();

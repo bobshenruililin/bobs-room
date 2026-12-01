@@ -165,8 +165,8 @@ export class Kit {
     return this.surfacePlane(width,height,x,y,z,mat,parent);
   }
 
-  prop(id, label, node, duration, sound, size = [1,1,1], offset = [0,.55,0]) {
-    this.effects.set(id, {id,label,node,duration,sound,size,offset});
+  prop(id, label, node, duration, sound, size = [1,1,1], offset = [0,.55,0], baseline) {
+    this.effects.set(id, {id,label,node,duration,sound,size,offset,baseline});
     return node;
   }
 

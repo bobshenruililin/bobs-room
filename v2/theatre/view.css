@@ -249,3 +249,79 @@
 @media (prefers-reduced-motion: reduce) {
   #theatre-view .theatre-pin::after { transition: none; }
 }
+
+#theatre-view .theatre-discovery {
+  position: absolute;
+  z-index: 3;
+  right: clamp(18px, 3vw, 66px);
+  top: 49%;
+  transform: translateY(-50%);
+  width: clamp(149px, 16.5vw, 268px);
+  color: #faeddb;
+  text-align: start;
+  user-select: text;
+  animation: note-in .26s ease-out both;
+}
+#theatre-view .theatre-discovery-label {
+  color: var(--room-accent);
+  font-size: .74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 7px;
+}
+#theatre-view .theatre-discovery h3 {
+  font: 540 clamp(21px, 2vw, 32px)/1.05 'Abril Fatface', Georgia, serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#theatre-view .theatre-discovery h3:focus { outline: none; }
+#theatre-view .theatre-discovery-copy {
+  margin: 8px 0 10px;
+  font-size: clamp(.8rem, 1.05vw, .98rem);
+  line-height: 1.4;
+}
+#theatre-view .theatre-discovery-link {
+  display: block;
+  color: var(--room-accent);
+  font-size: clamp(.78rem, 1.04vw, .92rem);
+  font-weight: 700;
+  text-underline-offset: .24em;
+  width: fit-content;
+}
+#theatre-view .theatre-discovery-image:not([hidden]) {
+  display: block;
+  width: min(100%, 181px);
+  aspect-ratio: 3 / 4;
+  max-height: 223px;
+  object-fit: contain;
+  object-position: left;
+  margin-bottom: 8px;
+}
+#theatre-view .theatre-discovery-close {
+  display: block;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: #efdaca;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .21em;
+  font-size: .77rem;
+}
+@keyframes note-in {
+  from { opacity: 0; translate: -15px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 790px), (max-aspect-ratio: 1/1) {
+  #theatre-view .theatre-discovery {
+    position: relative;
+    transform: none;
+    inset: auto;
+    margin: 22px auto 16px;
+    width: min(calc(100% - 38px), 540px);
+  }
+  #theatre-view .theatre-discovery-image { max-height: 156px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #theatre-view .theatre-discovery { animation: none; }
+}

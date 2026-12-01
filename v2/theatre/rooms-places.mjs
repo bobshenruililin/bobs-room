@@ -19,6 +19,7 @@ export function train(kit) {
   }
   kit.block(5.67,.31,.28,0,3.39,-3.24,cream,undefined,.06);
   kit.block(4.75,.09,.15,0,3.22,-3.05,metal(kit),undefined,.015);
+  kit.block(4.31,.044,.37,0,FLOOR+.025,-2.89,metal(kit),undefined,.014);
   kit.block(.25,2.91,2.7,-4.16,1.77,-2.24,cream,undefined,.055);
   kit.block(.23,1.23,2.55,4.19,.87,-2.39,cream,undefined,.050);
   const seats=kit.surface(0x596d86,'velour');
@@ -40,24 +41,57 @@ export function train(kit) {
     return door;
   });
   const bob=kit.sprite('train-bob',2.64,-1.08,FLOOR,.82);
-  const fruit=kit.prop('apple','Roll the apple back',kit.group(-.65,1.60,.92),1.55,'pages',[.79,.77,.72],[0,0,0]);
+  const fruit=kit.prop('apple','Roll the apple',kit.group(-.65,1.60,.92),1.55,'pages',[.79,.77,.72],[0,0,0]);
   kit.ball(.16,.156,.15,0,0,0,kit.surface(0xb8674d),fruit);
   kit.barrel([[0,.11,0],[.013,.19,0],[.032,.208,0]],.017,metal(kit),fruit);
-  const umbrella=kit.group(2.91,.28,.46);
-  kit.barrel([[0,.05,0],[.11,.01,0],[.17,.12,0],[.15,1.33,0]],.031,red,umbrella);
-  const silk = kit.round(.46,.22,.15,1.32,0,kit.surface(0x66778a,'linen'),umbrella,.012,12);
-  kit.prop('umbrella','Open the umbrella',umbrella,1.9,'drawer',[1.4,1.65,.75],[.09,.82,0]);
+  const doorway = kit.group(0,FLOOR,-2.76);
+  const doorMotion = t => pulse(5.97,7.05,8.18,9.14,t);
+  kit.prop('doors','Open the train doors',doorway,.64,'drawer',[4.17,2.64,.54],[0,1.38,0],doorMotion);
+  kit.block(.54,.17,.12,0,3.39,-3.04,blue,undefined,.024);
+  const lampMat=new Three.MeshStandardMaterial({color:0x77a896,emissive:0x77a896,emissiveIntensity:.16});
+  kit.ball(.086,.049,.034,0,3.394,-2.96,lampMat);
   return(t,fx)=>{
     const roll=smooth(2.47,5.24,t), returnApple=smooth(5.47,6.75,t);
-    const open=smooth(5.93,7.53,t);
+    const open=fx('doors',doorMotion(t));
+    const nudge=fx('apple');
+    const drop=Math.max(roll-returnApple,nudge);
     sky.position.x=Math.sin(t*.29)*.14;
     bob.rotation.z=-.061*beat(t,.39,7.8,1.4);
-    fruit.position.set(-.64+2.75*(roll-returnApple)+fx('apple')*.99,
-      2.16-1.79*(roll-returnApple)+fx('apple')*.33,.91+1.34*(roll-returnApple));
-    fruit.rotation.set(7*roll,9*roll,-10*roll+7*returnApple);
+    fruit.position.set(-.64+2.75*(roll-returnApple)+nudge*.99,
+      2.16-1.74*drop,.91+1.34*drop);
+    fruit.rotation.set(7*roll,9*roll,-16*(roll-returnApple)-6*nudge);
     doors.forEach((door,i)=>door.position.x=(i?1:-1)*(1.04+1.75*open));
-    silk.scale.set(.22+.78*fx('umbrella'),1.43-.48*fx('umbrella'),.19+.81*fx('umbrella'));
-    umbrella.rotation.z=.31*fx('umbrella')+.08*beat(t,5.93,7.66,2.4);
+    lampMat.emissiveIntensity=.16+open*.92;
+  };
+}
+
+function buildChain(kit, x, grip, metal) {
+  const holder=kit.group();
+  const post=new Three.Vector3(x,1.83,-1.06);
+  const end=new Three.Vector3(), span=new Three.Vector3(), tangent=new Three.Vector3();
+  const axis=new Three.Vector3(1,0,0), roll=new Three.Quaternion();
+  const links=Array.from({length:13},(_,i)=>{
+    const link=kit.ring(.127,.029,0,0,0,metal,holder);
+    link.scale.x=1.36;
+    return {link,twist:new Three.Quaternion().setFromAxisAngle(axis,i%2?1.32:.19)};
+  });
+  return {
+    holder,
+    follow(matrix,tension) {
+      end.copy(grip).applyMatrix4(matrix);
+      span.subVectors(end,post);
+      const sag=.34-.29*tension;
+      holder.position.copy(post).lerp(end,.5);
+      holder.position.y-=sag;
+      links.forEach(({link,twist},i)=>{
+        const t=(i+1)/links.length;
+        link.position.copy(post).addScaledVector(span,t).sub(holder.position);
+        link.position.y-=sag*Math.sin(Math.PI*t);
+        tangent.copy(span);
+        tangent.y-=sag*Math.PI*Math.cos(Math.PI*t);
+        link.quaternion.copy(roll.setFromUnitVectors(axis,tangent.normalize())).multiply(twist);
+      });
+    }
   };
 }
 
@@ -72,15 +106,12 @@ export function gym(kit) {
     kit.round(.09,2.08,x,1.36,-1.13,navy);
     kit.round(.14,.14,x,2.44,-1.13,gold);
   }
-  const chains=[-1,1].map(side=>{
-    const node=kit.group(side*3.23,1.82,-1.07);
-    for(let i=0;i<10;i++){
-      const piece=kit.ring(.16,.037,-side*i*.235,-.18-.27*Math.sin(i/9*Math.PI),i*.168,gold,node);
-      piece.scale.x=1.25;piece.rotation.x=i%2?1.12:.26;
-    }
-    return node;
-  });
   const bob=kit.sprite('gym-bob',2.24,0,FLOOR+.08,.46);
+  const body=bob.children[0].geometry.parameters;
+  // Grip centres on the 530 × 532 gym cutout. The end links sit just behind the fists.
+  const chains=[[42,154,-3.31],[480,151,3.23]].map(([x,y,post])=>
+    buildChain(kit,post,new Three.Vector3((x/530-.5)*body.width,(1-y/532)*body.height,-.063),gold)
+  );
   const stage=kit.group(1.5,.35,-2.60);
   kit.block(2.98,.22,1.40,0,.14,0,wood,stage,.051);
   kit.block(2.71,1.57,.13,0,1.03,-.61,kit.surface(0x4e4356,'velour'),stage);
@@ -88,14 +119,15 @@ export function gym(kit) {
   const curtains=[-1,1].map(side=>kit.block(1.38,1.52,.103,side*.71,1.035,.12,kit.surface(0x9b5955,'velour'),stage,.04));
   kit.sign('ASTERWIND',1.23,.29,0,1.11,-.31,{parent:stage,size:60});
   const crane=kit.prop('crane','Wake the paper crane',kit.sprite('paper-crane',.75,-2.18,1.80,-1.50),1.55,'pages',[1.23,.89,.67],[0,.42,0]);
-  kit.prop('chain','Tug the chains',chains[1],2.1,'drawer',[1.92,.86,.93],[-.82,-.3,.69]);
+  kit.prop('chain','Pull the chains',chains[1].holder,2.1,'drawer',[1.92,.69,1.35],[0,.05,0]);
   return(t,fx)=>{
-    const pull=pulse(.50,1.4,4.63,6.3,t)+.55*fx('chain');
-    const open=Math.max(smooth(5.08,7.56,t),.63*fx('chain'));
-    chains.forEach((node,i)=>{
-      node.rotation.set(.16*pull,(i?1:-1)*-.095*pull,(i?1:-1)*.16*pull);
-    });
-    bob.rotation.z=.054*beat(t,.85,5.00,4)+.09*fx('chain');
+    const tug=fx('chain');
+    const pull=Math.max(pulse(.50,1.4,4.63,6.3,t),tug);
+    const open=Math.max(pulse(5.08,7.20,7.9,8.7,t),tug);
+    bob.position.z=.46+.52*pull;
+    bob.rotation.set(-.10*pull,0,.054*beat(t,.85,5.00,4)+.09*tug);
+    bob.updateMatrix();
+    chains.forEach(chain=>chain.follow(bob.matrix,pull));
     crane.position.set(-2.22+1.79*smooth(2.24,4.76,t)+.3*fx('crane'),1.83+.92*Math.max(pulse(2.23,3.35,4.61,5.1,t),fx('crane')),-1.51);
     crane.rotation.z=.35*beat(t,2.15,5.1,2.25)-.37*fx('crane');
     curtains.forEach((curtain,i)=>{curtain.position.x=(i?1:-1)*(.71+.46*open);curtain.scale.x=1-.72*open;});
@@ -112,9 +144,20 @@ export function library(kit) {
   const desk=table(kit,{x:1.10,z:-.68,width:2.73,depth:1.35,height:.87,wood});
   lamp(kit,2.03,1.24,-1.02,metal(kit),kit.surface(0xa9976e),{height:.81});
   for(let i=0;i<3;i++)kit.block(.74-i*.05,.075,.44,-.63,.967+.08*i,-.13,inks[i],desk,.018);
-  const book=kit.prop('book','Fan Bob with the book',kit.group(.41,1.30,.20,desk),1.7,'pages',[.91,1.00,.65],[0,.18,0]);
-  kit.block(.85,.085,.54,-.025,0,0,inks[1],book,.025);
-  kit.block(.74,.065,.47,0,.054,0,kit.surface(0xdcc9a2),book,.012);
+  const pageBlock=kit.surface(0xe5d3ad);
+  const fan = t => pulse(5.1,5.72,7.38,8.46,t);
+  const book=kit.prop('book','Open the book',kit.group(.41,.99,.14,desk),.54,'pages',[1.13,.46,.76],[0,.12,0],t=>fan(t)*.69);
+  const cover=kit.group(-.55,.147,0,book);
+  kit.block(1.14,.047,.78,0,.006,0,inks[1],book,.018);
+  kit.block(1.04,.11,.71,.018,.070,0,pageBlock,book,.015);
+  kit.block(.061,.158,.777,-.542,.066,0,inks[1],book,.019);
+  kit.block(1.14,.046,.78,.55,.014,0,inks[1],cover,.016);
+  const front=kit.sign('FIELD NOTES',.80,.435,.55,.041,0,{parent:cover,background:'#e0bf91',size:62});
+  const left=kit.sign('TEMPERATURE',.94,.64,.55,-.012,0,{parent:cover,background:'#efe1c2',size:51});
+  const right=kit.sign('HOSPITAL STAYS',.99,.64,.021,.129,0,{parent:book,background:'#efe1c2',size:49});
+  front.rotation.x=right.rotation.x=-Math.PI/2;
+  left.rotation.x=Math.PI/2;
+  left.rotation.z=Math.PI;
   const sun=new Three.PointLight(0xffb56d,19,11,2);sun.position.set(-1.21,3.35,-2.66);kit.root.add(sun);
   const shade=kit.prop('shade','Lower the window blind',kit.group(0,3.05,-3.35),2.0,'drawer',[3.41,1.48,.45],[0,-.59,0]);
   for (let i=0;i<6;i++)kit.block(3.28,.12,.19,0,-.18*i,0,kit.surface(0xc4b194,'linen'),shade,.016);
@@ -125,14 +168,16 @@ export function library(kit) {
   kit.ball(.112,.11,.096,0,-.48,.095,kit.surface(0xb56544),scale);
   const bob=kit.sprite('p52',2.56,-1.0,FLOOR,.74);
   return(t,fx)=>{
-    const hot=pulse(.9,3.75,5.31,7.47,t), fanning=Math.max(pulse(5.10,5.72,7.38,8.46,t),fx('book'));
+    const hot=pulse(.9,3.75,5.31,7.47,t);
+    const fanning=fx('book',-1)<0 ? fan(t) : 0;
     sun.position.x=-1.27+2.67*smooth(.40,5.5,t);
     sun.intensity=(16+hot*32)*(1-.78*fx('shade'));
     shade.scale.y=.18+.82*fx('shade');
     column.scale.y=.25+.75*hot;column.position.y=-.38+.31*hot;
     bob.rotation.z=-.11*hot+.09*beat(t,4.7,8.25,2.3);
-    book.rotation.set(.18+.92*fanning+.20*fanning*Math.sin(t*10),.28*fanning,-.15);
-    book.position.y=1.08+fanning*.70;
+    cover.rotation.z=2.99*fx('book',.69*fanning);
+    book.rotation.set(.83*fanning+.19*fanning*Math.sin(t*10),.22*fanning,-.13*fanning);
+    book.position.y=.99+fanning*.70;
     book.position.x=.41-fanning*.76;
   };
 }

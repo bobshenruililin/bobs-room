@@ -9,7 +9,12 @@
   const actions = view.querySelector('.theatre-actions');
   const caption = view.querySelector('.theatre-caption');
   const workLink = view.querySelector('.theatre-destination');
+  const discovery = view.querySelector('.theatre-discovery');
+  const discoveryTitle = discovery.querySelector('h3');
+  const discoveryLink = discovery.querySelector('a');
+  const discoveryImage = discovery.querySelector('img');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 790px), (max-aspect-ratio: 1/1)');
   let engine, visit, audio;
   const soundFiles = new Map();
 
@@ -115,7 +120,43 @@
     }
     document.querySelectorAll('#b .drawer-source').forEach(node=>node.classList.remove('drawer-source'));
   }
+
+  function hideDiscovery(restoreFocus = false) {
+    if (discovery.hidden) return;
+    discovery.hidden=true;
+    const button=visit?.discoveryButton;
+    button?.setAttribute('aria-expanded','false');
+    if (restoreFocus) button?.focus({preventScroll:!narrow.matches});
+  }
+
+  function revealDiscovery(record, opened) {
+    const detail=record.discovery;
+    const button=record.discoveryButton;
+    if(detail.closeLabel){
+      const label=opened ? detail.closeLabel : button.dataset.openLabel;
+      button.textContent=label;
+      record.hotspots.get(detail.prop).title=label;
+    }
+    if(opened===false){hideDiscovery();return;}
+    if(!discovery.hidden) return;
+    discovery.querySelector('.theatre-discovery-label').textContent=detail.label;
+    discoveryTitle.textContent=detail.title;
+    discovery.querySelector('.theatre-discovery-copy').textContent=detail.text;
+    discoveryLink.href=detail.href;
+    discoveryLink.querySelector('span').textContent=detail.action+' ↗';
+    discoveryImage.hidden=!detail.image;
+    if(detail.image){
+      discoveryImage.src=detail.image;
+      discoveryImage.alt=detail.alt;
+    }else discoveryImage.removeAttribute('src');
+    discovery.hidden=false;
+    button.setAttribute('aria-expanded','true');
+    discoveryTitle.focus({preventScroll:true});
+    if(narrow.matches) discovery.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+  }
+
   function unmount() {
+    hideDiscovery();
     clear(visit);
     visit=null;
     if(view.open) view.close();
@@ -130,6 +171,7 @@
   }
 
   function show({id,room,link,work,fromURL,requestClose}) {
+    hideDiscovery();
     clear(visit);
     const source=()=>[...document.querySelectorAll('#b [data-room]')].find(el=>el.dataset.room===room);
     const tile=source();
@@ -193,6 +235,7 @@
       view.style.setProperty('--room-backdrop',description.backdrop);
       view.querySelector('.theatre-bridge').textContent=description.bridge;
       view.querySelector('.theatre-credit').textContent=description.credit || work.credit;
+      record.discovery=description.discovery;
       record.game = module.makeWorld({
         id,host:field,stage:space,source:()=>normalized(source()?.getBoundingClientRect()),face:front,
         still:reduced.matches,
@@ -203,7 +246,10 @@
         },
         onLine(text){ if (visit===record) caption.textContent=text; },
         onSound(name,amount){sound(record,name,amount);},
-        onPoke(name){view.dataset.playedProp=name;},
+        onPoke(name,opened){
+          view.dataset.playedProp=name;
+          if(visit===record && name===record.discovery?.prop) revealDiscovery(record,opened);
+        },
         onMarkers(name,x,y,visible){
           const pin=record.hotspots.get(name);
           if(!pin) return;
@@ -216,6 +262,12 @@
         const button=document.createElement('button');
         button.type='button';button.textContent=prop.label;button.dataset.poke=prop.id;
         button.disabled=true;
+        if(prop.id===record.discovery?.prop){
+          button.setAttribute('aria-controls',discovery.id);
+          button.setAttribute('aria-expanded','false');
+          button.dataset.openLabel=prop.label;
+          record.discoveryButton=button;
+        }
         button.onclick=()=>{unlockSound();record.game?.poke(prop.id);};
         actions.append(button);
         const pin=document.createElement('button');
@@ -229,6 +281,12 @@
         const replay=document.createElement('button');
         replay.type='button';replay.textContent='Replay';replay.disabled=true;
         replay.onclick=()=>{
+          hideDiscovery();
+          if(record.discovery?.closeLabel){
+            const button=record.discoveryButton;
+            button.textContent=button.dataset.openLabel;
+            record.hotspots.get(record.discovery.prop).title=button.dataset.openLabel;
+          }
           window.BobScore.select(id);
           unlockSound();
           record.game?.replay();
@@ -264,6 +322,7 @@
     unlockSound();
   }
   close.onclick=()=>visit?.requestClose();
+  discovery.querySelector('button').onclick=()=>hideDiscovery(true);
   view.addEventListener('cancel',event=>{event.preventDefault();visit?.requestClose();});
   view.addEventListener('keydown',event=>{
     if(event.key==='Escape') event.stopPropagation();

@@ -107,6 +107,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     return box;
   });
   const activeEffects=new Map();
+  const switches=new Map();
   let handle=0, dead=false, begun=false, close=null;
   let openSince=performance.now(), playSince=null, playTime=still?play.duration:0;
   let closeSince=null, amount=0, selectedCue=-1, hover=null, playing=!still;
@@ -153,6 +154,11 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     begun=true;
     playSince=performance.now();
     onState('open');
+  }
+
+  function switchPosition(state, now) {
+    const progress=still ? 1 : smooth(0,state.duration,now-state.started);
+    return lerp(state.from,state.to,progress);
   }
 
   function frame(now) {
@@ -206,7 +212,12 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       playTime=clamp((now-playSince)/1000,0,play.duration);
       if(playTime===play.duration) playing=false;
     }
-    animate(playTime,key=>effectAmounts[key]??0,mutedVisually || closeSince!==null);
+    for(const [key,state] of switches){
+      const value=switchPosition(state,now);
+      effectAmounts[key]=value;
+      hasEffects ||= value!==state.to;
+    }
+    animate(playTime,(key,fallback=0)=>effectAmounts[key]??fallback,mutedVisually || closeSince!==null);
     const index=play.lines.findLastIndex(([time])=>time<=playTime);
     if(index!==selectedCue){
       const previous=selectedCue;
@@ -242,8 +253,15 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   function poke(name) {
     const effect=kit.effects.get(name);
     if(!effect || closeSince!==null || !begun) return;
-    activeEffects.set(name,performance.now());
-    onPoke(name);
+    const now=performance.now();
+    let opened;
+    if(effect.baseline){
+      const previous=switches.get(name);
+      const from=previous ? switchPosition(previous,now) : effect.baseline(playTime);
+      opened=previous?.to!==1;
+      switches.set(name,{from,to:Number(opened),started:now,duration:effect.duration*1000});
+    }else activeEffects.set(name,now);
+    onPoke(name,opened);
     onSound(effect.sound,.76);
     refresh();
   }
@@ -316,6 +334,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       if(dead||closeSince!==null||!begun) return;
       if(still){animate(play.duration,()=>0);refresh();return;}
       activeEffects.clear();
+      switches.clear();
       selectedCue=-1;
       playSince=performance.now();
       playTime=0;

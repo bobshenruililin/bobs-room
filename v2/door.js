@@ -12,20 +12,13 @@ window.BobDoor = (() => {
     const controller = new AbortController();
     const options = { signal: controller.signal };
     let timer, finished = false, attempt = 0;
-    const print = id === 'darkroom' ? document.getElementById('dark-print') : null;
-    const photo = print?.querySelector('img');
-    if (photo) {
-      photo.sizes = '(orientation: portrait) 90vw, 65vh';
-      photo.srcset = 'frames/screen/34.jpg 810w, frames/34.jpg 1800w, frames/detail/34.jpg 3072w';
-      photo.src = 'frames/34.jpg';
-    }
-
     function arrive() {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
       controller.abort();
       video.pause();
+      skip.hidden = true;
       finish();
     }
 
@@ -48,15 +41,6 @@ window.BobDoor = (() => {
       });
     }
 
-    function endFilm() {
-      if (!photo?.complete || !photo.naturalWidth) { arrive(); return; }
-      video.hidden = true;
-      video.style.display = 'none';
-      print.hidden = false;
-      skip.textContent = 'Open notebook →';
-      deadline(3000);
-    }
-
     video.muted = true;
     video.playsInline = true;
     video.playbackRate = 1;
@@ -66,7 +50,7 @@ window.BobDoor = (() => {
     skip.hidden = false;
     skip.textContent = 'Skip film →';
     skip.addEventListener('click', arrive, options);
-    video.addEventListener('ended', endFilm, options);
+    video.addEventListener('ended', arrive, options);
     video.addEventListener('error', nextSource, options);
     video.addEventListener('playing', () => deadline(4500), { ...options, once: true });
     BobFilms.motion.addEventListener('change', event => { if (event.matches) arrive(); }, options);
@@ -83,7 +67,6 @@ window.BobDoor = (() => {
         video.load();
         video.hidden = true;
         video.style.display = 'none';
-        if (print) print.hidden = true;
         skip.hidden = true;
         skip.textContent = 'See photo';
       }

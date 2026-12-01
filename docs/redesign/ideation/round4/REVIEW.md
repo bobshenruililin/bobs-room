@@ -44,3 +44,10 @@ Two alternate edits ask the model to land directly on a real photo. On the roof,
 ## Picking final performances
 
 The three previously approved landscape performances are Kitchen A, Finish line A and Meditation A. For a revision, give the room, orientation, take and moment, for example “Darkroom, phone B, hold the developed print another beat.” The [film direction and prompts](FILMS.md), [room exports with seeds](films/) and [original exemplar reel](exemplars/contact-sheet.jpg) keep that choice reproducible.
+
+
+## Screening checks
+
+Chromium decoded all 52 room, take and orientation combinations. Turning a phone during the film keeps the selected take and playhead. Turning it after the reveal keeps the photo open. The building passed the twelve-viewport sizing check. The first visit offers a skippable 9.3-second opening. Returning visitors go straight to the building. Reduced motion goes directly from a still to the photograph.
+
+Local Lighthouse mobile runs using simulated 4G and 4× CPU throttling scored 86 for performance and 100 for accessibility on the first visit, then 88 and 100 on return. The three original landscape A films retain their approved delivery sizes. The newly generated films are 1080p in both orientations. Screen the takes with Bob before choosing the production cut.

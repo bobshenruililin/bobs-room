@@ -2,16 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bob’s Room · Shen Ruililin</title>
 <meta name="description" content="Meet Bob on the roof. Downstairs, twelve paper rooms open onto his games, research, photographs and poems.">
+<link rel="canonical" href="https://bobs-room.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bobs-room.vercel.app/">
 <meta property="og:title" content="Bob’s Room · Shen Ruililin">
 <meta property="og:description" content="A building full of short films and things I’ve made. Come in through any room.">
-<meta property="og:image" content="https://bobs-room.vercel.app/docs/redesign/ideation/round6/building.jpg">
+<meta property="og:image" content="https://bobshenruililin.github.io/bobs-room/docs/redesign/ideation/round6/building.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../../../assets/art/bob-emblem.png">
-<base href="/docs/redesign/ideation/round3/">
+<base href="../docs/redesign/ideation/round3/">
 <script>
-  // Preserve a repository prefix on project Pages as well as the full historical prototype URL.
-  const entry=location.pathname.match(/^(.*)\/(?:v2(?:\/index\.html|\/)?|docs\/redesign\/ideation\/round3\/rooms\.html)$/);
-  if(entry?.[1])document.querySelector('base').href=entry[1]+'/docs/redesign/ideation/round3/';
   if(location.hash==='#room-index')location.replace(new URL('../../../../original.html'+location.search+location.hash,document.baseURI));
   const phoneGrid=matchMedia('(max-width:600px) and (orientation:portrait)');
   const lightGrid=matchMedia('(max-resolution:1.49dppx)');
@@ -24,6 +23,7 @@
   document.head.append(roomPreload);
 </script>
 
+<link rel="icon" href="../../../../assets/art/bob-emblem.png">
 <link rel="stylesheet" href="../../../../v2/work/contact.css">
 <script defer src="../../../../v2/work/contact.js"></script>
 <style>

@@ -1,6 +1,6 @@
 # Bob’s Room
 
-The front door is an illustrated paper building. Thirteen short films open onto the photographs behind my research, games and writing. A short guitar waltz opens the building. Each room has its own few seconds of music. [Visit Bob’s Room](https://bobs-room.vercel.app/) · [Room introductions, music and a demo for Claude](docs/redesign/ideation/round9/README.md)
+The front door is an illustrated paper building. Thirteen short films open onto the photographs behind my research, games and writing. A short guitar waltz opens the building. Each room has its own few seconds of music. [Visit Bob’s Room](https://bobs-room.vercel.app/) · [GitHub Pages mirror](https://bobshenruililin.github.io/bobs-room/) · [Room introductions, music and a demo for Claude](docs/redesign/ideation/round9/README.md)
 
 The [original pixel room](original.html) is a walkable space for Shen Ruililin, with real stories about health, climate, computation, poetry, photography, and the places he calls home. Explore as a fox or rabbit, meet Duoji, open objects, and follow small discoveries at your own pace.
 
@@ -64,11 +64,9 @@ The script records the source URL, SHA-256 digest, and pixel-cell method alongsi
 
 ## Publishing
 
-The public repository is [bobshenruililin/bobs-room](https://github.com/bobshenruililin/bobs-room). Visit the live room at [bobshenruililin.github.io/bobs-room/](https://bobshenruililin.github.io/bobs-room/). The initial GitHub Pages deployment was verified on 7 October 2026. The later games, atlas, and contact-note revision requires its own published smoke test.
+GitHub Pages publishes the repository root on `main`. Merge updates from `redesign/v2` into `main` to publish. The site is static and includes `.nojekyll`.
 
-The repository root is the static site and includes `.nojekyll`. GitHub Pages deploys from the `main` branch and `/ (root)`; pushing changes to `main` publishes an update. No package publishing, compilation step, or custom domain is required. The `private` field in `package.json` prevents accidental npm publication; it does not set the GitHub repository’s visibility.
-
-Preserve relative asset/module links so the site works under `/bobs-room/`; if the destination changes, update the canonical and social-sharing URLs in `index.html`. Verify the published page, its CV, fonts, images, and module requests after deployment.
+Keep asset and module paths relative so room links work under `/bobs-room/`. The root entry and the illustrated building in `v2/index.html` share the same preview image and public address. The original pixel room has its own address at `original.html`.
 
 ## Checks and rights
 

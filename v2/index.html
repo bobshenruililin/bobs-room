@@ -166,12 +166,8 @@ body.open #hello{right:12px;top:12px;font-size:11px}
         <button id="next-photo" type="button" aria-label="Next photograph">›</button>
       </span></figcaption>
     </figure>
-    <div class="bar"><p id="room-title"></p><h2 id="ft"></h2><p id="fbridge" hidden></p><p id="fc"></p><a class="go" id="fgo"></a></div>
+    <div class="bar"><p id="room-title"></p><h2 id="ft" tabindex="-1"></h2><p id="fbridge" hidden></p><p id="fc"></p><a class="go" id="fgo"></a></div>
   </div>
-  <figure id="dark-print" hidden>
-    <a id="dark-detail" href="frames/detail/34.jpg" target="_blank" rel="noopener" aria-label="Open the full-resolution darkroom photograph in a new tab"><img alt="Bob at the developing tray in a red-lit darkroom."></a>
-    <figcaption>In Yan’s notebook, you decide who carries the chairs upstairs.</figcaption>
-  </figure>
   <div class="paper" id="fpaper"><img id="fplate" alt="" hidden><img class="fig" id="ff" alt=""><video id="fv" playsinline muted preload="metadata" aria-labelledby="ft"></video><span id="namecard" hidden>BOB · global health · builds things</span></div>
   <canvas id="flens" aria-hidden="true" hidden></canvas>
   <button id="fcapture" type="button" aria-label="Catch the map" hidden></button>
@@ -181,6 +177,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     <button type="button" id="fplay" hidden>Play film</button>
     <button type="button" id="freplay" hidden>Replay</button>
     <button type="button" id="fskip" hidden>See photo</button>
+    <button type="button" data-scene-music hidden>Play music</button>
     <button type="button" class="snd" id="fsnd" aria-pressed="false" hidden>Sound off</button>
   </div>
   <div class="hint" id="fh" role="status" hidden></div><div class="say" id="fs"></div>
@@ -190,6 +187,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 <script src="room-films.js"></script>
 <script src="../../../../v2/door.js"></script>
 <script src="../../../../v2/room-hovers.js"></script>
+<script src="../../../../v2/scene-music.js"></script>
 <script src="../../../../v2/arrival.js"></script>
 <script>
 const WORLD='world-building.webp';
@@ -286,7 +284,9 @@ function buildingTitle(size){
 }
 function wireDoor(link,room){
   link.dataset.room=room.n;
-  link.href=BobDestinations.destinationFor(room.n);
+  const address=new URL(location.pathname,location.origin);
+  address.searchParams.set('room',BobFilms.idFor(room.n));
+  link.href=address.href;
   link.setAttribute('aria-label',room.n+' · '+room.to);
   link.addEventListener('click',event=>{
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
@@ -456,12 +456,12 @@ $('prev-photo').onclick=()=>turnPhoto(-1);
 $('next-photo').onclick=()=>turnPhoto(1);
 async function showProof(room,stay){
   const version=generation;
-  await photoReady;
+  if(!$('full').classList.contains('direct'))await photoReady;
   if(version!==generation||active!==room)return;
   const full=$('full'),paper=$('fpaper'),proof=$('proof');
   full.classList.remove('projecting');full.classList.add('revealed');
   proof.inert=false;
-  if(stay!=='mid')history.replaceState({...history.state,roomView:'photo',print:room.ph[photoIndex]},'');
+  if(stay!=='mid')history.replaceState({...history.state,roomView:'photo',publicNote:full.classList.contains('direct'),print:room.ph[photoIndex]},'');
   $('fs').style.opacity=0;$('namecard').hidden=true;$('fsnd').hidden=true;
   const bridge=window.BobDestinations?.rooms?.[room.n]?.bridge;
   $('fbridge').textContent=bridge||'';$('fbridge').hidden=!bridge;
@@ -472,28 +472,22 @@ async function showProof(room,stay){
     if(version!==generation)return;
   }
   paper.style.visibility='hidden';
-  if(full.contains(document.activeElement)&&document.activeElement.offsetParent===null)$('fgo').focus({preventScroll:true});
-}
-function enterWork(room){
-  const href=BobDestinations.destinationFor(room.n);
-  if(!href.startsWith('mailto:')){
-    location.replace(href);
-    return;
+  if(full.classList.contains('direct') && [document.body,$('fx'),$('fskip')].includes(document.activeElement)){
+    $('ft').focus({preventScroll:true});
+  }else if(full.contains(document.activeElement)&&document.activeElement.offsetParent===null){
+    $('fgo').focus({preventScroll:true});
   }
-  const fromBuilding=history.state?.openedFromBuilding;
-  if(fromBuilding)history.back();
-  else closeRoom();
-  const showContact=()=>{
-    if(window.BobContact)BobContact.open({title:'Try Eating Simulator',href,returnFocus:document.querySelector('[data-room="Kitchen"]')});
-    else location.href=href;
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showContact,{once:true});
-  else showContact();
 }
+$('fgo').addEventListener('click',event=>{
+  const link=event.currentTarget;
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!link.href.startsWith('mailto:')||!window.BobContact)return;
+  event.preventDefault();
+  BobContact.open({title:'Try Eating Simulator',href:link.href,returnFocus:link});
+});
 async function open(room,stay,fromURL=false,resume=null){
   if(!room)return;
   const previous=active;
-  BobArrival.settle();BobArrival.quiet();BobHovers.stop();disposeFilm();
+  BobArrival.settle();BobArrival.quiet();BobScore.leave();BobHovers.stop();disposeFilm();
   const version=generation;
   active=room;
   if(!fromURL&&!stay&&previous!==room)currentTake=defaultTake(room);
@@ -521,16 +515,39 @@ async function open(room,stay,fromURL=false,resume=null){
     const proof=BobDestinations.rooms?.[room.n];
     if(proof?.title)$('ft').textContent=proof.title;
     a.textContent=proof?.action||'Go in →';
+    a.classList.toggle('with-preview',Boolean(proof?.preview));
+    if(proof?.preview){
+      const sample=new Image();
+      sample.src=new URL('../../../../v2/work/'+proof.preview,document.baseURI);
+      sample.alt='';sample.width=136;sample.height=48;
+      a.prepend(sample);
+    }
     $('fc').textContent=proof?.credit||room.cr;
   }
-  const publicVisit=!stay&&!reviewing&&!document.body.classList.contains('clean');
+  const restoredNote=stay==='photo' && history.state?.publicNote && !new URLSearchParams(location.search).has('stay');
+  const publicVisit=(!stay||restoredNote)&&!reviewing&&!document.body.classList.contains('clean');
   F.classList.toggle('direct',publicVisit);
   take.hidden=true;$('freplay').hidden=true;
   if(publicVisit){
+    BobScore.select(slug(room),restoredNote?{playing:false}:undefined);
     F.classList.add('projecting');$('fs').style.opacity=0;
     $('fx').focus({preventScroll:true});
-    const arrive=()=>{if(version===generation&&active===room)enterWork(room);};
-    if(BobFilms.motion.matches||navigator.connection?.saveData){arrive();return;}
+    const localPage=room===roofRoom||room.n==='Gallery';
+    if(!localPage){
+      $('fd').hidden=room.ph.length<2;
+      $('fp').hidden=true;
+      preparePhoto(room,restoredNote?Math.max(0,room.ph.indexOf(history.state?.print)):0);
+    }
+    const arrive=()=>{
+      if(version!==generation||active!==room)return;
+      if(localPage){
+        BobScore.handoff();
+        location.replace(BobDestinations.destinationFor(room.n));
+      }else{
+        showProof(room,restoredNote||BobFilms.motion.matches?'photo':null);
+      }
+    };
+    if(restoredNote||BobFilms.motion.matches||navigator.connection?.saveData){arrive();return;}
     film=BobDoor.play(slug(room),arrive);
     return;
   }
@@ -561,7 +578,7 @@ async function open(room,stay,fromURL=false,resume=null){
 }
 function closeRoom(changeURL=true){
   const room=active;if(!room)return;
-  disposeFilm();active=null;$('full').classList.remove('on');document.body.classList.remove('open');$('b').inert=false;
+  disposeFilm();BobScore.leave();active=null;$('full').classList.remove('on');document.body.classList.remove('open');$('b').inert=false;
   if(changeURL)setURL(null);
   if(!document.querySelector('dialog[open]'))document.querySelector('[data-room="'+room.n+'"]')?.focus({preventScroll:true});
 }

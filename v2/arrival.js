@@ -53,6 +53,7 @@ window.BobArrival = (() => {
   button.hidden = false;
   button.addEventListener('click', () => {
     if (!music.paused || replayOnPlay) {
+      BobScore.prefer(false);
       quiet();
       return;
     }
@@ -67,7 +68,7 @@ window.BobArrival = (() => {
   });
   music.addEventListener('playing', () => {
     label.textContent = 'Stop music';
-    if (replayOnPlay) drop();
+    if (replayOnPlay) { BobScore.prefer(true); drop(); }
     replayOnPlay = false;
   });
   music.addEventListener('ended', quiet);

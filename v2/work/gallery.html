@@ -11,17 +11,17 @@
   <script defer src="contact.js"></script>
   <script type="module" src="gallery.mjs"></script>
 </head>
-<body>
+<body data-scene="gallery">
   <header class="topline">
     <a href="../"><span aria-hidden="true">←</span> Back to the building</a>
-    <a data-contact href="mailto:bobshenruililin@gmail.com">Say hello</a>
+    <span class="work-actions"><button type="button" data-scene-music hidden>Play music</button><a data-contact href="mailto:bobshenruililin@gmail.com">Say hello</a></span>
   </header>
   <main class="exhibition">
     <header class="gallery-intro">
       <div>
         <p class="kicker">Photographs from Bob’s collection</p>
         <h1>Answer the <em>museum.</em></h1>
-        <p class="lead">Put a hand in just the right spot and a statue seems to hand something back.</p>
+        <p class="lead">I like finding the gesture a sculpture is waiting for. Put a hand in the right spot and the statue seems to hand something back. These six photographs are my replies.</p>
       </div>
       <nav class="contact-sheet" aria-label="Choose a photograph" hidden></nav>
     </header>
@@ -57,5 +57,6 @@
       </div>
     </section>
   </main>
+<script src="../scene-music.js"></script>
 </body>
 </html>

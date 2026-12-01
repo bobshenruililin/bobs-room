@@ -50,12 +50,17 @@ body.fit{overflow:hidden}
     100%{opacity:1;transform:none}
   }
 }
-#building-music{position:absolute;z-index:5;inset:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) auto auto;
-  display:flex;align-items:center;gap:.4rem;min-height:44px;border:0;padding:0;background:none;color:#282221}
+.building-sound{position:absolute;z-index:5;inset:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) auto auto;display:flex;align-items:center;gap:.55rem}
+#building-music{display:flex;align-items:center;gap:.4rem;min-height:44px;border:0;padding:0;background:none;color:#282221}
 #building-music .music-slip{background:#fff1cf;padding:.43em .68em;box-shadow:2px 2px 0 #382e277a;font:700 .83rem/1.15 Inter,sans-serif;transform:rotate(1deg)}
 #building-music [aria-hidden]{margin-right:.4em}
 #building-music:focus-visible{outline:3px solid #fff1cf;outline-offset:1px}
-body.open #building-music,.clean #building-music{display:none}
+.sound-demo{display:none}
+@media(min-width:960px) and (orientation:landscape){
+  .sound-demo{display:inline-flex;align-items:center;min-height:44px;color:#fff7dc;font:700 .81rem/1.2 Inter,sans-serif;text-underline-offset:.2em;text-shadow:0 1px 2px #231b28,0 0 5px #231b28}
+  .sound-demo:focus-visible{outline:3px solid #fff1cf;outline-offset:2px}
+}
+body.open .building-sound,.clean .building-sound{display:none}
 .cell img.fig{position:absolute;pointer-events:none;transform-origin:50% 100%;
  filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
 .cell .nm{position:absolute;left:5px;bottom:4px;max-width:calc(100% - 10px);padding:2px 6px;color:#352a23;background:#fff4daed;font:650 clamp(10px,.82vw,13px)/1.16 Inter,sans-serif;box-shadow:1px 1px 0 #37261f40;text-align:left;pointer-events:none}
@@ -144,7 +149,10 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 <link rel="stylesheet" href="../../../../v2/reveal.css">
 </head>
 <body>
+<div class="building-sound">
+<a class="sound-demo" href="../../../../docs/redesign/ideation/round8/desktop-entrance.mp4">Watch sound demo</a>
 <button id="building-music" type="button" hidden><span class="music-slip"><span aria-hidden="true">♫</span><span class="music-label">Play music</span></span></button>
+</div>
 <audio id="room-waltz" preload="none" src="../../../../v2/music/room-waltz.mp3"></audio>
 <main id="b" aria-label="Bob’s Room"></main>
 <noscript><h1>Bob’s Room</h1><nav aria-label="Portfolio"><a href="../../../../v2/work/about.html">Meet Bob</a> · <a href="../../../../v2/work/gallery.html">Photographs</a> · <a href="../../../../assets/Shen-Ruililin-CV.pdf">Read my CV</a></nav></noscript><nav aria-label="Contact"><a id="hello" data-contact href="mailto:bobshenruililin@gmail.com">SAY HELLO</a></nav>

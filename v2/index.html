@@ -42,7 +42,8 @@ body.fit{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.cell.settling .room-art{animation:none}}
 .cell img.fig{position:absolute;pointer-events:none;transform-origin:50% 100%;
  filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
-.cell .nm{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#efe6d4;font:700 10px Inter;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;opacity:0;transition:opacity .15s}
+.cell .nm{position:absolute;left:5px;bottom:4px;max-width:calc(100% - 10px);padding:2px 6px;color:#352a23;background:#fff4daed;font:650 clamp(10px,.82vw,13px)/1.16 Inter,sans-serif;box-shadow:1px 1px 0 #37261f40;text-align:left;pointer-events:none}
+.cell[data-room="Meditation"] .nm{bottom:auto;top:4px}
 .cell:hover .nm,.cell:focus-visible .nm{opacity:1}
 .roof{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#2747b8 no-repeat}
 .building-title{position:absolute;z-index:3;pointer-events:none}
@@ -141,6 +142,10 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     </figure>
     <div class="bar"><p id="room-title"></p><h2 id="ft"></h2><p id="fbridge" hidden></p><p id="fc"></p><a class="go" id="fgo"></a></div>
   </div>
+  <figure id="dark-print" hidden>
+    <a id="dark-detail" href="frames/detail/34.jpg" target="_blank" rel="noopener" aria-label="Open the full-resolution darkroom photograph in a new tab"><img alt="Bob at the developing tray in a red-lit darkroom."></a>
+    <figcaption>In Yan’s notebook, you decide who carries the chairs upstairs.</figcaption>
+  </figure>
   <div class="paper" id="fpaper"><img id="fplate" alt="" hidden><img class="fig" id="ff" alt=""><video id="fv" playsinline muted preload="metadata" aria-labelledby="ft"></video><span id="namecard" hidden>BOB · global health · builds things</span></div>
   <canvas id="flens" aria-hidden="true" hidden></canvas>
   <button id="fcapture" type="button" aria-label="Catch the map" hidden></button>
@@ -157,6 +162,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </div>
 <script src="../../../../v2/work/destinations.js"></script>
 <script src="room-films.js"></script>
+<script src="../../../../v2/door.js"></script>
 <script src="../../../../v2/room-hovers.js"></script>
 <script>
 const WORLD='world-building.webp';
@@ -251,6 +257,16 @@ function buildRoof(roof,width,height){
 function buildingTitle(size){
  return `<div class="building-title" style="--title-size:${size}px"><h1>Bob’s<br>Room</h1></div>`;
 }
+function wireDoor(link,room){
+  link.dataset.room=room.n;
+  link.href=BobDestinations.destinationFor(room.n);
+  link.setAttribute('aria-label',room.n+' · '+room.to);
+  link.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+    event.preventDefault();
+    open(room);
+  });
+}
 function render(settle=false){
  BobHovers.stop();const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
  if(!L)return;
@@ -259,16 +275,14 @@ function render(settle=false){
  if(L.side){const sd=document.createElement('div');sd.className='side';sd.style.cssText=`position:absolute;left:0;top:0;bottom:0;width:${L.sideW}px;background:var(--paper)`;
   sd.innerHTML=buildingTitle(Math.min(L.sideW*.26,110));b.append(sd);}
  const X0=L.sideW, BW=W-L.sideW;
- const roof=document.createElement('div');roof.className='roof';roof.style.cssText=`left:${X0}px;width:${BW}px;height:${L.roofH}px`;b.append(roof);
+ const roof=document.createElement('a');roof.className='roof';roof.style.cssText=`left:${X0}px;width:${BW}px;height:${L.roofH}px`;b.append(roof);
  buildRoof(roof,BW,L.roofH);
- roof.style.cursor='pointer';roof.tabIndex=0;roof.dataset.room='Roof';roof.setAttribute('role','button');
- roof.onclick=()=>open(roofRoom);
- roof.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();roof.click()}};
- const invite='<span class="roof-invite">Swing in<span aria-hidden="true">↗</span><span class="roof-link-detail"> to meet Bob on the roof</span></span>';
+ wireDoor(roof,roofRoom);
+ const invite='<span class="roof-invite">Meet Bob<span aria-hidden="true">↗</span></span>';
  roof.insertAdjacentHTML('beforeend',L.side?invite:`<div class="roof-caption">${buildingTitle(Math.min(L.roofH*.29,BW*.109,104))}${invite}</div>`);
  R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
   const x=X0+GAP+col*(L.cw+GAP),y=L.roofH+GAP+row*(L.ch+GAP);
-  const btn=document.createElement('button');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;
+  const btn=document.createElement('a');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;
   const art=document.createElement('span');art.className='room-art';btn.append(art);b.append(btn);
   if(settle){
     btn.classList.add('settling');
@@ -276,15 +290,15 @@ function render(settle=false){
   }
   const geo=cover(art,room.r,L.cw,L.ch,room.c);
   figure(art,room.c,geo,L.cw,L.ch);
-  btn.dataset.room=room.n;btn.setAttribute('aria-label',`${room.n}: ${room.to}`);
-  btn.insertAdjacentHTML('beforeend',`<span class="nm">${room.to}</span>`);btn.onclick=()=>open(room);});
+  btn.insertAdjacentHTML('beforeend',`<span class="nm">${room.n==='Gallery'?'Side quest · Photos':room.to}</span>`);
+  wireDoor(btn,room);});
  window.__L=L;
 }
 const roofRoom={n:'Roof',to:'About Bob',r:ROOF.r,c:ROOF.cast[0],say:'hi, I’m Bob.',cr:'Global health at HKU · I build sites, games and tools for people',ph:['40','19','46','74']};
 let film=null,revealAnimation=null,generation=0,active=null,currentTake='a',entrance=null;
 const $=id=>document.getElementById(id);
 const slug=room=>BobFilms.idFor(room.n);
-const defaultTake=room=>room?.n==='Gallery'?'native':'a';
+const defaultTake=room=>room?.n==='Gallery'?'crayon':'a';
 const requestedRoom=value=>[roofRoom,...R].find(room=>slug(room)===value||room.n.toLowerCase().replace(/ /g,'-')===value)||(/^\d+$/.test(value||'')?R[Number(value)]:null);
 const hasDestinations=!!window.BobDestinations;
 const screeningQuery=new URLSearchParams(location.search);
@@ -325,7 +339,7 @@ function disposeFilm(){
   $('namecard').hidden=true;
 }
 function enableDrag(hero){let ghost=null,dx=0,dy=0,over=null,moved=false;
- hero.addEventListener('click',e=>e.stopPropagation());
+ hero.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation()}});
  hero.addEventListener('pointercancel',()=>{ghost?.remove();ghost=null;hero.style.opacity=1;over?.classList.remove('drop');over=null;});
  hero.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=hero.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;moved=false;
   ghost=hero.cloneNode();ghost.style.cssText=`position:fixed;z-index:40;width:${r.width}px;left:${r.left}px;top:${r.top}px;pointer-events:none;transform:rotate(-8deg) scale(1.08);transition:transform .15s`;
@@ -336,7 +350,7 @@ function enableDrag(hero){let ghost=null,dx=0,dy=0,over=null,moved=false;
  hero.addEventListener('pointerup',e=>{if(!ghost)return;const target=over;hero.style.opacity=1;
   if(target&&moved){const r=target.getBoundingClientRect();ghost.style.transition='all .35s cubic-bezier(.3,1.4,.5,1)';ghost.style.left=r.left+r.width/2-parseFloat(ghost.style.width)/2+'px';ghost.style.top=r.top+r.height*0.25+'px';ghost.style.transform='scale(.6)';
    setTimeout(()=>{ghost.remove();ghost=null;target.classList.remove('drop');target.click()},360)}
-  else{ghost.remove();ghost=null;if(!moved)document.querySelector('.roof').click()}over=null});}
+  else{ghost.remove();ghost=null;if(!moved&&!e.ctrlKey&&!e.metaKey)document.querySelector('.roof').click()}over=null});}
 function drawPaper(room){
   const W=innerWidth,H=innerHeight,c=room.c,geo=cover($('fpaper'),room.r,W,H,c);
   const height=Math.min(c.h*geo.k,H*.72,W*.90/c.a),width=height*c.a;
@@ -349,7 +363,7 @@ function drawPaper(room){
   plate.hidden=!containPlate;paper.classList.toggle('has-plate',containPlate);
   const plateOnly=room.n==='Gallery'||(room.n==='Darkroom'&&BobFilms.format()==='phone');
   if(plateOnly){
-    const plateURL=room.n==='Gallery'?'../round6/gallery/'+BobFilms.format()+'.jpg':'../round4/films/'+slug(room)+'/'+BobFilms.format()+'-start.jpg';
+    const plateURL=room.n==='Gallery'?'../round7/gallery/'+BobFilms.format()+'.jpg':'../round4/films/'+slug(room)+'/'+BobFilms.format()+'-start.jpg';
     if(containPlate)plate.src=plateURL;
     paper.style.backgroundImage=room.n==='Gallery'?'none':'url('+plateURL+')';
     if(room.n==='Gallery')paper.style.backgroundColor='#2e201a';
@@ -427,6 +441,22 @@ async function showProof(room,stay){
   paper.style.visibility='hidden';
   if(full.contains(document.activeElement)&&document.activeElement.offsetParent===null)$('fgo').focus({preventScroll:true});
 }
+function enterWork(room){
+  const href=BobDestinations.destinationFor(room.n);
+  if(!href.startsWith('mailto:')){
+    location.replace(href);
+    return;
+  }
+  const fromBuilding=history.state?.openedFromBuilding;
+  if(fromBuilding)history.back();
+  else closeRoom();
+  const showContact=()=>{
+    if(window.BobContact)BobContact.open({title:'Try Eating Simulator',href,returnFocus:document.querySelector('[data-room="Kitchen"]')});
+    else location.href=href;
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showContact,{once:true});
+  else showContact();
+}
 async function open(room,stay,fromURL=false,resume=null){
   if(!room)return;
   const previous=active;
@@ -460,6 +490,17 @@ async function open(room,stay,fromURL=false,resume=null){
     a.textContent=proof?.action||'Go in →';
     $('fc').textContent=proof?.credit||room.cr;
   }
+  const publicVisit=!stay&&!reviewing&&!document.body.classList.contains('clean');
+  F.classList.toggle('direct',publicVisit);
+  take.hidden=true;$('freplay').hidden=true;
+  if(publicVisit){
+    F.classList.add('projecting');$('fs').style.opacity=0;
+    $('fx').focus({preventScroll:true});
+    const arrive=()=>{if(version===generation&&active===room)enterWork(room);};
+    if(BobFilms.motion.matches||navigator.connection?.saveData){arrive();return;}
+    film=BobDoor.play(slug(room),arrive);
+    return;
+  }
   $('fd').hidden=room.ph.length<2;
   const savedPrint=stay==='photo' && (new URLSearchParams(location.search).get('print')||history.state?.print);
   preparePhoto(room,Math.max(0,room.ph.indexOf(savedPrint)));
@@ -477,7 +518,7 @@ async function open(room,stay,fromURL=false,resume=null){
   if(!info){showProof(room);return;}
   currentTake=info.active;
   if(info.choices.length>1){
-    take.replaceChildren(...info.choices.map(value=>new Option(value==='native'?'Paper cast':'Take '+value.toUpperCase(),value)));
+    take.replaceChildren(...info.choices.map(value=>new Option(({crayon:'Crayon',native:'Archive · paper cast'})[value]||'Take '+value.toUpperCase(),value)));
     take.value=currentTake;take.hidden=!reviewing;
   }
   $('fs').style.opacity=0;
@@ -489,7 +530,7 @@ function closeRoom(changeURL=true){
   const room=active;if(!room)return;
   disposeFilm();active=null;$('full').classList.remove('on');document.body.classList.remove('open');$('b').inert=false;
   if(changeURL)setURL(null);
-  document.querySelector('[data-room="'+room.n+'"]')?.focus({preventScroll:true});
+  if(!document.querySelector('dialog[open]'))document.querySelector('[data-room="'+room.n+'"]')?.focus({preventScroll:true});
 }
 $('fx').onclick=()=>{if(history.state?.openedFromBuilding)history.back();else closeRoom();};
 $('ftake').onchange=e=>{currentTake=e.target.value;setURL(active);open(active,null,true);};
@@ -499,12 +540,12 @@ $('freplay').onclick=()=>{
 };
 $('fv').ontimeupdate=e=>{
   const v=e.target;
-  $('namecard').hidden=active!==roofRoom||!v.duration||v.currentTime/v.duration<.80;
+  $('namecard').hidden=$('full').classList.contains('direct')||active!==roofRoom||!v.duration||v.currentTime/v.duration<.80;
 };
 function readLocation(){
   const q=new URLSearchParams(location.search);
   const room=requestedRoom(q.get('room')||q.get('open'));
-  currentTake=(room?.n==='Gallery'?['native','a','b']:['a','b']).includes(q.get('take'))?q.get('take'):defaultTake(room);
+  currentTake=(room?.n==='Gallery'?['crayon','native','a','b']:['a','b']).includes(q.get('take'))?q.get('take'):defaultTake(room);
   if(q.get('clean'))document.body.classList.add('clean');
   else document.body.classList.remove('clean');
   if(room)open(room,q.get('stay')||history.state?.roomView,true);
@@ -524,6 +565,7 @@ function settleOnArrival(){
 }
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)$('fx').click();});
 window.addEventListener('popstate',readLocation);
+window.addEventListener('pageshow',event=>{if(event.persisted)readLocation();});
 render(settleOnArrival());
 let viewportShape=BobFilms.format();
 window.addEventListener('resize',()=>{
@@ -531,6 +573,7 @@ window.addEventListener('resize',()=>{
   viewportShape=shape;
   render();
   if(!active)return;
+  if($('full').classList.contains('direct'))return;
   if(rotated&&$('full').classList.contains('projecting')){
     const video=$('fv');
     const resume=Number.isFinite(video.duration)?{fraction:video.currentTime/video.duration,playing:!video.paused}:null;

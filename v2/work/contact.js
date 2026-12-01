@@ -27,10 +27,12 @@
   trigger.setAttribute('aria-expanded', 'false');
   let interruptedFilm;
 
-  trigger.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
+  let returnFocus = trigger;
+  function open({ title = 'Say hello', href = trigger.href, returnFocus: opener = trigger } = {}) {
     if (sheet.open) return;
+    returnFocus = opener;
+    sheet.querySelector('h2').textContent = title;
+    email.href = href;
     sheet.showModal();
     trigger.setAttribute('aria-expanded', 'true');
     const video = document.querySelector('#full.projecting video');
@@ -38,6 +40,12 @@
       interruptedFilm = { video, src: video.currentSrc };
       video.pause();
     }
+  }
+  window.BobContact = { open };
+  trigger.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    open();
   });
   trigger.addEventListener('keydown', event => {
     if (event.key === ' ') { event.preventDefault(); trigger.click(); }
@@ -53,7 +61,7 @@
   });
   sheet.addEventListener('close', () => {
     trigger.setAttribute('aria-expanded', 'false');
-    trigger.focus({ preventScroll: true });
+    (returnFocus?.isConnected ? returnFocus : trigger).focus({ preventScroll: true });
     if (interruptedFilm) {
       const { video, src } = interruptedFilm;
       interruptedFilm = undefined;

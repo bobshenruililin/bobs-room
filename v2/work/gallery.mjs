@@ -69,9 +69,6 @@ function show(index) {
     thumbnails[i].setAttribute('aria-pressed', String(i === current));
   });
   lookCloser(false);
-  const source=['03','64','69','65'][current];
-  const back=document.querySelector('.topline a');
-  back.href='../?room=gallery&stay=photo'+(source?'&print='+source:'');
   position.textContent = (current + 1) + ' / ' + prints.length;
   position.setAttribute('aria-label', 'Photo ' + (current + 1) + ' of ' + prints.length + '. ' + prints[current].querySelector('figcaption').textContent);
   const url = new URL(location.href);

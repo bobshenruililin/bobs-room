@@ -95,11 +95,14 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; }
 }
-/* Bob leans from the ankles. The arch and the statue stay on the page. */
-@media (prefers-reduced-motion:no-preference) {
-  .cell[data-room="Gallery"] .fig {
-    transform-origin: 50% 96%;
-    transform: translateX(var(--gallery-reach,0px)) rotate(var(--gallery-lean,0deg));
-    transition: transform 150ms ease-out;
-  }
+a.cell, a.roof { color: inherit; text-decoration: none; }
+#full.direct #proof, #full.direct #namecard, body:has(#full.direct.on) #hello { display: none; }
+
+#dark-print {
+  position: absolute; inset: 0; z-index: 4; margin: 0; padding: 4rem 1.25rem 1.5rem;
+  background: #241719; color: #f8eee0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .85rem;
 }
+#dark-detail { display:flex; min-height:0; max-width:100%; justify-content:center; }
+#dark-print img { display:block; width:auto; height:auto; max-width:100%; max-height:70svh; object-fit:contain; border:4px solid #f1e7d7; }
+#dark-print figcaption { max-width:40ch; text-align:center; font:italic 450 clamp(1rem,2.4vw,1.4rem)/1.35 Georgia,serif; }

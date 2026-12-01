@@ -32,3 +32,12 @@
   .photographs .print-face img { max-height: 41svh; }
 }
 @media(prefers-reduced-motion:reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; } }
+.museum-strip { border-top: 1px solid var(--rule); padding: clamp(1.75rem,4vw,4rem) 0 4rem; scroll-margin-top: 1.2rem; }
+.museum-strip h2 { margin:0; font:480 clamp(2.4rem,4vw,3.6rem)/1.05 Fraunces,Georgia,serif; letter-spacing:-.035em; }
+.museum-strip h2 em { font-weight:inherit; }
+.museum-strip header p { margin:.65rem 0 1.4rem; }
+.museum-prints { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.55rem,2vw,1.75rem); }
+.museum-prints figure { min-width:0; background:#fffaf0; border:1px solid #c7bdad; padding:clamp(.5rem,1.1vw,.95rem); }
+.museum-prints img { display:block; max-width:100%; max-height:16rem; width:auto; height:auto; margin:auto; }
+.museum-prints figcaption { font:italic 500 1.05rem/1.25 Fraunces,Georgia,serif; text-align:center; padding-top:.65rem; color:var(--blue); }
+@media (max-width:700px){.museum-prints { grid-template-columns:repeat(2,minmax(0,1fr)); }.museum-prints figcaption { font-size:.94rem; }}

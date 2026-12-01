@@ -18,9 +18,9 @@ window.BobFilms=(()=>{
   function details(name,assets,take){
     if(!settings[name])return null;
     const [id,mode,hint]=settings[name];
-    if(id==='gallery' && (take==='native' || !take)){
-      const shape=format(),src='../round6/gallery/'+shape;
-      return {id,mode,choices:['native',...(assets.gallery?.[shape]||[])],active:'native',shape,src,poster:src+'.jpg'};
+    if(id==='gallery' && (!take || take==='native' || take==='crayon')){
+      const active=take||'crayon',shape=format(),src=(active==='native'?'../round6/':'../round7/')+'gallery/'+shape;
+      return {id,mode,choices:['crayon','native',...(assets.gallery?.[shape]||[])],active,shape,src,poster:src+'.jpg'};
     }
     const formats={...assets[id]};
     if(examples.has(id))formats.wide=[...new Set(['a',...(formats.wide||[])])];
@@ -31,7 +31,7 @@ window.BobFilms=(()=>{
     const exemplar=examples.has(id)&&shape==='wide'&&active==='a';
     const folder=base+'films/'+id+'/';
     const src=exemplar?base+'exemplars/'+id:folder+shape+'-'+active;
-    return {id,mode,hint,choices:id==='gallery'?['native',...choices]:choices,active,shape,src,poster:src+(exemplar?'-start.jpg':'.jpg')};
+    return {id,mode,hint,choices:id==='gallery'?['crayon','native',...choices]:choices,active,shape,src,poster:src+(exemplar?'-start.jpg':'.jpg')};
   }
   const codec=video=>video.canPlayType('video/mp4; codecs="avc1.42E01E"')?'mp4':'webm';
   function play(cfg,done,resume=null){
@@ -111,7 +111,7 @@ window.BobFilms=(()=>{
       at={x:e.clientX,y:e.clientY,t:video.currentTime};lastX=e.clientX;travelled=0;
       surface.setPointerCapture(pointer);
       cancelAnimationFrame(frame);
-      if(cfg.id==='gallery' && cfg.active!=='native'){
+      if(cfg.id==='gallery' && ['a','b'].includes(cfg.active)){
         video.currentTime=0;video.playbackRate=.8;start();
       }
       if(cfg.id==='kitchen'&&!video.muted){
@@ -216,7 +216,7 @@ window.BobFilms=(()=>{
     video.playbackRate=1;
     video.style.transform='';
     surface.style.cursor=cfg.mode==='play'?'default':'grab';
-    sound.hidden=cfg.active==='native';skip.hidden=false;action.hidden=false;
+    sound.hidden=cfg.active==='native'||cfg.active==='crayon';skip.hidden=false;action.hidden=false;
     updateSound();hintText(cfg.hint);
     const extension=codec(video);
     const alternatives=[extension,extension==='mp4'?'webm':'mp4'];
@@ -225,7 +225,7 @@ window.BobFilms=(()=>{
       const ext=alternatives.shift();
       if(!ext){video.hidden=true;video.style.display='none';finish();return;}
       const path=cfg.src+'.'+ext;
-      if(['scrub','hold','rock','pull','catch'].includes(cfg.mode)||(cfg.id==='gallery'&&cfg.active!=='native')){
+      if(['scrub','hold','rock','pull','catch'].includes(cfg.mode)||(cfg.id==='gallery'&&['a','b'].includes(cfg.active))){
         // A complete local Blob also supports reliable seeks on static servers
         // that omit Range support or serve video with a generic MIME type.
         try{

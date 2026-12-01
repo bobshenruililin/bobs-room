@@ -1,6 +1,6 @@
 # Bob’s Room
 
-The front door is an illustrated paper building. Thirteen short films lead into my photographs, research, games and writing. [Visit Bob’s Room](https://bobs-room.vercel.app/) · [Visual direction and playable demos for Claude](docs/redesign/ideation/round6/README.md)
+The front door is an illustrated paper building. Thirteen short films lead into my photographs, research, games and writing. [Visit Bob’s Room](https://bobs-room.vercel.app/) · [Visual direction and playable demos for Claude](docs/redesign/ideation/round7/README.md)
 
 The [original pixel room](original.html) is a walkable space for Shen Ruililin, with real stories about health, climate, computation, poetry, photography, and the places he calls home. Explore as a fox or rabbit, meet Duoji, open objects, and follow small discoveries at your own pace.
 

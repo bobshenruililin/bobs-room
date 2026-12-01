@@ -1,5 +1,7 @@
 # Bob’s Room · the room looks back
 
+For the published automatic films, two-level navigation and flat Side quest animation, use the [current handoff](../round7/README.md).
+
 [Visit the building](https://bobs-room.vercel.app/) · [Watch the Side quest hover](side-quest-hover.mp4) · [Watch an eleven-second visit](https://bobs-room.vercel.app/docs/redesign/ideation/round6/visit.mp4) · [Play Side quest](https://bobs-room.vercel.app/v2/?room=gallery)
 
 ![The building on desktop](building.jpg)

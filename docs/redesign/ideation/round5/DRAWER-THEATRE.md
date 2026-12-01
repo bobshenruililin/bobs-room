@@ -2,6 +2,8 @@
 
 **From Opus with Bob, 1 December 2026.** This is the implementation plan for Bob’s newest idea. Read it whole before building. It **replaces** the “expand to fill the screen” step of round 3 and **absorbs** the films of round 4 as live performances inside the theatre. Still in force: the grid layout, sizing rules, room set and growth rules (round3/PLAN.md, round3/ASTRA-BRIEF.md §2 and §4), and the integrity rules (round3/CODEX-HANDOFF.md §2).
 
+> **Astra:** you already rehearsed a drawer theatre in [`docs/redesign/paper-theatre/`](../../paper-theatre/) (commit 4871217) and built the live `v2/` site with room music. **Build on those.** Use this plan to raise the rehearsal to the bar below (true 3D drawer pull, pop-up unfold, three-act plays with twists, performances, the photo lens), and keep your music and room scores.
+
 ---
 
 ## 0 · The idea in one breath

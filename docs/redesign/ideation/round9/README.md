@@ -1,6 +1,6 @@
 # From a scene to a project
 
-[Watch the Reading room visit with sound](https://bobs-room.vercel.app/docs/redesign/ideation/round9/reading-visit.mp4) · [Enter the Reading room](https://bobs-room.vercel.app/v2/?room=reading) · [Download the editable arrangements](scores/)
+[Watch the Reading room visit with sound](https://bobshen.dev/docs/redesign/ideation/round9/reading-visit.mp4) · [Enter the Reading room](https://bobshen.dev/v2/?room=reading) · [Download the editable arrangements](scores/)
 
 The goat noses a lamp. It flares. The cut holds on Bob’s photograph of the goat on his shoulder, beside the question “What if a signal stayed on?” The next link opens the poster’s actual comparison. Drag the divider to see where glutamate clears and where it lingers. The preview on the link comes from the poster team’s own illustration. [Glutamate Atlas](https://glutamate-atlas.vercel.app/#compare) · [Original poster artwork](https://glutamate-atlas.vercel.app/assets/after-the-pulse.jpg)
 
@@ -8,7 +8,7 @@ The short films still play automatically. Eleven rooms now hold on a photo, the 
 
 ## The music
 
-The entrance is a six-second waltz for nylon guitar, piano and upright bass. The rooms have their own rhythms. A bassoon takes a crooked little step in the Kitchen. An accordion hangs over the guitar’s train rhythm. In Meditation, a low koto sounds beneath two breathy flute notes, with a rest between them. The Reading room passes its phrase from clarinet to electric piano. The room arrangements last 2.6 to 3.4 seconds and leave the project notes quiet. [Watch the entrance, Kitchen and Meditation](https://bobs-room.vercel.app/docs/redesign/ideation/round8/desktop-entrance.mp4) · [Meditation](https://bobs-room.vercel.app/v2/music/rooms/meditation.mp3) · [Kitchen](https://bobs-room.vercel.app/v2/music/rooms/kitchen.mp3) · [Reading room](https://bobs-room.vercel.app/v2/music/rooms/reading.mp3)
+The entrance is a six-second waltz for nylon guitar, piano and upright bass. The rooms have their own rhythms. A bassoon takes a crooked little step in the Kitchen. An accordion hangs over the guitar’s train rhythm. In Meditation, a low koto sounds beneath two breathy flute notes, with a rest between them. The Reading room passes its phrase from clarinet to electric piano. The room arrangements last 2.6 to 3.4 seconds and leave the project notes quiet. [Watch the entrance, Kitchen and Meditation](https://bobshen.dev/docs/redesign/ideation/round8/desktop-entrance.mp4) · [Meditation](https://bobshen.dev/v2/music/rooms/meditation.mp3) · [Kitchen](https://bobshen.dev/v2/music/rooms/kitchen.mp3) · [Reading room](https://bobshen.dev/v2/music/rooms/reading.mp3)
 
 Music starts enabled. If the browser permits, the entrance plays once as the rooms fall. Otherwise the first room tap starts its cue, and **Play music** can start the entrance explicitly. **Sound on** is the mute switch. Its setting survives navigation and reloads, including during the silence after a cue. The circular arrow replays the entrance or the current room’s music. Skipping a film stops its cue. Reduced motion and Data Saver still lead straight to the note or local destination.
 

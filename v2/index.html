@@ -33,13 +33,29 @@ html,body{height:100%}
 body{background:var(--slab);font-family:Inter,sans-serif;color:var(--ink)}
 body.fit{overflow:hidden}
 #b{position:relative;width:100vw}
-.cell{position:absolute;overflow:hidden;background:#c9b998 no-repeat;cursor:pointer;border:0;padding:0;
- box-shadow:inset 0 0 0 1px rgba(60,40,20,.25),inset 0 10px 18px rgba(40,25,10,.25);transition:filter .2s}
+.cell{position:absolute;cursor:pointer;border:0;padding:0;transition:filter .2s}
+.window-print{position:absolute;inset:0;display:block;overflow:hidden;background:#c9b998}
 .cell:hover,.cell:focus-visible{filter:brightness(1.06) saturate(1.08);outline:3px solid #fbf6ea;outline-offset:-3px;z-index:2}
 .room-art{position:absolute;inset:0;display:block;background-repeat:no-repeat;pointer-events:none}
-.cell.settling .room-art{animation:stack-room 235ms cubic-bezier(.25,.6,.35,1) backwards;animation-delay:var(--drop-delay)}
-@keyframes stack-room{from{transform:translateY(-22%)}78%{transform:translateY(1.4%)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.cell.settling .room-art{animation:none}}
+#b{overflow:hidden;isolation:isolate}
+#b .roof,#b .side{z-index:3}
+.waiting-for-prints .window-print{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .assembling .window-print{animation:drop-print 545ms both;animation-delay:var(--drop-delay);transform-origin:50% 96%}
+  @keyframes drop-print{
+    0%{opacity:0;transform:translate(var(--drift),var(--height)) rotate(var(--tilt));animation-timing-function:cubic-bezier(.40,0,.85,.38)}
+    6%{opacity:1}
+    77%{transform:translateY(0) scale(1.008,.986);animation-timing-function:ease-out}
+    88%{transform:translateY(-3px) rotate(var(--rebound));animation-timing-function:ease-in}
+    100%{opacity:1;transform:none}
+  }
+}
+#building-music{position:absolute;z-index:5;inset:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) auto auto;
+  display:flex;align-items:center;gap:.4rem;min-height:44px;border:0;padding:0;background:none;color:#282221}
+#building-music .music-slip{background:#fff1cf;padding:.43em .68em;box-shadow:2px 2px 0 #382e277a;font:700 .83rem/1.15 Inter,sans-serif;transform:rotate(1deg)}
+#building-music [aria-hidden]{margin-right:.4em}
+#building-music:focus-visible{outline:3px solid #fff1cf;outline-offset:1px}
+body.open #building-music,.clean #building-music{display:none}
 .cell img.fig{position:absolute;pointer-events:none;transform-origin:50% 100%;
  filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
 .cell .nm{position:absolute;left:5px;bottom:4px;max-width:calc(100% - 10px);padding:2px 6px;color:#352a23;background:#fff4daed;font:650 clamp(10px,.82vw,13px)/1.16 Inter,sans-serif;box-shadow:1px 1px 0 #37261f40;text-align:left;pointer-events:none}
@@ -128,6 +144,8 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 <link rel="stylesheet" href="../../../../v2/reveal.css">
 </head>
 <body>
+<button id="building-music" type="button" hidden><span class="music-slip"><span aria-hidden="true">♫</span><span class="music-label">Play music</span></span></button>
+<audio id="room-waltz" preload="none" src="../../../../v2/music/room-waltz.mp3"></audio>
 <main id="b" aria-label="Bob’s Room"></main>
 <noscript><h1>Bob’s Room</h1><nav aria-label="Portfolio"><a href="../../../../v2/work/about.html">Meet Bob</a> · <a href="../../../../v2/work/gallery.html">Photographs</a> · <a href="../../../../assets/Shen-Ruililin-CV.pdf">Read my CV</a></nav></noscript><nav aria-label="Contact"><a id="hello" data-contact href="mailto:bobshenruililin@gmail.com">SAY HELLO</a></nav>
 <div id="full" role="dialog" aria-labelledby="ft">
@@ -164,6 +182,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 <script src="room-films.js"></script>
 <script src="../../../../v2/door.js"></script>
 <script src="../../../../v2/room-hovers.js"></script>
+<script src="../../../../v2/arrival.js"></script>
 <script>
 const WORLD='world-building.webp';
 // Rooms decomposed from the building (production: each room is generated as its own image with bleed)
@@ -267,8 +286,8 @@ function wireDoor(link,room){
     open(room);
   });
 }
-function render(settle=false){
- BobHovers.stop();const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
+function render(animateArrival=false){
+ BobArrival.settle();BobHovers.stop();const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
  if(!L)return;
  document.body.classList.add('fit');b.style.height=H+'px';
  // optional side margin: paper, title in black
@@ -283,15 +302,21 @@ function render(settle=false){
  R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
   const x=X0+GAP+col*(L.cw+GAP),y=L.roofH+GAP+row*(L.ch+GAP);
   const btn=document.createElement('a');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;
-  const art=document.createElement('span');art.className='room-art';btn.append(art);b.append(btn);
-  if(settle){
-    btn.classList.add('settling');
-    btn.style.setProperty('--drop-delay',((L.r-row-1)*23+col*14)+'ms');
-  }
+  const print=document.createElement('span');print.className='window-print';
+  const art=document.createElement('span');art.className='room-art';print.append(art);btn.append(print);b.append(btn);
+  const beat=(L.r-row-1)*L.c+col;
+  const direction=col%2===0?-1:1;
+  print.style.setProperty('--drop-delay',(beat*105)+'ms');
+  print.style.setProperty('--height',-(y-L.roofH+L.ch+GAP)+'px');
+  print.style.setProperty('--drift',(direction*Math.min(16,L.cw*.05))+'px');
+  print.style.setProperty('--tilt',(direction*2.2)+'deg');
+  print.style.setProperty('--rebound',(-direction*.45)+'deg');
+  if(beat===R.length-1)print.dataset.last='';
   const geo=cover(art,room.r,L.cw,L.ch,room.c);
   figure(art,room.c,geo,L.cw,L.ch);
-  btn.insertAdjacentHTML('beforeend',`<span class="nm">${room.n==='Gallery'?'Side quest · Photos':room.to}</span>`);
+  print.insertAdjacentHTML('beforeend',`<span class="nm">${room.n==='Gallery'?'Side quest · Photos':room.to}</span>`);
   wireDoor(btn,room);});
+ if(animateArrival)BobArrival.firstVisit(gridAtlas());
  window.__L=L;
 }
 const roofRoom={n:'Roof',to:'About Bob',r:ROOF.r,c:ROOF.cast[0],say:'hi, I’m Bob.',cr:'Global health at HKU · I build sites, games and tools for people',ph:['40','19','46','74']};
@@ -460,7 +485,7 @@ function enterWork(room){
 async function open(room,stay,fromURL=false,resume=null){
   if(!room)return;
   const previous=active;
-  BobHovers.stop();disposeFilm();
+  BobArrival.settle();BobArrival.quiet();BobHovers.stop();disposeFilm();
   const version=generation;
   active=room;
   if(!fromURL&&!stay&&previous!==room)currentTake=defaultTake(room);
@@ -557,11 +582,7 @@ function settleOnArrival(){
   const requested=query.get('arrival');
   if(requested==='still')return false;
   if(requested==='blocks')return true;
-  try{
-    const seen=localStorage.getItem('bobs-room-arrived');
-    localStorage.setItem('bobs-room-arrived','1');
-    return !seen;
-  }catch{return true;}
+  return performance.getEntriesByType('navigation')[0]?.type!=='back_forward';
 }
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)$('fx').click();});
 window.addEventListener('popstate',readLocation);

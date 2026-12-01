@@ -4,7 +4,12 @@ const url = new URL(location.href);
 const choices = prints.map((print, index) => {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = print.querySelector('strong').textContent;
+  const photo = print.querySelector('img');
+  const thumb = new Image();
+  thumb.src = photo.currentSrc || photo.src;
+  thumb.alt = '';
+  button.setAttribute('aria-label', 'Show photo ' + (index + 1) + '. ' + photo.alt);
+  button.append(thumb);
   button.addEventListener('click', () => show(index));
   strip.append(button);
   return button;
@@ -14,9 +19,10 @@ function show(index) {
     print.hidden = i !== index;
     choices[i].setAttribute('aria-pressed', String(i === index));
   }
+  const previous = url.href;
   if (index) url.searchParams.set('print', prints[index].id);
   else url.searchParams.delete('print');
-  history.replaceState(history.state, '', url);
+  if (previous !== url.href) history.replaceState(history.state, '', url);
 }
 show(Math.max(0, prints.findIndex(p => p.id === url.searchParams.get('print'))));
 strip.hidden = false;

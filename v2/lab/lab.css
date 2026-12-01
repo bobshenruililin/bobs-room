@@ -79,3 +79,5 @@ input[type=checkbox]{accent-color:var(--blue)}
   .review{gap:10px}
 }
 @media(prefers-reduced-motion:no-preference){button,a{transition:background-color .15s}}
+.building-link {font-size:13px;font-weight:700;text-underline-offset:3px}
+@media(max-width:400px){.building-link{font-size:12px}.masthead .outline{padding:7px;font-size:12px}}

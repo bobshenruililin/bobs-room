@@ -3,4 +3,5 @@ node_modules/
 *.log
 .env*
 work/
+!/v2/work/
 artifacts/

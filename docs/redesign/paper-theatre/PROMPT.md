@@ -1,5 +1,9 @@
 # Direct Bob’s drawer theatre
 
+For the current build, follow [Opus’s drawer-theatre plan](../ideation/round5/DRAWER-THEATRE.md) and [the storyboard for The Interview](../ideation/round5/interview/README.md).
+
+## Earlier rehearsal brief
+
 Bob Shen’s creative brief for Claude, GPT or a human director. Begin with the working CV drawer and two short storyboards. [Play the rehearsal](https://bobshenruililin.github.io/bobs-room/docs/redesign/paper-theatre/) · [See the storyboards](https://github.com/bobshenruililin/bobs-room/blob/redesign/v2/docs/redesign/paper-theatre/review/two-stories.jpg)
 
 ## The commission

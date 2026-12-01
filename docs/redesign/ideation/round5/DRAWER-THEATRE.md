@@ -2,13 +2,13 @@
 
 **From Opus with Bob, 1 December 2026.** This is the implementation plan for Bob’s newest idea. Read it whole before building. It **replaces** the “expand to fill the screen” step of round 3 and **absorbs** the films of round 4 as live performances inside the theatre. Still in force: the grid layout, sizing rules, room set and growth rules (round3/PLAN.md, round3/ASTRA-BRIEF.md §2 and §4), and the integrity rules (round3/CODEX-HANDOFF.md §2).
 
-> **Astra:** you already rehearsed a drawer theatre in [`docs/redesign/paper-theatre/`](../../paper-theatre/) (commit 4871217) and built the live `v2/` site with room music. **Build on those.** Use this plan to raise the rehearsal to the bar below (true 3D drawer pull, pop-up unfold, three-act plays with twists, performances, the photo lens), and keep your music and room scores.
+> **Bob’s placement notes.** Start with the [existing landing page](https://bobshen.dev/v2/) and retain its slider and room controls. Clicking a room pulls its painted face forward as a WebGL drawer. The open theatre floats in the middle of the viewport. On a laptop the project title, explanation, credit and link sit to its left, around mid-screen. The phone layout puts them below the theatre. [Review the four slides for The Interview](interview/README.md).
 
 ---
 
 ## 0 · The idea in one breath
 
-The building is a **cabinet of twelve drawers**. Click a room and it **slides out like a drawer** in 3D, glides to the centre of the screen, and **unfolds into a paper theatre**: proscenium arch, curtains, layered paper sets. A short, funny **play** performs inside it, starring the paper Bob. Beside the stage, a **side panel** says what the work is, why it matters and Bob’s role, with the link. Click the star of the play and the **original photo** appears as a paper-craft print; move the cursor over it and a lens reveals the **real photograph underneath**. Close it and the theatre folds back into the drawer, which slides home.
+The painted building holds **twelve rooms and the roof**. Click a room and it **slides out like a drawer** in 3D, glides to the centre of the screen, and unfolds into a paper theatre with an arch, curtains and layered sets. A short, funny play performs inside it, starring the paper Bob. To its left, the project panel says what the work is, why it matters and Bob’s role, with the link. Click the star of the play and a paper-craft print of the original pose appears. Move the cursor over it and a lens reveals the **real photograph underneath**. Close it and the theatre folds back into the drawer, which slides home.
 
 **The disconnect is the point.** The play doesn’t re-enact the photo; it riffs on it. In the CV room, the photo shows Bob holding a trophy; the play is **Bob being interviewed for a job by a goat, a duck and a marble statue**. Photo → paper → absurd play → real work. That gap is what makes it fun.
 
@@ -39,11 +39,11 @@ The building is a **cabinet of twelve drawers**. Click a room and it **slides ou
 | --- | --- | --- | --- |
 | hover | **Tease** | The hovered room’s drawer nudges out 8 px with a paper scrape, its brass handle glints, the label shows | CSS on the DOM grid; no WebGL yet |
 | 0 ms | **Pull** | The room **slides out toward the camera** as a 3D drawer box: the room art on its front, paper-grain sides, a shadow. The rest of the cabinet dims to 35%, blurs 4 px and recedes | WebGL overlay; the box’s front face uses **the exact same crop** as the grid cell, so the hand-off is invisible |
-| 300–900 ms | **Present** | The drawer rises, rotates to face the viewer and glides to the stage position (centre-left on landscape, upper on portrait) | Ease `cubic-bezier(.2,.8,.2,1)`, slight overshoot on arrival |
+| 300–900 ms | **Present** | The drawer rises, rotates to face the viewer and glides to the stage position (centred on landscape, upper on portrait) | Ease `cubic-bezier(.2,.8,.2,1)`, slight overshoot on arrival |
 | 900–1600 ms | **Unfold** | Pop-up-book style: the drawer’s top edge flips up into a **proscenium arch**, side flaps fold out as **wings**, red paper **curtains** drop in and part | Hinged planes rotating on their edges, staggered 80 ms |
 | 1.6 s → | **The play** | A 12–25 s play in three acts (§4), looping softly after the finale. The camera breathes ±2° and follows the pointer or gyro ±6° for parallax | Act timing choreographed in Theatre.js (§6) |
 | any time | **Poke** | Hover makes props wobble; clicking a poke-point triggers a gag (the duck quacks, the statue raises an eyebrow) | ≥ 2 per play |
-| any time | **Panel** | Side panel slides in at 1.0 s: kicker, title, one-sentence *why it matters*, role/credit, 2–3 facts, **Go to project →**, **Behind the scenes** | HTML, not canvas |
+| any time | **Panel** | Project panel slides into the middle-left at 1.0 s with the title, why it matters, Bob’s role, 2–3 facts and the project link | HTML, with the link available as the stage opens |
 | click star | **The photo** | A print card flips in beside the stage (or over it on phones): first the **paper-craft caricature** version of the moment; moving the cursor shows a **lens revealing the real photograph underneath** | §7 |
 | Esc / × / swipe down | **Fold** | Curtains close, wings and arch fold down, the drawer slides back into the cabinet, and the grid restores focus on that room | Reverse at about 1.5× speed |
 
@@ -162,7 +162,7 @@ For **each play**:
 4. **3D props (selective):** for objects that need to turn in space (the fridge, the log, the trophy, the desk), run **Meshy image-to-3D** (`image_to_3d`, textured, `target_polycount` ≤ 8 000, remeshed) or **SAM 3 3D** for single objects. Keep characters flat paper. Optional: the **scene_builder_3d** Blender tool for blocking a complex set before building it in Three.js.
 5. **Choreography:** in **Theatre.js Studio**, animate cameras, rods, curtains and props on the act timeline; trigger clips at keyframes; export the state JSON. Ship only `@theatre/core` at runtime.
 6. **Photo pair:** the paper print (figure on the room crop, the round-3 composite) plus the **real photo**, registered so Bob’s pose lines up (rooms.json anchor and scale).
-7. **Sound** (optional, off by default): a 4–6 s sting per play plus poke sounds. MAGI-2 audio can be the source.
+7. **Sound:** keep the existing short room cue and saved sound preference. Give each play a few distinct sounds for the actions, such as two soft foot taps before the dance in The Interview.
 
 ### Prompt pack (use these structures)
 
@@ -213,7 +213,7 @@ v2/
 
 | Aspect | Stage | Panel |
 | --- | --- | --- |
-| ≥ 1.25 (landscape) | Centre-left, 62% of width | Right column, 32% of width |
+| ≥ 1.25 (landscape) | Centred in the viewport | Middle-left beside the floating drawer. Set the stage width so the link and text have room |
 | 0.8–1.25 | Top 60% | Bottom 40% |
 | < 0.8 (phones) | Top 56% | Bottom sheet, draggable |
 
@@ -256,7 +256,7 @@ v2/
 | M4 | Fallbacks, accessibility, performance budgets, 12-viewport test, Lighthouse | Quality |
 | M5 | Vercel preview → 2–3 revision rounds → Bob’s go for production | Release |
 
-**Start with M0.** Show Bob the storyboard panels for “The Interview” before producing assets.
+**Start with M0.** Show Bob the [storyboard for “The Interview”](interview/README.md) before producing assets.
 
 ---
 

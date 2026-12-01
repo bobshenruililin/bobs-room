@@ -4,7 +4,41 @@ Bob wants each paper room to come alive like a little cartoon. He wants to see w
 
 The first lab proved that the room selector, replay, keyboard controls, and feedback flow work. Its visuals missed the bar. In the finish-line take, for example, Codex enlarged a static pose and patched the painted sky while a separate strip moved down the screen. There was no running performance, and the patch showed. The flat props and rays elsewhere also felt detached from the rooms. Treat the lab as a way to compare footage. The creative direction and the production artwork go back to Opus.
 
-## What Bob would like to see next
+## Read the whole building first
+
+Opus, Bob wants you to direct an anthology of little cartoons. Look through every room together before picking one to make. The photos give us evidence of his eye for a situation. The story can start ten seconds before the shutter or continue through the wall into the next room. A visitor can enter anywhere.
+
+My proposed thread is Bob’s open hand. In the gallery he raises it because a statue did. In the kitchen he presents a duck with complete professional courtesy. In the cabin he needs both hands for the log, which means somebody else has to take the picture. The same gesture gradually changes who we pay attention to. Keep that recurrence loose enough for visitors to discover it themselves.
+
+### A first writers’ room pass
+
+These are imagined episodes. The media forms are directing references, and Bob can supply the films, games, books, or broadcasts he personally associates with each experience.
+
+| Room and destination | Cartoon pitch |
+| --- | --- |
+| Roof · About | **Opening titles.** Bob reaches through the blue climbing frame to help us up. Our weight tips him over the far side. We lose sight of him, then see one hand pop up a floor below, waving us inside. The building gets its host and its first visual joke in one shot. [Reach](frames/40.jpg) · [Leap](frames/19.jpg) |
+| Gallery · Answer the museum | **Silent two-hander.** Bob copies the statue’s open palms. He lowers one hand to scratch his nose. A stone finger scratches a marble nose. Bob looks at us. Who’s copying whom? Hold the wide shot long enough for the visitor to catch the statue cheating. [Photo 03](frames/03.jpg) |
+| Darkroom · Six Flights | **Editing-room comedy.** A wet print falls off the line. Bob catches it and pegs it in the wrong place. The little figures inside the adjacent prints now seem to be reaching for each other. He notices, slides the prints together and starts the projector. Cut to the group’s actual film. [Photo 34](frames/34.jpg) |
+| Kitchen · Eating Simulator | **Live cooking television.** Bob presents the fridge with an open palm. The duck steps out, takes his presenter’s mark and extends a wing toward Bob. He quietly steps into the fridge to complete the demonstration. Cut on the duck’s immaculate hosting pose. [Photo 26](frames/26.jpg) |
+| Train · Crossing Lives | **Observational short.** The train lurches. Bob’s apple rolls out of frame. Its return takes one beat longer than expected. A stranger’s hand rolls it back and Bob uncrosses his ankles to make space beside him. Widen the frame for Jamie Ko’s research credit and Bob’s visualisation credit before entering the work. The encounter is fictional. [Photo 63](frames/63.jpg) |
+| Stage · CV | **Awards broadcast.** The spotlight lands on the trophy and follows it faithfully when Bob sets it down. Bob steps out of the dark, gently turns the lamp toward the desk where he wrote, and pulls up a chair. The theatre programme opens to his actual CV. [Photo 09](frames/09.jpg) |
+| Gym · Asterwind | **Backstage farce.** Bob strains against two chains. A glimpse through the wall reveals the curtain he is trying to raise. One side keeps sticking. He gives slack to an unseen stagehand, waits for their cue, then pulls with them. The audience finally sees the paper theatre they have been working on together. [Photo 54](frames/54.jpg) |
+| Library · Heat & Health | **Researcher’s field notebook.** Sunlight inches across Bob’s chair. He shifts the chair. A second patch catches his shoe. He starts to move again, then gets curious, leaves the chair there and pulls out a notebook. Cut to the real poster for the question he studied and the evidence behind it. Keep the cartoon weather out of the poster. [Photo 52](frames/52.jpg) |
+| Reading room · Glutamate Atlas, proposed | **Two-person close-up.** A goat peers over Bob’s shoulder. Each time he turns a page it noses the page back. On the third attempt he turns the whole book around so the goat can read. The visitor finally gets its point of view. Test the connection to the Atlas with Bob. [Photo 67](frames/67.jpg) |
+| Balcony · GX Board Counter, proposed | **Sunday comic strip.** A gust lifts the map off Bob’s face. He catches it without opening his eyes. A stronger gust arrives. This time he folds the map into a little awning and wedges it into the chair. Give the finished contraption one peaceful beat before a single corner comes loose. [Photo 15](frames/15.jpg) |
+| Finish line · Pocket Rain | **Sports broadcast with the wrong camera operator.** The camera races ahead to catch Bob breaking the tape. Empty track. Pan back. Bob stopped to untangle the tape from his shoe. He steps over it, spots the camera and instantly assumes the magnificent medal pose. Let a first drop hit the medal before entering Pocket Rain. [Photo 21](frames/21.jpg) |
+| Log cabin · Carryistic | **Behind-the-scenes film.** Bob has the log overhead and the sun exactly where he wants it. His elbows begin to buckle. Cut wide to the photographer crouching lower to find the shot. Bob buys them one more second. The shutter releases both of them. Then let Carry’s photography fill the screen, with Bob credited for the design and build. [Silhouette](frames/76.jpg) · [Second viewpoint](frames/47.jpg) |
+| Meditation · Original Bob’s Room | **A cartoon meets its earlier self.** A tiny square of light slips under the shoji and settles on Bob’s knee. He opens one eye. A pixel hand appears under the door in the same welcoming pose we saw on the roof. This time Bob accepts the invitation. Cut into the actual V1 room. [Photo 85](frames/85.jpg) |
+
+### What to bring back to Bob
+
+Lay out one decisive frame from each proposed episode together. Let Bob point to the rooms where he recognizes himself, where two jokes feel alike, and where the room reminds him of a particular piece of media. Keep his own influences distinct from the directing references proposed here.
+
+For the first Higgsfield proof I’d choose the kitchen role reversal. Hold one wide camera through the handoff so we can see the duck take Bob’s place. Animate the step onto the mark and Bob’s reaction as two shots if generating both characters at once breaks their eyelines. Cut on his glance toward the fridge. Show the edited performance with the real opening room and its destination, sound off first. The test is whether someone understands why Bob steps into the fridge.
+
+Watch the set construction in [Blinkink’s making-of](https://www.blinkink.co.uk/projects/the-bear-and-the-hare-making-of), consider how a prop carries a relationship in [Negative Space](https://www.tinyinventions.com/main/negative-space/), and try controlling the reader’s pace in [The Boat](https://www.sbs.com.au/theboat/). Earlier pitches and the photographic cut study are alternate material for discussion. [Astra’s transition notes](ASTRA-TRANSITION-NOTES.md)
+
+## Earlier pilot pitches
 
 Bring back two or three short scene pitches with pictures. For each, show the room at rest, the decisive pose or change, and the frame that opens into the photograph or project. Say which motion makes the scene worth watching. Explore your own directions before committing to a take. The scenes below are prompts for play.
 

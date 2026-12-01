@@ -301,17 +301,20 @@ const effects = {
     for(let i=1;i<=3;i++)oval(c,x,y,rx*i*.31,ry*i*.23,null,'#d1e3dc9b',2);
     if(p<.44)drop(c,x,lerp(h*.13,y,ease(span(p,0,.44))),12,'#bedfe5');
   },
-  log({c,w,h,p,cursor,roomBox}) {
+  log({c,w,h,p,cursor,roomBox,bob}) {
     const hearth=clamp(roomBox.x+roomBox.width*.79,w*.56,w*.89);
-    const t=ease(span(p,0,.68)), x=lerp(cursor.active?cursor.x:w*.34,hearth,t);
-    const y=lerp(h*.46,h*.76,t)-Math.sin(t*Math.PI)*40;
+    const t=ease(span(p,0,.68));
+    const x=lerp(cursor.active?lerp(bob.x,cursor.x,span(p,0,.23)):bob.x,hearth,t);
+    const y=lerp(bob.y+bob.height*.1,h*.76,t)-Math.sin(t*Math.PI)*40;
     if(p<.75){
-      rotate(c,x,y,-.28+t*.47,()=>{
+      c.save();c.translate(x,y);c.scale(bob.width/164,bob.width/164);
+      rotate(c,0,0,-.22+t*.47,()=>{
         polygon(c,[[-74,-19],[61,-23],[76,-10],[73,20],[-71,22],[-83,7]],'#754426','#eaae70',4);
         oval(c,67,0,13,20,'#d59956','#663c26',3);
         oval(c,67,0,7,13,null,'#93623c',2);
         for(let i=-1;i<=1;i++)line(c,[[-71,i*10],[-10,i*10+4],[48,i*10-1]],'#c18b54',3);
       });
+      c.restore();
     }
     fire(c,hearth,h*.79,span(p,.43,.78),p);
     rays(c,w,h,hearth,h*.77,span(p,.61,1));
@@ -487,7 +490,11 @@ export function drawScene(canvas,room,variant,media,state) {
     const {x,y,width,height}=roomBox;
     if(variant==='run'&&playing&&!reduced){
       const stretch=1+p*.33;
-      c.drawImage(media.world,...room.crop,x-(stretch-1)*width*.5,y-(stretch-1)*height*.38,width*stretch,height*stretch);
+      const x0=x-(stretch-1)*width*.5,y0=y-(stretch-1)*height*.38;
+      const sx=width*stretch/room.crop[2],sy=height*stretch/room.crop[3];
+      c.drawImage(media.world,...room.crop,x0,y0,width*stretch,height*stretch);
+      // Cover the static checkerboard with adjacent sky while the separate tape moves.
+      c.drawImage(media.world,102,1130,196,18,x0+44*sx,y0+54*sy,202*sx,37*sy);
     }else c.drawImage(media.world,...room.crop,x,y,width,height);
   }
   const figure=media.figure;
@@ -498,6 +505,11 @@ export function drawScene(canvas,room,variant,media,state) {
     oval(c,bob.x,bob.y+bob.height-4,bob.width*.35,9,'#241c2454');
     rotate(c,bob.x,bob.y+bob.height*.55,bob.a,()=>{
       if(room.flip)c.scale(-1,1);
+      if(variant==='log'&&!reduced&&(playing||preview)){
+        const handsAndBody=[[0,1],[0,.226],[.12,.226],[.092,.181],[.119,.147],[.145,.154],[.146,.134],[.173,.135],[.184,.127],[.216,.125],[.235,.149],[.262,.156],[.29,.161],[.282,.183],[.255,.21],[.25,.22],[.61,.22],[.635,.186],[.626,.152],[.651,.135],[.682,.127],[.697,.112],[.748,.104],[.777,.106],[.799,.123],[.813,.144],[.799,.178],[.77,.216],[1,.226],[1,1]];
+        polygon(c,handsAndBody.map(([x,y])=>[(x-.5)*bob.width,(y-.55)*bob.height]));
+        c.clip();
+      }
       c.drawImage(figure,-bob.width*.5,-bob.height*.55,bob.width,bob.height);
     });
   }

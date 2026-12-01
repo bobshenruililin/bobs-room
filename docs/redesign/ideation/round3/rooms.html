@@ -38,6 +38,10 @@ body.fit{overflow:hidden}
 #full .dots{display:flex;gap:6px;margin-top:10px}#full .dots i{width:7px;height:7px;border-radius:50%;background:rgba(239,230,212,.4)}#full .dots i.on{background:#efe6d4}
 #hello{position:fixed;right:16px;bottom:16px;transition:all .2s;z-index:30;background:var(--ink);color:#efe6d4;font:700 13px Inter;letter-spacing:.1em;padding:12px 16px;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.3);text-decoration:none}
 body.open #hello{top:16px;bottom:auto;right:150px}
+.cell.drop{filter:brightness(1.15);outline:4px dashed #fbf6ea;outline-offset:-6px}
+.roof h1{pointer-events:none}
+.roof img.fig{position:absolute;z-index:3;filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
+body{-webkit-user-select:none;user-select:none}
 </style></head>
 <body>
 <div id="b"></div><a id="hello" href="mailto:hello@example.com">SAY HELLO</a>
@@ -91,6 +95,29 @@ function cover(el,rect,cw,ch,cast){ // crop the room to the cell, biased to keep
 function figure(parent,c,geo){const img=document.createElement('img');img.className='fig';img.src=`figures/${c.id}.webp`;img.alt='';
  const fw=c.h*c.a*geo.k,fh=c.h*geo.k,top=(c.top!=null?c.top*geo.k:(geo.h-c.h-12)*geo.k)-geo.oy;
  img.style.cssText=`width:${fw}px;left:${c.cx*geo.k-fw/2-geo.ox}px;top:${top}px`+(c.flip?';transform:scaleX(-1)':'');parent.append(img);return img}
+// roof pieces in world coordinates (production: separate generated layers)
+const PIECE={sky:[330,28,560,170],rail:[40,186,960,252],tower:[100,24,360,252],dome:[566,80,846,252]};
+function crop(el,[x0,y0,x1,y1],w,h){const kx=w/(x1-x0),ky=h/(y1-y0);el.style.backgroundImage=`url(${WORLD})`;el.style.backgroundRepeat='no-repeat';
+ el.style.backgroundSize=`${1000*kx}px ${1506*ky}px`;el.style.backgroundPosition=`${-x0*kx}px ${-y0*ky}px`}
+function piece(parent,name,left,bottom,h,stretchW){const r=PIECE[name],k=h/(r[3]-r[1]),w=stretchW||(r[2]-r[0])*k;const d=document.createElement('div');
+ d.style.cssText=`position:absolute;left:${left}px;bottom:${bottom}px;width:${w}px;height:${h}px`;crop(d,r,w,h);parent.append(d);return {el:d,w,h,k}}
+let HERO=null;
+function buildRoof(roof,BW,RH,titleOnRoof){
+ roof.style.background='none';
+ const sky=document.createElement('div');sky.style.cssText='position:absolute;inset:0';crop(sky,PIECE.sky,BW,RH);roof.append(sky);
+ const k=RH/228, floor=0;
+ const tL=titleOnRoof?Math.max(BW*0.30,RH*1.9):BW*0.06;            // keep the title zone clear
+ const tower=piece(roof,'tower',tL,floor,RH*0.92);
+ const dome=piece(roof,'dome',BW-BW*0.06-(PIECE.dome[2]-PIECE.dome[0])*RH*0.75/(172),floor,RH*0.75);
+ piece(roof,'rail',0,floor,RH*0.29,BW);
+ // the leap: mid-jump off the tower roof, toward the dome
+ const lh=RH*0.5,lw=lh*.504;const leap=document.createElement('img');leap.className='fig';leap.src='figures/p19.webp';
+ leap.style.cssText=`width:${lw}px;left:${tL+tower.w*0.98}px;top:${RH*0.06}px;transform:rotate(-6deg)`;roof.append(leap);
+ // the hero: perched in front of the dome, feet on the roof floor; draggable
+ const hh=Math.min(RH*0.86,RH-6),hw=hh*.566;const hero=document.createElement('img');hero.className='fig hero';hero.src='figures/p40b.webp';hero.draggable=false;
+ const hx=parseFloat(dome.el.style.left)+dome.w*0.5-hw*0.5;hero.style.cssText=`width:${hw}px;left:${hx}px;bottom:${RH*0.04}px;pointer-events:auto;cursor:grab;touch-action:none`;
+ roof.append(hero);HERO={el:hero,w:hw,h:hh};enableDrag(hero);
+}
 function render(){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
  document.body.className='fit';b.style.height=H+'px';
  // optional side margin: paper, title in black
@@ -98,7 +125,7 @@ function render(){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getE
   sd.innerHTML=`<h1 style="position:absolute;left:12%;right:8%;bottom:9%;font:400 ${Math.min(L.sideW*0.26,110)}px/0.9 'Abril Fatface';color:var(--ink)">Bob’s<br>Room</h1>`;b.append(sd);}
  const X0=L.sideW, BW=W-L.sideW;
  const roof=document.createElement('div');roof.className='roof';roof.style.cssText=`left:${X0}px;width:${BW}px;height:${L.roofH}px`;b.append(roof);
- const g=cover(roof,ROOF.r,BW,L.roofH,{cx:620});ROOF.cast.forEach(c=>figure(roof,c,g));
+ buildRoof(roof,BW,L.roofH,!L.side);
  roof.style.cursor='pointer';roof.onclick=()=>open({n:'Roof',to:'About Bob',r:ROOF.r,c:ROOF.cast[0],say:'hi, I’m Bob.',cr:'Global health at HKU · I build sites, games and tools for people',ph:['40','46','74']});
  if(!L.side)roof.insertAdjacentHTML('beforeend',`<h1 style="font-size:${Math.min(L.roofH*0.36,104)}px">Bob’s<br>Room</h1>`);
  R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
@@ -109,6 +136,17 @@ function render(){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getE
  window.__L=L;
 }
 let cyc=null;
+function enableDrag(hero){let ghost=null,dx=0,dy=0,over=null,moved=false;
+ hero.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=hero.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;moved=false;
+  ghost=hero.cloneNode();ghost.style.cssText=`position:fixed;z-index:40;width:${r.width}px;left:${r.left}px;top:${r.top}px;pointer-events:none;transform:rotate(-8deg) scale(1.08);transition:transform .15s`;
+  document.body.append(ghost);hero.style.opacity=.25;hero.setPointerCapture(e.pointerId)});
+ hero.addEventListener('pointermove',e=>{if(!ghost)return;moved=true;ghost.style.left=e.clientX-dx+'px';ghost.style.top=e.clientY-dy+'px';
+  ghost.style.display='none';const el=document.elementFromPoint(e.clientX,e.clientY);ghost.style.display='';const cell=el&&el.closest('.cell');
+  if(over&&over!==cell)over.classList.remove('drop');over=cell;if(cell)cell.classList.add('drop')});
+ hero.addEventListener('pointerup',e=>{if(!ghost)return;const target=over;hero.style.opacity=1;
+  if(target&&moved){const r=target.getBoundingClientRect();ghost.style.transition='all .35s cubic-bezier(.3,1.4,.5,1)';ghost.style.left=r.left+r.width/2-parseFloat(ghost.style.width)/2+'px';ghost.style.top=r.top+r.height*0.25+'px';ghost.style.transform='scale(.6)';
+   setTimeout(()=>{ghost.remove();ghost=null;target.classList.remove('drop');target.click()},360)}
+  else{ghost.remove();ghost=null;if(!moved)document.querySelector('.roof').click()}over=null});}
 function torn(frac){const n=24,pts=[];let t=7;const r=()=>(t=(t*9301+49297)%233280)/233280;
  pts.push('0% 0%','100% 0%');for(let i=n;i>=0;i--){pts.push(`${i/n*100}% ${Math.max(0,(1-frac)*100+(r()-.5)*6)}%`)}return `polygon(${pts.join(',')})`}
 function open(room,stay){const F=document.getElementById('full'),W=innerWidth,H=innerHeight,P=document.getElementById('fpaper');

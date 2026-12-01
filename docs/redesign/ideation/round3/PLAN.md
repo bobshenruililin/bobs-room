@@ -78,6 +78,34 @@ Bob: About on the roof; the CV in a formal room; keep the original room, Carryis
 | Log cabin | `p76`, log | **Carryistic** |
 | Meditation | `p85` | **The original Bob’s Room (V1)** |
 
+### 1.5 The roof, built from layers (fixes the misplaced figures)
+
+The roof is not a crop. Cropping one picture made the figures drift into corners. It is composed in code from **separate transparent layers**, all anchored to the roof’s floor line, so every piece and figure has a fixed home at any width:
+
+| Layer | Anchor | Size |
+| --- | --- | --- |
+| Sky | full roof, cover, tileable horizontally | — |
+| Railing | bottom, full width, repeats horizontally (no stretching in production) | 29% of roof height |
+| Water tower block | bottom; left at 6% of width, or right of the title zone when the title is on the roof | 92% of roof height |
+| Climbing dome | bottom; right at 6% of width | 75% of roof height |
+| **Hero** (`p40b`, hand sign, About) | sitting on the dome, centred on it, feet on the floor | 86% of roof height |
+| Leap (`p19`) | mid-air just right of the tower roof, rotated −6° | 50% of roof height |
+
+The title zone (when “Bob’s Room” is on the roof) is the left 30% of the roof (or 1.9 × roof height, whichever is larger). Nothing else goes in it.
+
+![The composed roof at 1440, 2560, tablet and phone](boards/12-roof-every-screen.webp)
+
+### 1.6 Drag Bob into a room (an Easter egg, not the main path)
+
+The roof hero can be **picked up and dropped into any room**. On drop he shrinks into the room and that room opens. Taps still work everywhere; dragging is a bonus for the curious.
+
+- **Pointer events:** a ghost clone follows the pointer (tilted −8°, scale 1.08). The room under the pointer shows a dashed paper outline. On drop over a room the ghost flies into it (350 ms) and the room opens. Anywhere else, he snaps back. A tap without movement opens About.
+- **Touch:** same behaviour with `touch-action:none` on the hero only; scrolling is unaffected (the grid doesn’t scroll anyway).
+- **Keyboard:** not required (every room is a button); the hero is `aria-hidden` for dragging but the roof itself is the About button.
+- **Production upgrade:** while dragging, the hero plays a short dangling-legs loop (MAGI-2 → background removal); on landing, the room’s own character steps aside for a beat.
+
+![Drag the roof Bob over a room; drop; the room opens](boards/12-drag-into-room.webp)
+
 ## 2 · Architecture (fixed)
 
 Match the repository’s conventions: **vanilla ES modules, no build step, no framework**, served statically on GitHub Pages under `/bobs-room/`. V1 stays untouched at the root during development; V2 lives in `v2/` until Bob’s release decision.
@@ -88,6 +116,7 @@ v2/
   app.mjs               boot · router · state machine · reduced-motion and session flags
   layout.mjs            the 12-room fit algorithm (§1.1) · resize/orientation
   building.mjs          renders roof + 12 room <button>s from data · cover-crop · hover · expand (FLIP)
+  roof.mjs              composed roof layers (§1.5) · drag-into-room (§1.6)
   intro.mjs             Polaroid drop (blue-noise) · registered slide-in · torn-paper swap
   card.mjs              expanded-room bar (title · credit · Go in) · work pages · postcard
   media.mjs             lazy video for room clips · poster stills · reduced-motion fallbacks
@@ -197,7 +226,7 @@ Speech lines are placeholders in Bob’s voice; Bob picks the finals. Rooms and 
 1. **Rest:** perched in the climbing dome (`p40b`).
 2. **Action (M):** hand sign, then he swings once round the bar and lands back in his pose. Line: *“hi, I’m Bob.”*
 3. **Card:** About in three lines plus a portrait Polaroid (40) and a CV link.
-4. **Into (C · “sky peel”):** the paper sky above the roof peels away from the left page like a sticker (CSS 3D curl on a torn-edge mask) and the About page is underneath.
+4. **Into (C · `sky-peel`):** the paper sky above the roof peels away from the left page like a sticker (CSS 3D curl on a torn-edge mask) and the About page is underneath.
 
 ### Gallery → Side quest: answer the museum
 
@@ -309,7 +338,7 @@ No drop, swap or clips. The rest state shows at once, rooms cross-fade, and acti
 | Asset | Count | Method |
 | --- | --- | --- |
 | **12 individual rooms**, 4K each, with bleed | 12 | One generation per room, all against the same style references and a **shared spec**: frontal orthographic cutaway, camera height at mid-wall, floor line at 82% of the height, side walls visible in the outer 8%, 3:2 canvas with the character safe zone in the centre 60%. The current `world-building.webp` rooms are the composition references |
-| **Roof panorama** | 1 | Wide, horizontally extendable roof strip (about 6:1, with a tileable sky and rail): water tower left, climbing dome right, a clear sky zone left of centre for the title |
+| **Roof layers** | 4 | Transparent layers per §1.5: tileable sky, repeating railing, water-tower block, climbing dome. Same style references as the rooms |
 | Night set *(optional, later)* | 13 | Night versions of each room plus the roof with Easter eggs (everyone asleep their own way) |
 | Character sheet | 1 | Iterate with Bob until “that’s me” |
 | Characters from originals | 14 | Recipe in handoff §6.2, against the sheet |
@@ -332,7 +361,7 @@ No drop, swap or clips. The rest state shows at once, rooms cross-fade, and acti
 4. **Expand** (FLIP to full screen) and the expanded-room bar; swipe down / Esc back.
 5. **Intro:** blue-noise drop, registered slide-in, torn swap.
 6. **Code transitions:** `paper-tear` (the reveal, used by every room), `zoom-through`, `develop`, `curtain`, `door-swing`, `parallax-window`, `fold-map`, `rain`, `pixel-dissolve`, `sky peel`.
-7. **Assets:** room spec → 12 rooms + roof → Bob, character sheet → Bob, cast → Bob, composites.
+7. **Assets:** room spec → 12 rooms + roof layers (§1.5) → Bob, character sheet → Bob, cast → Bob, composites.
 8. **MAGI-2:** three tests (kitchen, log cabin V3, train) → Bob → the rest.
 9. **Work pages** and captures; credits verified with Bob.
 10. **Polish:** sound (off by default), performance budgets, cross-browser checks.
@@ -360,3 +389,54 @@ No drop, swap or clips. The rest state shows at once, rooms cross-fade, and acti
 3. Display face for “Bob’s Room”: Abril Fatface (prototype) or a commissioned or licensed alternative. Which two works earn the roof (currently About and All work)?
 4. Night building with Easter eggs: launch or later.
 5. Release URL map: V2 at `/` and V1 at `/room` or `/archive/v1`.
+
+---
+
+## 10 · Transition cookbook (how to build each one)
+
+Shared rules: every transition is a module `transitions/<name>.mjs` exporting `play(ctx)` and `reverse(ctx)` that return Promises. `ctx` holds `{ room, cellRect, viewport, layers, reducedMotion }`. Use **WAAPI** (`element.animate`) for anything that must be reversible and interruptible; use CSS only for hover. Durations live in `tokens.css` (`--t-expand: 380ms`, `--t-tear: 900ms`, `--t-in: 800ms`, `--t-back: 400ms`). Easing: `cubic-bezier(.2,.8,.2,1)` for moves and `cubic-bezier(.3,1.4,.5,1)` for landings. With reduced motion every `play` becomes a 150 ms cross-fade.
+
+| Name | Used by | Layers needed | Recipe |
+| --- | --- | --- | --- |
+| `expand` | all rooms | room cell | FLIP: measure the cell rect, place a full-viewport clone with `transform` from the cell rect to identity, 380 ms. The grid behind scales to 0.96 and dims 20%. Reverse on back |
+| `paper-tear` | all rooms with real photos | paper layer over photo layer | Animate `clip-path: polygon(...)` with a ragged bottom edge (24 points, seeded jitter ±3%) from 100% to 0% height over 900 ms. Add a 2 px paper-fibre edge: an SVG strip following the same path with `feTurbulence`. The photo underneath runs a 9 s push-in (`scale 1.08 → 1`) |
+| `photo-step` | rooms with several photos | photo layer ×2 | Crossfade 600 ms every 2.6 s; dots show position; pause on hover/focus; arrow keys step |
+| `zoom-through` | gallery, reading room | room + a mask shape (arch, lamp glow) | Scale the room around the mask’s centre to 6× over 700 ms while the mask’s inside fades to the destination. Use `transform-origin` at the mask centre |
+| `develop` | darkroom | blank print + target frame | Print starts `filter: brightness(2.2) contrast(.3) sepia(.4)` and animates to `none` over 1.4 s, while scaling up to full screen; then crossfade to the trailer `<video>` |
+| `door-swing` | kitchen | fridge-door cut layer (transparent PNG) + its hinge x | Wrap the door in a `perspective: 900px` parent and animate `rotateY(0 → −100deg)` around the hinge (`transform-origin: left`). A white radial gradient from the fridge interior grows to cover the screen (600 ms), then the game loads under it |
+| `parallax-window` | train | 3 skyline layers (far, mid, near) + window mask | Inside the window mask, translate layers left at speeds 0.2 / 0.5 / 1.0 over 1.2 s; scale the window mask to full screen; land on a still of the Crossing Lives map, then the live page |
+| `curtain` | stage (CV) | left and right curtain cut layers | Translate each half from off-screen to centre (500 ms, slight overshoot), hold 150 ms with the CV page swapped underneath, then open (500 ms) |
+| `book-open` | library | book cover + two page textures | The pulled book scales toward camera; 3D `rotateY` opens the cover (preserve-3d); the inner spread shows the **real** poster photo 52, then crossfades to the project page |
+| `fold-map` | balcony (provisional) | the map cut layer + 6 panel textures | The map flies along a Bézier path (WAAPI keyframes) to centre, then unfolds panel by panel (`rotateX/rotateY` with `backface-visibility: hidden`) |
+| `rain` | finish line | none (DOM) | 20 paper drops (absolutely positioned divs with a drop clip-path) fall with randomised duration 0.8–1.6 s; one larger drop falls toward camera (`scale 1 → 12`) and resolves into Pip from the real Pocket Rain site |
+| `pixel-dissolve` | meditation → V1 | shoji door layer | Slide the shoji open (`translateX`), then zoom through the doorway while switching the image to `image-rendering: pixelated` and stepping the render scale 1 → 1/16 (canvas `drawImage` at small size, scaled up) over 700 ms; navigate to V1 |
+| `sky-peel` | roof → About | sky layer | A corner peel: animate a CSS 3D page curl (two layers: front sky, back paper) from the top-right corner across the roof, revealing the About page |
+| `clip` | MAGI-2 actions and signatures | room composite still + video | Preload on hover/focus; on play, swap the still for the `<video>` on its first frame (`poster` = still) so nothing jumps; on `ended`, show the end still. No video on reduced motion |
+
+### 10.1 MAGI-2 shot list (exact inputs)
+
+Start and end frames are the **room composite stills** the build script makes (room image + figure, same crop as the expanded view, 1920×1280). Settings: duration 4 s, 1080p, audio off, fixed seed recorded in `clips/manifest.json`. Draft first, choose with Bob, then finalise. Trim to frame-match the stills.
+
+| Clip | Start | End | Prompt (always append: *camera locked, no zoom, paper stays paper, cut-paper texture unchanged, no new people, no text*) |
+| --- | --- | --- | --- |
+| kitchen-action | kitchen still | kitchen still | “The paper man swings the fridge door wider; a small paper duck pops out of the fridge; he presents it with an open palm and a grin, then the duck hops back in.” |
+| train-action | train still | train still | “The train doors slide shut behind him; the carriage lurches; he sways and keeps eating his snack; the hand rails swing slightly.” |
+| darkroom-action | darkroom still | darkroom still | “He lifts a wet print from the tray and holds it up to the red light; the pegged prints on the line sway; the red lamp flickers once.” |
+| stage-action | stage still | stage still | “The spotlight swings onto him; he bows with the trophy; a single paper page flutters down from above.” |
+| gym-action | gym still | gym still | “He hauls on the two giant chain links, straining; the hanging gym rings behind him swing.” |
+| gallery-action | gallery still | gallery still | “The marble statue slowly lowers one stone hand and pats him on the head; he freezes, palms still raised.” |
+| reading-action | reading still | reading still | “The baby goat hops off his shoulder into the armchair, turns around twice and settles.” |
+| balcony-action | balcony still | balcony still | “A gust of wind lifts the paper map off his face; he grabs at the air; the map flutters back down.” |
+| cabin-action | cabin still | cabin still with a roaring fire | “He tosses the log into the fireplace; the paper flames roar up.” |
+| meditation-action | meditation still | still with shoji open | “He rises slowly off the floor, cross-legged; the sliding paper door to the right opens.” |
+| roof-action | roof still | roof still | “He flashes a hand sign, swings once around the dome bar and lands back in his pose.” |
+| cabin → Carryistic (signature) | cabin still with fire | real Carryistic first-screen capture | “The paper flames burst outward into broad coloured rays filling the frame and resolve into the website image.” (Check the last 0.5 s matches the capture; otherwise crossfade in code.) |
+| gym → Asterwind (signature) | gym still after action | real Asterwind first-screen capture | “The chains go slack and turn into curtain ropes; a paper theatre curtain rises to reveal the scene.” |
+| hero swap (intro) | real Polaroid 40, centred | composite of the same Polaroid with paper Bob in place | “The man in the photograph turns into a cut-paper version of himself in the same pose, from the feet up.” |
+
+### 10.2 Photo intake (Bob will send clearer photos to GPT)
+
+1. For each room, Bob provides the originals for its photo set (§1.4) and labels each **“okay to show”** or **“reference only”**.
+2. Keep originals out of the public repo. Commit only processed web versions of “okay to show” photos (long edge 2400 px, stripped EXIF and GPS, sRGB, AVIF + WebP).
+3. For each room, record in `rooms.json`: the photo crop that registers the real Bob to the paper figure (anchor point and scale), so the paper tear lands on the same pose.
+4. Rerun the character recipe (handoff §6.2) from the originals; regenerate any figure whose likeness or costume doesn’t match.

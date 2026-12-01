@@ -1,0 +1,45 @@
+@view-transition { navigation: auto; }
+::view-transition-group(root), ::view-transition-group(museum-print), ::view-transition-group(roof-print) { animation-duration: 180ms; }
+#roof:not([hidden]) img { view-transition-name: roof-print; }
+#open-palms:not([hidden]) .print-face > img { view-transition-name: museum-print; }
+.profile-spread { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: clamp(2rem,7vw,8rem); padding: clamp(1.8rem,5vw,4.5rem) 0; }
+.profile-spread h1 { max-width: none; }
+.profile-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.7rem; font-weight: 630; }
+.profile-links a { display:inline-flex; align-items:center; min-height:44px; }
+.album { width: min(100%,30rem); justify-self: center; }
+.album figure { padding: clamp(.72rem,1.5vw,1.25rem); background: #fffaf0; border: 1px solid #c6bca9; box-shadow: 2px 4px 0 #cbbfa83b; }
+.album figure > img { display: block; width: 100%; height: min(51svh,29rem); object-fit: contain; }
+.album figcaption { line-height: 1.45; margin: 1rem .3rem 0; font-size: .95rem; }
+.album figcaption a { display: block; width: fit-content; margin-top: .4rem; }
+.album-tabs { display: flex; flex-wrap: wrap; margin: .6rem auto 0; gap: .3rem; }
+.album-tabs button, .look-button { min-height: 44px; border: 1px solid transparent; background: transparent; padding: .45rem .7rem; color: var(--blue); font: 650 .83rem/1.2 'DM Sans',sans-serif; }
+.album-tabs button { width:clamp(44px,13%,60px); padding:3px; cursor:pointer; }
+.album-tabs button img { display:block; width:100%; height:40px; object-fit:cover; }
+.album-tabs [aria-pressed=true], .look-button[aria-pressed=true] { background: #e5e7df; border-color: #9aab9c; }
+.print-face { position: relative; display: block; width: fit-content; margin: auto; max-width: 100%; }
+.photographs .print-face img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(53svh,33rem); }
+.print-face .mark { position: absolute; left: var(--x); top: var(--y); width: clamp(1.6rem,11%,3.2rem); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%,-50%); border: 2px solid #fff7dd; box-shadow: 0 0 0 2px #383222aa; pointer-events: none; }
+.print-face .reply { border-style: dashed; }
+.photographs { background: #e6dece; color: #27251f; border: 1px solid var(--rule); padding: clamp(.8rem,1.8vw,1.45rem); }
+.photographs figure { padding: .8rem; background: #fffaf0; border: 1px solid #c6bca9; }
+.photographs figcaption { padding-top: .75rem; }
+.print-controls { margin-top: .65rem; padding-top: .25rem; border-color: var(--rule); }
+.print-controls button:focus-visible { outline-color: var(--blue); }
+.look-button { margin: .5rem auto 0; display: block; }
+.photographs .observation { max-width: 41ch; text-align: center; margin: .6rem auto .15rem; font: 450 .97rem/1.4 'DM Sans',sans-serif; }
+@media(max-width:700px) {
+  .profile-spread { grid-template-columns: 1fr; gap: 1.5rem; }
+  .album { width: min(100%,26rem); }
+  .album figure > img { height: min(46svh,24rem); }
+  .photographs .print-face img { max-height: 41svh; }
+}
+@media(prefers-reduced-motion:reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; } }
+.museum-strip { border-top: 1px solid var(--rule); padding: clamp(1.75rem,4vw,4rem) 0 4rem; scroll-margin-top: 1.2rem; }
+.museum-strip h2 { margin:0; font:480 clamp(2.4rem,4vw,3.6rem)/1.05 Fraunces,Georgia,serif; letter-spacing:-.035em; }
+.museum-strip h2 em { font-weight:inherit; }
+.museum-strip header p { margin:.65rem 0 1.4rem; }
+.museum-prints { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.55rem,2vw,1.75rem); }
+.museum-prints figure { min-width:0; background:#fffaf0; border:1px solid #c7bdad; padding:clamp(.5rem,1.1vw,.95rem); }
+.museum-prints img { display:block; max-width:100%; max-height:16rem; width:auto; height:auto; margin:auto; }
+.museum-prints figcaption { font:italic 500 1.05rem/1.25 Fraunces,Georgia,serif; text-align:center; padding-top:.65rem; color:var(--blue); }
+@media (max-width:700px){.museum-prints { grid-template-columns:repeat(2,minmax(0,1fr)); }.museum-prints figcaption { font-size:.94rem; }}

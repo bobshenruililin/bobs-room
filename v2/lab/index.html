@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Transition Lab · Bob’s Room</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Bob’s Room transition lab home"><span class="brand-mark" aria-hidden="true"></span> BOB’S ROOM</a>
+    <span class="mast-label">Transition lab</span>
+    <a class="building-link" href="../">Watch the films ↗</a>
+    <button id="export" class="outline" type="button">Export feedback <span aria-hidden="true">↓</span></button>
+  </header>
+  <main class="workbench">
+    <aside class="room-list">
+      <h2>Rooms</h2>
+      <nav id="rooms" aria-label="Rooms"></nav>
+    </aside>
+    <section class="workspace" aria-labelledby="room-name">
+      <header class="room-header">
+        <div>
+          <p id="destination" class="destination"></p>
+          <h1 id="room-name"></h1>
+        </div>
+        <label class="device">Preview <select id="device"><option value="laptop">Laptop</option><option value="phone">Phone</option><option value="tablet">Tablet</option></select></label>
+      </header>
+      <div id="takes" class="takes" role="group" aria-label="Transition takes"></div>
+      <div class="mat" id="mat" data-device="laptop">
+        <div id="screen" class="screen">
+          <canvas id="scene" role="img" aria-label="Cut-paper scene"></canvas>
+          <div class="stage-top">
+            <span id="scene-label"></span>
+            <button id="restart" type="button">Reset</button>
+          </div>
+          <button id="action" class="scene-action" type="button" aria-describedby="gesture"></button>
+        </div>
+      </div>
+      <div class="stage-caption">
+        <p id="gesture"></p>
+        <div class="playback">
+          <label>Speed <input id="speed" type="range" min=".5" max="1.5" step=".25" value="1"><output id="speed-number" for="speed">1×</output></label>
+          <label><input id="reduced" type="checkbox"> Reduced motion</label>
+          <label><input id="sound" type="checkbox"> Sound</label>
+        </div>
+      </div>
+      <div class="review">
+        <div>
+          <p id="credits"></p>
+          <a id="work-sample" hidden>Open work sample ↗</a>
+        </div>
+        <div>
+          <div class="verdicts" role="group" aria-label="Your verdict for this take">
+            <button type="button" data-verdict="keep">Keep</button>
+            <button type="button" data-verdict="tweak">Tweak</button>
+            <button type="button" data-verdict="drop">Drop</button>
+          </div>
+          <label class="note"><span class="sr-only">Note for this take</span><input id="note" type="text" placeholder="Add a note" maxlength="500"></label>
+        </div>
+      </div>
+      <p id="status" class="sr-only" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="lab.mjs"></script>
+</body>
+</html>

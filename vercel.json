@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "bobs-room.vercel.app" }],
+      "destination": "https://bobshen.dev/:path*",
+      "permanent": true
+    },
+    { "source": "/original", "destination": "/original.html", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/v2/index.html" },
+    { "source": "/index.html", "destination": "/v2/index.html" }
+  ]
+}

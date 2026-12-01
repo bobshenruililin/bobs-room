@@ -1,0 +1,64 @@
+{
+  "model": "magi_2",
+  "requested_duration_seconds": 5,
+  "resolution": "1080p",
+  "generated_audio": true,
+  "takes": [
+    {
+      "room": "gallery",
+      "shape": "wide",
+      "take": "a",
+      "job_id": "c6b350a2-1ded-40e7-954e-3332ad1752a2",
+      "seed": 402000,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1354462,
+        "webm": 1139046
+      }
+    },
+    {
+      "room": "gallery",
+      "shape": "wide",
+      "take": "b",
+      "job_id": "cef88cdb-e49e-40f4-850b-02d02a1b2cef",
+      "seed": 402001,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1362390,
+        "webm": 1439279
+      }
+    },
+    {
+      "room": "gallery",
+      "shape": "phone",
+      "take": "a",
+      "job_id": "b13378dc-3486-4ac7-9965-b3a247a8927a",
+      "seed": 402000,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1349449,
+        "webm": 1483085
+      }
+    },
+    {
+      "room": "gallery",
+      "shape": "phone",
+      "take": "b",
+      "job_id": "d3405ad7-50bb-47a8-84ec-be3ec0ed5aa8",
+      "seed": 402001,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1347511,
+        "webm": 1401198
+      }
+    }
+  ],
+  "finishing": {
+    "paper_edge": "Subject matte registered to the robed source frame and tracked through all 130 frames of each take.",
+    "default_take": "b"
+  }
+}

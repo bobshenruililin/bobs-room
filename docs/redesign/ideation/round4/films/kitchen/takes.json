@@ -1,0 +1,47 @@
+{
+  "model": "magi_2",
+  "requested_duration_seconds": 5,
+  "resolution": "1080p",
+  "generated_audio": true,
+  "takes": [
+    {
+      "room": "kitchen",
+      "shape": "wide",
+      "take": "b",
+      "job_id": "f267103a-b901-428d-815b-d0795c6c17a4",
+      "seed": 402011,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1319558,
+        "webm": 1340823
+      }
+    },
+    {
+      "room": "kitchen",
+      "shape": "phone",
+      "take": "a",
+      "job_id": "273393e0-b24e-4d92-8a50-caec18047669",
+      "seed": 402010,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1279530,
+        "webm": 1400151
+      }
+    },
+    {
+      "room": "kitchen",
+      "shape": "phone",
+      "take": "b",
+      "job_id": "a880e5df-becc-4ec9-93f6-e5006968779f",
+      "seed": 402011,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1257682,
+        "webm": 1354931
+      }
+    }
+  ]
+}

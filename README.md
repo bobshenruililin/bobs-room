@@ -1,6 +1,8 @@
 # Bob’s Room
 
-A walkable pixel room for Shen Ruililin: real stories about health, climate, computation, poetry, photography, and the places he calls home. Explore as a fox or rabbit, meet Duoji, open objects, and follow small discoveries at your own pace.
+The front door is an illustrated paper building. Thirteen short films open onto the photographs behind my research, games and writing. A short guitar waltz opens the building. Each room has its own few seconds of music. [Visit Bob’s Room](https://bobshen.dev/) · [GitHub Pages mirror](https://bobshenruililin.github.io/bobs-room/) · [Room introductions, music and a demo for Claude](docs/redesign/ideation/round9/README.md)
+
+The [original pixel room](original.html) is a walkable space for Shen Ruililin, with real stories about health, climate, computation, poetry, photography, and the places he calls home. Explore as a fox or rabbit, meet Duoji, open objects, and follow small discoveries at your own pace.
 
 The room uses static HTML, CSS, native Canvas, and JavaScript modules. It has no runtime package dependencies, accounts, or analytics. Fonts, illustrations, photographs, and the CV are served locally. A browser-local journal remembers the twelve room checkpoints and the selected visitor.
 
@@ -14,7 +16,7 @@ npm run dev
 
 Open [localhost:4175](http://127.0.0.1:4175). Run `npm run check` for the configured syntax checks and automated tests, or `npm test` for tests alone.
 
-## Explore
+## Explore the original room
 
 - Move with **WASD** or **arrow keys**, or click the floor to walk. Press **E** near an object to explore it. Touch controls are available on smaller screens.
 - Select a glowing object, turn book pages, open research folders, browse photographs, change the window view, or play the arcade. A hidden TV has twelve channels of personal interests and unexpected detours.
@@ -28,7 +30,8 @@ Open [localhost:4175](http://127.0.0.1:4175). Run `npm run check` for the config
 
 | File | Responsibility |
 | --- | --- |
-| `index.html` | Page structure, accessible controls, biography fallback, and sharing metadata |
+| `v2/index.html` | Published building, rooftop and film player |
+| `original.html` | Original room structure, accessible controls, biography fallback, and sharing metadata |
 | `app.mjs` | Room input, camera, visitors, dialogs, sound, and local journal |
 | `engine.mjs` | World coordinates, walkable floor, obstacles, and pathfinding |
 | `stories.mjs` | Biography, links, photograph descriptions, story markers, and approach positions |
@@ -61,11 +64,9 @@ The script records the source URL, SHA-256 digest, and pixel-cell method alongsi
 
 ## Publishing
 
-The public repository is [bobshenruililin/bobs-room](https://github.com/bobshenruililin/bobs-room). Visit the live room at [bobshenruililin.github.io/bobs-room/](https://bobshenruililin.github.io/bobs-room/). The initial GitHub Pages deployment was verified on 7 October 2026. The later games, atlas, and contact-note revision requires its own published smoke test.
+GitHub Pages publishes the repository root on `main`. Merge updates from `redesign/v2` into `main` to publish. The site is static and includes `.nojekyll`.
 
-The repository root is the static site and includes `.nojekyll`. GitHub Pages deploys from the `main` branch and `/ (root)`; pushing changes to `main` publishes an update. No package publishing, compilation step, or custom domain is required. The `private` field in `package.json` prevents accidental npm publication; it does not set the GitHub repository’s visibility.
-
-Preserve relative asset/module links so the site works under `/bobs-room/`; if the destination changes, update the canonical and social-sharing URLs in `index.html`. Verify the published page, its CV, fonts, images, and module requests after deployment.
+Keep asset and module paths relative so room links work under `/bobs-room/`. The root entry and the illustrated building in `v2/index.html` share the same preview image and public address. The original pixel room has its own address at `original.html`.
 
 ## Checks and rights
 

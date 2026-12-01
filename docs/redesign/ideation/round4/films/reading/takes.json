@@ -1,0 +1,60 @@
+{
+  "model": "magi_2",
+  "requested_duration_seconds": 5,
+  "resolution": "1080p",
+  "generated_audio": true,
+  "takes": [
+    {
+      "room": "reading",
+      "shape": "wide",
+      "take": "a",
+      "job_id": "c223ac13-f59d-43f2-908d-760388bfc986",
+      "seed": 401050,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1305318,
+        "webm": 1387201
+      }
+    },
+    {
+      "room": "reading",
+      "shape": "wide",
+      "take": "b",
+      "job_id": "023dedea-5bc7-4949-94fb-1709502714aa",
+      "seed": 401051,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1233939,
+        "webm": 1375787
+      }
+    },
+    {
+      "room": "reading",
+      "shape": "phone",
+      "take": "a",
+      "job_id": "588428de-22df-4241-b6ac-c49b6e26a3c7",
+      "seed": 401050,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1289274,
+        "webm": 1366003
+      }
+    },
+    {
+      "room": "reading",
+      "shape": "phone",
+      "take": "b",
+      "job_id": "690af437-ac0c-4bc1-8e95-a3fe7b3b0bc6",
+      "seed": 401051,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 25,
+      "size_bytes": {
+        "mp4": 1229484,
+        "webm": 1364689
+      }
+    }
+  ]
+}

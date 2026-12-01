@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>Answer the museum · Bob’s Room</title>
+  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="prints.css">
+  <link rel="stylesheet" href="contact.css">
+  <script defer src="contact.js"></script>
+  <script type="module" src="gallery.mjs"></script>
+</head>
+<body data-scene="gallery">
+  <header class="topline">
+    <a href="../"><span aria-hidden="true">←</span> Back to the building</a>
+    <span class="work-actions"><span class="score-controls" data-music-for="scene" hidden><button type="button" data-sound aria-label="Music" aria-pressed="true">Sound on</button><button type="button" data-replay-music aria-label="Replay scene music">↻</button></span><a data-contact href="mailto:bobshenruililin@gmail.com">Say hello</a></span>
+  </header>
+  <main class="exhibition">
+    <header class="gallery-intro">
+      <div>
+        <p class="kicker">Photographs from Bob’s collection</p>
+        <h1>Answer the <em>museum.</em></h1>
+        <p class="lead">I like finding the gesture a sculpture is waiting for. Put a hand in the right spot and the statue seems to hand something back. These six photographs are my replies.</p>
+      </div>
+      <nav class="contact-sheet" aria-label="Choose a photograph" hidden></nav>
+    </header>
+    <section class="photographs" aria-label="Museum photographs">
+      <figure id="open-palms">
+        <img src="../../docs/redesign/ideation/round3/frames/03.jpg" width="768" height="1024" alt="Bob opens his palms beneath a marble figure’s outstretched hands.">
+        <figcaption>Open palms</figcaption>
+      </figure>
+      <figure id="the-offering">
+        <img src="../../docs/redesign/ideation/round3/frames/64.jpg" width="247" height="329" alt="Bob reaches toward the raised hand of a marble group beside a carved child.">
+        <figcaption>The offering</figcaption>
+      </figure>
+      <figure id="a-hand-for-the-angel">
+        <img src="../../docs/redesign/ideation/round3/frames/69.jpg" width="247" height="329" alt="Bob extends a hand toward a dish held by a sculpted angel.">
+        <figcaption>A hand for the angel</figcaption>
+      </figure>
+      <figure id="ready-for-the-catch">
+        <img src="../../docs/redesign/ideation/round3/frames/65.jpg" width="247" height="329" alt="Over Bob’s shoulder, his lifted hands meet the downward arc of the discus thrower.">
+        <figcaption>Ready for the catch</figcaption>
+      </figure>
+      <figure id="a-question-of-scale">
+        <img src="../lab/media/81.webp" width="247" height="329" alt="Bob lines up his hands with the edge of a towering black form.">
+        <figcaption>A question of scale</figcaption>
+      </figure>
+      <figure id="one-seat-left">
+        <img src="../lab/media/70.webp" width="310" height="233" alt="A chair in a wall photograph, Bob in a second striped chair and an empty deckchair alongside him.">
+        <figcaption>One seat left</figcaption>
+      </figure>
+      <div class="print-controls" hidden>
+        <button type="button" data-direction="-1" aria-label="Previous photograph">←</button>
+        <span class="position" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-direction="1" aria-label="Next photograph">→</button>
+      </div>
+    </section>
+  </main>
+<script src="../scene-music.js"></script>
+</body>
+</html>

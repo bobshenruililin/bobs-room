@@ -1,0 +1,42 @@
+#bob-contact {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 1.4rem clamp(1rem, 4vw, 1.65rem) 1.35rem;
+  color: #29231e;
+  background-color: #faf4e8;
+  border: 1px solid #857969;
+  border-radius: 5px;
+  box-shadow: 0 12px 45px #21190e45;
+  font-family: 'DM Sans', Inter, system-ui, sans-serif;
+  text-align: start;
+  user-select: text;
+}
+#bob-contact::backdrop { background: #211b166b; }
+#bob-contact header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
+#bob-contact h2 { margin: 0; font: 450 2.5rem/1.05 Fraunces, 'Abril Fatface', Georgia, serif; letter-spacing: -.055em; }
+#bob-contact button { cursor: pointer; color: inherit; }
+#bob-contact .contact-close {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  border: 1px solid #c7b9a4;
+  font: 400 1.55rem/1 system-ui, sans-serif;
+}
+#bob-contact ul { padding: 0; margin: 0; list-style: none; border-top: 1px solid #c7b9a4; }
+#bob-contact li { border-bottom: 1px solid #c7b9a4; }
+#bob-contact a { position: relative; display: grid; gap: .15rem; padding: .85rem 2.25rem .85rem .15rem; color: inherit; text-decoration: none; }
+#bob-contact a::after { content: ''; position: absolute; right: .55rem; top: 50%; width: .45rem; height: .45rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: translateY(-50%) rotate(45deg); }
+#bob-contact a span { font-weight: 700; font-size: 1rem; }
+#bob-contact small { color: #554d40; font-size: .9rem; overflow-wrap: anywhere; }
+#bob-contact a:hover span { text-decoration: underline; }
+#bob-contact :is(button, a):focus-visible { outline: 3px solid #34538b; outline-offset: 1px; }

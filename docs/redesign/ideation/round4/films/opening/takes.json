@@ -1,0 +1,62 @@
+{
+  "model": "MAGI-2",
+  "source": "Higgsfield",
+  "requested_seconds_per_shot": 4,
+  "requested_resolution": "1080p",
+  "sound": true,
+  "shots": [
+    {
+      "name": "Sky and roof",
+      "prompt": "Opening shot of an animated film in a cut-paper world: the camera falls from a crayon-blue paper sky with torn-paper clouds toward the rooftop of a cut-paper building with a water tower and a blue climbing dome; the paper man on the dome waves as the camera passes him. Smooth falling camera. No text.",
+      "seed": 45100,
+      "outputs": {
+        "wide": {
+          "job": "aa6c384c-027c-47de-929d-a1a9afacf3ce",
+          "first_frame": "b64d9e24-d4cb-4add-a5f2-74d5b1e4f783",
+          "end_frame": "40f92673-4226-4569-ad08-33fadf6cfa9c"
+        },
+        "phone": {
+          "job": "973b27a6-35a7-4666-8244-7fe134286f8f",
+          "first_frame": "2de0a6b4-1267-40be-b81a-33710c0ff443",
+          "end_frame": "88666240-1cb3-4830-b2c9-8e79d06164d6"
+        }
+      }
+    },
+    {
+      "name": "Room descent",
+      "prompt": "The camera keeps falling down the front of the cut-paper building past rooms seen in cross-section (a red darkroom, a yellow kitchen, a train carriage, a stage with red curtains, a library), each with the same paper man doing something funny inside, glimpsed for a moment. Continuous vertical camera move. No text.",
+      "seed": 45101,
+      "outputs": {
+        "wide": {
+          "job": "54342e0d-34d5-4db0-b88f-f466ff273f85",
+          "first_frame": "3f8b5f80-becb-472f-8ad2-e7100bd23764",
+          "end_frame": "fbab728a-0ec6-40f0-90e9-111459f36c35"
+        },
+        "phone": {
+          "job": "926ba65c-2c63-4764-ae53-cf6523071d09",
+          "first_frame": "7a64a01b-45c9-43e2-b325-c77af2d5749a",
+          "end_frame": "36aa0452-57c2-4e22-87e7-08c9b4929c6e"
+        }
+      }
+    },
+    {
+      "name": "Whole-building reveal",
+      "prompt": "The camera pulls back to reveal the whole cut-paper building with twelve lit rooms and a rooftop against the paper sky, settling still. No text.",
+      "seed": 45102,
+      "outputs": {
+        "wide": {
+          "job": "817ebfb3-8610-4cf1-aab9-add7bff84f31",
+          "first_frame": "0b5b6bd5-9b9e-43ea-9e4a-a24bffef0d42",
+          "end_frame": "c620e464-374c-41d4-8050-3063407cf957"
+        },
+        "phone": {
+          "job": "a884927d-7915-4e54-8b3e-7ba120fdd2d6",
+          "first_frame": "b1f5a8c3-7da5-44c5-a1f0-7f2419a93696",
+          "end_frame": "49ef38cb-0b45-4620-b0d3-0c5c52423535"
+        }
+      }
+    }
+  ],
+  "edit": "The final frame of each generated shot was decoded and supplied as the first frame of the next. All three shots run at the same increased speed for a 9.3-second edit. The two foreground clouds are cut directly from round3/world-hillcity.webp. The keyframes use round3/world-building.webp and the existing room figures. For this opening only, the gallery has its stage curtain down.",
+  "encodes": "H.264/AAC and VP9/Opus, with separate 16:9 and 9:16 compositions. Posters are downsampled first frames of each delivered edit."
+}

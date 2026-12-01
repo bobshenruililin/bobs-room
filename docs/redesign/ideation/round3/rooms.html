@@ -42,10 +42,13 @@ body.open #hello{top:16px;bottom:auto;right:150px}
 .roof h1{pointer-events:none}
 .roof img.fig{position:absolute;z-index:3;filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
 body{-webkit-user-select:none;user-select:none}
+#fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;display:none;background:#000}
+#full .hint{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:6;background:rgba(20,16,12,.75);color:#efe6d4;font:500 22px Caveat,cursive;padding:6px 16px;border-radius:20px;display:none;pointer-events:none}
+#full .snd{position:absolute;left:3vw;top:3vh;z-index:6;font:700 12px Inter;letter-spacing:.12em;background:#efe6d4;padding:9px 12px;cursor:pointer;display:none}
 </style></head>
 <body>
 <div id="b"></div><a id="hello" href="mailto:hello@example.com">SAY HELLO</a>
-<div id="full"><div class="photo" id="fp"></div><div class="paper" id="fpaper"><img class="fig" id="ff"></div><div class="say" id="fs"></div><div class="x" id="fx">← BUILDING</div><div class="bar"><div><h2 id="ft"></h2><p id="fc"></p><div class="dots" id="fd"></div></div><span class="go">GO IN →</span></div></div>
+<div id="full"><div class="photo" id="fp"></div><div class="paper" id="fpaper"><img class="fig" id="ff"><video id="fv" playsinline muted preload="auto"></video></div><div class="hint" id="fh"></div><div class="snd" id="fsnd">SOUND OFF</div><div class="say" id="fs"></div><div class="x" id="fx">← BUILDING</div><div class="bar"><div><h2 id="ft"></h2><p id="fc"></p><div class="dots" id="fd"></div></div><span class="go">GO IN →</span></div></div>
 <script>
 const WORLD='world-building.webp';
 // Rooms decomposed from the building (production: each room is generated as its own image with bleed)
@@ -150,6 +153,10 @@ function render(){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getE
  window.__L=L;
 }
 let cyc=null;
+// Exemplar films (MAGI-2, rendered from each room's own still). mode: play | scrub | hold
+const FILMS={Kitchen:{src:'../round4/exemplars/kitchen',mode:'play'},'Finish line':{src:'../round4/exemplars/finish',mode:'scrub',hint:'drag → to run'},
+ Meditation:{src:'../round4/exemplars/meditation',mode:'hold',hint:'hold to meditate'}};
+let film=null;
 function enableDrag(hero){let ghost=null,dx=0,dy=0,over=null,moved=false;
  hero.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=hero.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;moved=false;
   ghost=hero.cloneNode();ghost.style.cssText=`position:fixed;z-index:40;width:${r.width}px;left:${r.left}px;top:${r.top}px;pointer-events:none;transform:rotate(-8deg) scale(1.08);transition:transform .15s`;
@@ -164,22 +171,48 @@ function enableDrag(hero){let ghost=null,dx=0,dy=0,over=null,moved=false;
 function torn(frac){const n=24,pts=[];let t=7;const r=()=>(t=(t*9301+49297)%233280)/233280;
  pts.push('0% 0%','100% 0%');for(let i=n;i>=0;i--){pts.push(`${i/n*100}% ${Math.max(0,(1-frac)*100+(r()-.5)*6)}%`)}return `polygon(${pts.join(',')})`}
 function open(room,stay){const F=document.getElementById('full'),W=innerWidth,H=innerHeight,P=document.getElementById('fpaper');
+ const fv=document.getElementById('fv'),fh=document.getElementById('fh'),snd=document.getElementById('fsnd');if(film)film.stop();film=null;fv.style.display='none';fh.style.display='none';snd.style.display='none';
  const geo=cover(P,room.r,W,H,room.c);const ff=document.getElementById('ff');ff.src=`figures/${room.c.id}.webp`;
  const c=room.c,fw=c.h*c.a*geo.k,top=(geo.h-c.h-12)*geo.k-geo.oy;ff.style.cssText=`width:${fw}px;left:${c.cx*geo.k-fw/2-geo.ox}px;top:${top}px`+(c.flip?';transform:scaleX(-1)':'');
  const fs=document.getElementById('fs');fs.textContent=room.say;fs.style.left=Math.max(16,c.cx*geo.k-geo.ox-60)+'px';fs.style.top=Math.max(16,top-60)+'px';fs.style.opacity=1;
  document.getElementById('ft').textContent=room.to;document.getElementById('fc').textContent=room.cr;
  const ph=room.ph||[],fp=document.getElementById('fp'),fd=document.getElementById('fd');fd.innerHTML=ph.map(()=>'<i></i>').join('');
  P.style.clipPath='none';F.classList.add('on');document.body.classList.add('open');clearInterval(cyc);
- if(stay==='paper'||!ph.length)return;
+ if(stay==='paper')return;
+ const FL=FILMS[room.n];
+ if(FL&&!stay){ff.style.visibility='hidden';fs.style.opacity=0;document.getElementById('fsnd').style.display='block';film=playFilm(FL,()=>{tear(room,ph,stay)});return}
+ ff.style.visibility='';tear(room,ph,stay);
+}
+function tear(room,ph,stay){const P=document.getElementById('fpaper'),fs=document.getElementById('fs'),fp=document.getElementById('fp'),fd=document.getElementById('fd');
+ if(!ph.length)return;
  let k=0;const show=()=>{fp.style.backgroundImage=`url(frames/${ph[k]}.jpg)`;fp.style.animation='none';void fp.offsetWidth;fp.style.animation='';[...fd.children].forEach((d,i)=>d.classList.toggle('on',i===k))};show();
  // the paper tears away upward, revealing the real photograph
- const t0=performance.now()+(stay==='mid'?0:1100),D=900;
+ const t0=performance.now()+(stay==='mid'?0:(FILMS[room.n]?150:1100)),D=900;
  const step=now=>{const f=Math.min(1,Math.max(0,(now-t0)/D));P.style.clipPath=torn(f);fs.style.opacity=1-f;if(stay==='mid'&&f>=.5){P.style.clipPath=torn(.5);return}if(f<1)requestAnimationFrame(step)};requestAnimationFrame(step);
  if(ph.length>1&&!stay)cyc=setInterval(()=>{k=(k+1)%ph.length;show()},2600);
 }
-document.getElementById('fx').onclick=()=>{clearInterval(cyc);document.getElementById('full').classList.remove('on');document.body.classList.remove('open')};
+function playFilm(FL,done){const v=document.getElementById('fv'),h=document.getElementById('fh'),F=document.getElementById('full');
+ const url=FL.src+(v.canPlayType('video/mp4; codecs="avc1.42E01E"')?'.mp4':'.webm');
+ // scrub/hold need seeking: load the clip into memory so it is seekable on any server
+ if(FL.mode==='play')v.src=url;else{v.removeAttribute('src');fetch(url).then(r=>r.blob()).then(bl=>{v.src=URL.createObjectURL(bl);v.load()})}v.poster=FL.src+'-start.jpg';v.currentTime=0;v.style.display='block';let finished=false,raf=0,held=false;
+ const finish=()=>{if(finished)return;finished=true;h.style.display='none';cleanup();done()};
+ const onEnd=()=>finish();v.addEventListener('ended',onEnd);
+ let down=null,startT=0;
+ const pd=e=>{if(e.target.closest('.x,.go,.snd,#hello'))return;down=e.clientX;startT=v.currentTime;held=true;
+   if(FL.mode==='hold'){cancelAnimationFrame(raf);v.play()}};
+ const pm=e=>{if(FL.mode!=='scrub'||down===null||!v.duration)return;const d=(e.clientX-down)/innerWidth*1.6*v.duration;
+   v.currentTime=Math.max(0,Math.min(v.duration-0.05,startT+d));if(v.currentTime>=v.duration-0.1)finish()};
+ const pu=()=>{down=null;held=false;
+   if(FL.mode==='scrub'&&!finished&&v.currentTime>v.duration*0.6){v.play()}                  // let him finish the run
+   if(FL.mode==='hold'&&!finished){v.pause();const back=()=>{if(held||finished)return;v.currentTime=Math.max(0,v.currentTime-0.05);if(v.currentTime>0)raf=requestAnimationFrame(back)};raf=requestAnimationFrame(back)}};
+ F.addEventListener('pointerdown',pd);F.addEventListener('pointermove',pm);addEventListener('pointerup',pu);
+ const cleanup=()=>{v.removeEventListener('ended',onEnd);F.removeEventListener('pointerdown',pd);F.removeEventListener('pointermove',pm);removeEventListener('pointerup',pu);cancelAnimationFrame(raf)};
+ if(FL.mode==='play'){v.play().catch(()=>{})}else{v.pause();h.textContent=FL.hint;h.style.display='block'}
+ return {stop(){cleanup();v.pause();v.style.display='none';h.style.display='none'}};}
+document.getElementById('fsnd').onclick=e=>{const v=document.getElementById('fv');v.muted=!v.muted;e.target.textContent=v.muted?'SOUND OFF':'SOUND ON'};
+document.getElementById('fx').onclick=()=>{if(film){film.stop();film=null}clearInterval(cyc);document.getElementById('full').classList.remove('on');document.body.classList.remove('open')};
 addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('fx').click()});
 render();addEventListener('resize',render);
-const q=new URLSearchParams(location.search);if(q.get('open'))open(R[+q.get('open')],q.get('stay')||undefined);
+const q=new URLSearchParams(location.search);if(q.get('clean'))document.head.insertAdjacentHTML('beforeend','<style>#full .bar,#full .x,#full .say,#hello{display:none!important}</style>');if(q.get('open'))open(R[+q.get('open')],q.get('stay')||undefined);
 </script>
 </body></html>

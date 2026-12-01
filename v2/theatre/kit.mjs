@@ -50,6 +50,7 @@ export class Kit {
     this.root = new Three.Group();
     this.cast = [];
     this.effects = new Map();
+    this.cleanups = [];
     this.maps = new Map();
     this.surfaces = new Map();
     this.loader = new Three.TextureLoader();
@@ -199,6 +200,7 @@ export class Kit {
 
   dispose() {
     this.disposed=true;
+    for (const cleanup of this.cleanups) cleanup();
     const dispose = new Set([this.grain,...this.maps.values(),...this.surfaces.values()]);
     this.root.traverse(object => {
       if (object.geometry) dispose.add(object.geometry);

@@ -89,6 +89,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   const rim=new Three.DirectionalLight(0xd8d6ff,.62);
   rim.position.set(4,5,-6); scene.add(rim);
   const kit=new Kit(castArt,renderer.capabilities.getMaxAnisotropy(),refresh);
+  kit.still=still;
   const animate=play.make(kit);
   kit.root.position.y=-1.69;
   target.add(kit.root);
@@ -205,7 +206,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       playTime=clamp((now-playSince)/1000,0,play.duration);
       if(playTime===play.duration) playing=false;
     }
-    animate(playTime,key=>effectAmounts[key]??0);
+    animate(playTime,key=>effectAmounts[key]??0,mutedVisually || closeSince!==null);
     const index=play.lines.findLastIndex(([time])=>time<=playTime);
     if(index!==selectedCue){
       const previous=selectedCue;

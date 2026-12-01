@@ -1,5 +1,6 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, table, chair, lamp, shelves } from './scenery.mjs';
+import { cutoutMotion } from './cutout-motion.mjs';
 
 const wood = kit => kit.surface(0xb78a61,'walnut');
 const brass = kit => kit.surface(0xc38e53,'',.37);
@@ -31,6 +32,7 @@ export function interview(kit) {
   }
   lamp(kit,2.73,1.54,-.63,gold,kit.surface(0xd7a274),{height:.66});
   const bob=kit.sprite('interview-bob',2.58,-1.89,FLOOR+.19,.35);
+  const danceClip=kit.still ? () => false : cutoutMotion(kit,bob,'interview-dance.mp4',2.95,7.13);
   const duck=kit.sprite('panel-duck',1.05,.12,1.03,-1.08);
   const goat=kit.prop('goat','Make the goat chew',kit.sprite('panel-goat',1.26,1.34,1.05,-1.08),1.2,'pages',[1.12,1.26,.5],[0,.68,.02]);
   const statue=kit.prop('statue','Raise the scorecard',kit.sprite('panel-statue',1.34,2.48,1.08,-1.27),1.45,'spark',[1.03,1.35,.65],[0,.73,.04]);
@@ -38,11 +40,12 @@ export function interview(kit) {
   const sheet=kit.sign('CV',.53,.61,1.36,1.85,-.59,{ink:'#593b47'});
   const papers=Array.from({length:11},(_,i)=>kit.block(.32+(i%3)*.09,.29,.019,0,0,0,kit.surface(i%3===0?0xc5a67e:0xe8d4ac),undefined,.01));
   const quip=kit.sign('?',.27,.3,.02,2.20,-.80,{size:115});
-  return (time,fx) => {
+  return (time,fx,quiet) => {
+    const hasClip=danceClip(time,quiet);
     const dance = pulse(2.7,3.35,5.95,6.8,time);
     const feet = beat(time,3,6.8,5.2);
-    bob.position.set(-1.93+.81*dance+.21*feet,.45+.22*Math.abs(feet),.42+.43*dance);
-    bob.rotation.set(.04*feet,.22-.57*dance,.12*feet);
+    bob.position.set(-1.93+.81*dance+(hasClip?0:.21*feet),.45+(hasClip?0:.22*Math.abs(feet)),.42+.43*dance);
+    bob.rotation.set(hasClip?0:.04*feet,.22-.57*dance,hasClip?0:.12*feet);
     duck.rotation.z=-.17*pulse(.38,.84,2.25,2.91,time);
     const bite = smooth(6.65,7.45,time);
     goat.rotation.z=-.17*bite+.11*Math.sin(fx('goat')*32)*fx('goat');

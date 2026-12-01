@@ -1,0 +1,47 @@
+{
+  "model": "magi_2",
+  "requested_duration_seconds": 5,
+  "resolution": "1080p",
+  "generated_audio": true,
+  "takes": [
+    {
+      "room": "meditation",
+      "shape": "wide",
+      "take": "b",
+      "job_id": "bbdb53be-74bb-4357-9e1e-5162c9a83bbf",
+      "seed": 402031,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 1,
+      "size_bytes": {
+        "mp4": 2313204,
+        "webm": 2384028
+      }
+    },
+    {
+      "room": "meditation",
+      "shape": "phone",
+      "take": "a",
+      "job_id": "7ada8e4a-5b91-4c10-a1df-f7359259fbe2",
+      "seed": 402030,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 1,
+      "size_bytes": {
+        "mp4": 2313929,
+        "webm": 2422943
+      }
+    },
+    {
+      "room": "meditation",
+      "shape": "phone",
+      "take": "b",
+      "job_id": "544fbdd5-39e9-4151-be29-da9eac52e234",
+      "seed": 402031,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 1,
+      "size_bytes": {
+        "mp4": 2313618,
+        "webm": 2401721
+      }
+    }
+  ]
+}

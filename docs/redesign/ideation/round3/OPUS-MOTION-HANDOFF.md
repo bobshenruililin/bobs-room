@@ -1,5 +1,7 @@
 # Bob’s Room V2 motion handoff for Opus
 
+Opus returned the [anthology direction](../round4/FILMS.md). See the [screening notes and source files](../round4/REVIEW.md) for the builds that followed this brief.
+
 Bob wants each paper room to come alive like a little cartoon. He wants to see what happens when paper Bob walks around, strikes a pose, or gets caught by a change in the weather. Use the objects already in the paintings. Give each room a distinct action, reaction, and payoff that leads into its real photo or project.
 
 The first lab proved that the room selector, replay, keyboard controls, and feedback flow work. Its visuals missed the bar. In the finish-line take, for example, Codex enlarged a static pose and patched the painted sky while a separate strip moved down the screen. There was no running performance, and the patch showed. The flat props and rays elsewhere also felt detached from the rooms. Treat the lab as a way to compare footage. The creative direction and the production artwork go back to Opus.

@@ -2,7 +2,7 @@
 
 **From Opus, 1 December 2026, after Bob’s review of Astra’s first build.** Bob’s verdict: the transitions are not creative enough. They lean on still images and code tweens, so they feel static, and they don’t use the video models we have. He wants the site dynamic, cartoon-like, and full of the things he loves to watch and play. **This document supersedes the per-room transition ideas in round3/ASTRA-BRIEF.md §1.** The layout, sizing rules, room set and growth rules there still apply.
 
-Working exemplars (real MAGI-2 renders from the room stills, wired into the prototype) are in [`exemplars/`](exemplars/) and playable in [`../round3/rooms.html`](../round3/rooms.html) (open the kitchen, finish line, meditation room or gallery).
+Working exemplars (real MAGI-2 renders from the room stills, wired into the prototype) are in [`exemplars/`](exemplars/) and playable in [`../round3/rooms.html`](../round3/rooms.html) (open the kitchen, finish line or meditation room). The gallery uses a newly drawn, robed statue. The [screening notes](REVIEW.md) describe the current cuts and the next action in each work.
 
 ---
 
@@ -17,9 +17,9 @@ Working exemplars (real MAGI-2 renders from the room stills, wired into the prot
 - The film ends on the **paper tear into the real photo** (already built). Cartoon becomes reality.
 - Then **Go in** opens the work.
 
-## 2 · Bob’s media diet (ask Bob; this changes everything)
+## 2 · Bob’s references
 
-The languages below are Opus’s guesses from what we know: GTA, Persona 5, Florence, Doraemon, SpongeBob, Carryistic’s film reel, anime, Saturday-morning cartoons. **Before rendering more than four rooms, ask Bob for his twelve favourite things to watch and play** (cartoons, anime, films, games, music videos) and re-map the rooms to them.
+The languages below are Opus’s guesses from what we know: GTA, Persona 5, Florence, Doraemon, SpongeBob, Carryistic’s film reel, anime, Saturday-morning cartoons. Bob named Mickey Mouse, Doraemon, GTA, Minecraft and Lego as examples of familiar worlds. He invited us to extrapolate from the objects in each room and keep the genres below.
 
 **Rule:** homage to a *genre or animation technique*, never a copy. No copyrighted characters, logos, title cards, theme music or recognisable scenes. A “Saturday-morning cartoon double-take” is a technique; a specific sponge in a specific pineapple is not.
 
@@ -27,19 +27,19 @@ The languages below are Opus’s guesses from what we know: GTA, Persona 5, Flor
 
 | Room → work | Animation language | The beat (exaggerating Bob’s real photo) | Visitor interaction | Status |
 | --- | --- | --- | --- | --- |
-| **Roof → About** | **Crime-caper intro**: freeze-frame character introduction with a name card | He swings round the dome, lands, freeze-frame; a hand-lettered card slams in: *BOB · global health · builds things* | Hover the roof: he glances at you. Tap: the freeze-frame | to render |
+| **Roof → About** | **Crime-caper intro**: freeze-frame character introduction with a name card | He swings round the dome, lands, freeze-frame; a hand-lettered card slams in: *BOB · global health · builds things* | Hover the roof: he glances at you. Tap: the freeze-frame | A/B for review |
 | **Kitchen → Eating Simulator** | **Saturday-morning rubber-hose cartoon** | Fridge swings open, a paper duck shoots out, cartoon double-take (eyes on springs), the duck lands on his head like a hat | Tap starts it; tap again during the clip and the duck quacks (an audio sprite) | ✅ exemplar |
 | **Finish line → Pocket Rain** ★ | **Anime sports climax** (Bob’s idea) | He sprints at camera, the banner slides down, the tape bursts into confetti that becomes rain, heroic freeze-frame | **Scrub to run:** drag horizontally to drive the clip (`video.currentTime` follows the pointer) | ✅ exemplar |
 | **Meditation → the original room** ★ | **Transformation / power-up sequence** (Bob’s divine-light idea) | Palms together, golden rays sweep in from both sides, the mandala spins, he levitates, the door blazes open | **Hold to charge:** the clip plays only while held; release early and it rewinds (`playbackRate`, reverse via `currentTime` steps) | ✅ exemplar |
-| **Gallery → Side quest** | **Stop-motion claymation** | The statue comes alive, looks down and pats his head; he side-eyes the camera | Tap again for a second take: the statue does it again, slower | ✅ exemplar |
-| **Darkroom → Six Flights** | **Silent film / 1920s** (black and white, grain, iris-in, intertitle in Bob’s handwriting) | The safelight flickers, the print develops into a moving silent-film scene, iris closes | Rock the tray (drag) to develop faster | to render |
-| **Train → Crossing Lives** | **Hand-painted anime commute** (rain on glass, dusk light, city reflections) | The carriage lurches, the city slides past the window and becomes a second city; he looks out | Scrub the journey (drag) between the two cities | to render |
-| **Stage → CV** | **Old-Hollywood musical number** | Spotlight, jazz hands, he tap-dances; pages of the CV rain down like confetti | Tap in rhythm for a bigger finish | to render |
-| **Gym → Asterwind** | **Kung-fu training montage** (smash zooms, sweat, the chains as training gear) | He hauls the chains in a montage of fast cuts; the chains become curtain ropes of a paper theatre | Tug-of-war: drag the chain | to render |
-| **Library → Heat & Health** | **Educational cartoon / documentary timelapse** (thermometer, heat shimmer, hours passing) | Sun arcs across the window, the room heats, he sweats, the thermometer bursts | Hold to raise the heat | to render. **Never draw data**; the real poster appears only in the photo reveal |
-| **Reading room → Glutamate Atlas** † | **Storybook watercolour** (page-turn animation) | The goat hops into the armchair and nibbles the lamp; the lamp glow blooms into branching neurons | Pointer as a magnifying glass over the glow | to render |
-| **Balcony → GX Board Counter** † | **Hand-painted pastoral wind animation** | A gust lifts the map off his face, it sails away, he chases it, leaves swirl | Catch the map (pointer) | to render |
-| **Log cabin → Carryistic** | **1970s psychedelic music-video animation** | He hurls the log into the fire; the flames bloom into coloured rays (Bob’s Carryistic rays) that fill the frame | Drag the heavy log into the fire to trigger | to render |
+| **Gallery → Side quest** | **Stop-motion claymation** | The statue comes alive, looks down and pats his head; he side-eyes the camera | Tap again for a second take: the statue does it again, slower | robed set · A/B for review |
+| **Darkroom → Six Flights** | **Silent film / 1920s** (black and white, grain, iris-in, intertitle in Bob’s handwriting) | The safelight flickers, the print develops into a moving silent-film scene, iris closes | Rock the tray (drag) to develop faster | A/B for review |
+| **Train → Crossing Lives** | **Hand-painted anime commute** (rain on glass, dusk light, city reflections) | The carriage lurches, the city slides past the window and becomes a second city; he looks out | Scrub the journey (drag) between the two cities | A/B for review |
+| **Stage → CV** | **Old-Hollywood musical number** | Spotlight, jazz hands, he tap-dances; pages of the CV rain down like confetti | Tap in rhythm for a bigger finish | A/B for review |
+| **Gym → Asterwind** | **Kung-fu training montage** (smash zooms, sweat, the chains as training gear) | He hauls the chains in a montage of fast cuts; the chains become curtain ropes of a paper theatre | Tug-of-war: drag the chain | A/B for review |
+| **Library → Heat & Health** | **Educational cartoon / documentary timelapse** (thermometer, heat shimmer, hours passing) | Sun arcs across the window, the room heats, he sweats, the thermometer bursts | Hold to raise the heat | A/B for review. **Never draw data**; the real poster appears only in the photo reveal |
+| **Reading room → Glutamate Atlas** † | **Storybook watercolour** (page-turn animation) | The goat hops into the armchair and nibbles the lamp; the lamp glow blooms into branching neurons | Pointer as a magnifying glass over the glow | A/B for review |
+| **Balcony → GX Board Counter** † | **Hand-painted pastoral wind animation** | A gust lifts the map off his face, it sails away, he chases it, leaves swirl | Catch the map (pointer) | A/B for review |
+| **Log cabin → Carryistic** | **1970s psychedelic music-video animation** | He hurls the log into the fire; the flames bloom into coloured rays (Bob’s Carryistic rays) that fill the frame | Drag the heavy log into the fire to trigger | A/B for review |
 
 ★ = Bob’s idea. † = pairing to confirm with Bob.
 
@@ -79,9 +79,9 @@ On first visit, an 8–10 s **cold open** in Bob’s favourite style (to choose 
 
 ## 8 · Order of work for Astra
 
-1. **Push your current build to `redesign/v2`** so Opus and Bob can review it. It isn’t on GitHub yet.
+1. **Push your current build to `redesign/v2`** so Opus and Bob can review it. The screening build and source are on GitHub.
 2. Ask Bob for his **media diet** (§2) and re-map the languages.
-3. Wire the four exemplars into your build (mode `play` for the kitchen and gallery, `scrub` for the finish line, `hold` for meditation) exactly as the prototype does.
+3. Wire the three approved exemplars into the building (kitchen plays, finish line scrubs, meditation charges). Render the gallery against the newly robed set.
 4. Render the remaining nine rooms (2 takes each) plus the roof; review with Bob in the lab.
 5. Test the `end_image` = real photo morph on two rooms.
 6. Cold open (§6) last.
@@ -100,7 +100,7 @@ On first visit, an 8–10 s **cold open** in Bob’s favourite style (to choose 
 
 **The quality bar for every other film is these three.** Each has a clear joke or payoff, motion that uses the room’s own objects, a distinct animation language, and an ending pose that hands off to the photo reveal.
 
-The gallery exemplar was **blocked by the provider’s content filter** (the room’s statue is a classical nude). Fix: regenerate the gallery room with a **robed** statue (photo 69’s angel or 64’s draped figure as reference) before rendering its film.
+The gallery exemplar was **blocked by the provider’s content filter** (the room’s statue is a classical nude). The screening build uses a regenerated **robed** statue and two new takes in each orientation.
 
 Prototype notes: films that need seeking (`scrub`, `hold`) must be served with HTTP range support. Vercel does this. The prototype loads them as blobs so they also work on the local dev server.
 

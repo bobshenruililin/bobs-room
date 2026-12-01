@@ -14,6 +14,12 @@ For Kitchen #26, a 1920 × 2560 archive photograph has finer detail than the sup
 
 [Kitchen archive source](https://github.com/bobshenruililin/bobs-room/blob/b8eef89c88a8635be23905742421c3d9274763e8/archive/source/refrigerator-1920.webp) · [Original sourcebook](../../photo-sourcebook/catalog.md)
 
+## Delivery sizes
+
+The numbered JPEG preserves the full frame at up to 2,400 pixels on the long edge. For #26, #34, #52 and #63, a separate 810 × 1080 image at `frames/screen/NN.jpg` lets the browser choose a smaller download. Shorter originals keep their native dimensions. The Darkroom also has a [3072 × 4096 detail export](../round3/frames/detail/34.jpg) for inspecting the hand, lamp and developing tray. It is 1,996,323 bytes. The normal reveal keeps its existing 1800 × 2400 JPEG.
+
+Use the native source for each export and convert the source colour profile to sRGB. Strip EXIF, GPS and other capture metadata. Add a detail image when the original contains more pixels than the normal export can deliver. An image already at its source resolution can be inspected directly.
+
 ## The remaining eleven photographs
 
 For a larger six-print museum exhibition the remaining sources are #64, #69, #65, #81 and #70. Other secondary frames are #46 and #74 on the roof, #17 in the kitchen, #33 at the finish, #47 in the log cabin and #78 in meditation. If additional files become available, the two-digit number is enough to match them. The filenames below belong to the reference exports and can differ from the camera filenames.

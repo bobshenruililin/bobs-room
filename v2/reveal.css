@@ -86,3 +86,12 @@
   #full .bar #room-title, #full .bar #fc { margin: .3rem 0; }
   #full .bar .go { margin-top: .25rem; }
 }
+.room-gesture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity 110ms linear; }
+.room-gesture.visible { opacity: 1; }
+@view-transition { navigation: auto; }
+#full[data-room="gallery"].revealed #fphoto[src="frames/03.jpg"] { view-transition-name: museum-print; }
+#full[data-room="roof"].revealed #fphoto[src="frames/40.jpg"] { view-transition-name: roof-print; }
+::view-transition-group(museum-print), ::view-transition-group(roof-print), ::view-transition-group(root) { animation-duration: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; }
+}

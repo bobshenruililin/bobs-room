@@ -68,14 +68,14 @@ test('all photographs, fonts, generated assets, map data and CV are served local
     ...PHOTOS.map(photo => `assets/photos/${photo.src}.webp`),
   ];
   for (const file of paths) assert.ok(existsSync(new URL('../'+file,import.meta.url)),file);
-  const html = readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const html = readFileSync(new URL('../original.html',import.meta.url),'utf8');
   assert.ok(!/src="https?:\/\//.test(html),'no externally hosted scripts or essential media');
   assert.ok(html.includes('id="room-index" open'),'the biography remains accessible without JavaScript');
 });
 
 test('each story has a unique index, an in-room marker, and a valid next story', () => {
   assert.equal(new Set(STORIES.map(s=>s.id)).size,STORIES.length);
-  const html = readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const html = readFileSync(new URL('../original.html',import.meta.url),'utf8');
   const index = html.match(/<div class="index-list">([\s\S]*?)<\/div>/)?.[1] || '';
   const indexedIds = [...index.matchAll(/data-story="([^"]+)"/g)].map(match=>match[1]);
   assert.deepEqual(indexedIds.sort(),STORIES.map(s=>s.id).sort(),'the static room index includes each story exactly once');

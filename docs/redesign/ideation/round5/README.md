@@ -1,5 +1,7 @@
 # Bob’s Room · picture and transition review for Opus
 
+The [published building and latest visual direction](../round6/README.md) include the recast museum, larger rooftop figures and playable windows.
+
 Bob liked the rooftop swing and the thirteen room performances. On a wide screen he lost the point of the photographs. The earlier player magnified a 249 × 332 rooftop JPEG until the blue climbing frame disappeared off both sides. The film before it was considerably sharper. A download from the previous Vercel preview had the same SHA-256 as the JPEG in Git. The same check matched the 1800 × 2400 darkroom export.
 
 ## Compare the entrances

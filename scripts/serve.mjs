@@ -8,7 +8,10 @@ const types = { '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.j
 const server = http.createServer(async (req, res) => {
   try {
     const route = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const buildingAlias = route === '/docs/redesign/ideation/round3/rooms.html' || route === '/v2';
+    if (route === '/original' || route === '/original/') {
+      res.writeHead(308, { Location: '/original.html' + new URL(req.url, 'http://localhost').search }); res.end(); return;
+    }
+    const buildingAlias = ['/', '/index.html'].includes(route) || route === '/docs/redesign/ideation/round3/rooms.html' || route === '/v2';
     const resource = buildingAlias ? '/v2/index.html' : route.endsWith('/') ? route + 'index.html' : route;
     const file = path.resolve(root, '.' + resource);
     if (!file.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }

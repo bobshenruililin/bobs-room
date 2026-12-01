@@ -1,6 +1,8 @@
 # Bob’s Room
 
-A walkable pixel room for Shen Ruililin: real stories about health, climate, computation, poetry, photography, and the places he calls home. Explore as a fox or rabbit, meet Duoji, open objects, and follow small discoveries at your own pace.
+The front door is an illustrated paper building. Thirteen short films lead into my photographs, research, games and writing. [Visit Bob’s Room](https://bobs-room.vercel.app/) · [Visual direction and playable demos for Claude](docs/redesign/ideation/round6/README.md)
+
+The [original pixel room](original.html) is a walkable space for Shen Ruililin, with real stories about health, climate, computation, poetry, photography, and the places he calls home. Explore as a fox or rabbit, meet Duoji, open objects, and follow small discoveries at your own pace.
 
 The room uses static HTML, CSS, native Canvas, and JavaScript modules. It has no runtime package dependencies, accounts, or analytics. Fonts, illustrations, photographs, and the CV are served locally. A browser-local journal remembers the twelve room checkpoints and the selected visitor.
 
@@ -14,7 +16,7 @@ npm run dev
 
 Open [localhost:4175](http://127.0.0.1:4175). Run `npm run check` for the configured syntax checks and automated tests, or `npm test` for tests alone.
 
-## Explore
+## Explore the original room
 
 - Move with **WASD** or **arrow keys**, or click the floor to walk. Press **E** near an object to explore it. Touch controls are available on smaller screens.
 - Select a glowing object, turn book pages, open research folders, browse photographs, change the window view, or play the arcade. A hidden TV has twelve channels of personal interests and unexpected detours.
@@ -28,7 +30,8 @@ Open [localhost:4175](http://127.0.0.1:4175). Run `npm run check` for the config
 
 | File | Responsibility |
 | --- | --- |
-| `index.html` | Page structure, accessible controls, biography fallback, and sharing metadata |
+| `v2/index.html` | Published building, rooftop and film player |
+| `original.html` | Original room structure, accessible controls, biography fallback, and sharing metadata |
 | `app.mjs` | Room input, camera, visitors, dialogs, sound, and local journal |
 | `engine.mjs` | World coordinates, walkable floor, obstacles, and pathfinding |
 | `stories.mjs` | Biography, links, photograph descriptions, story markers, and approach positions |

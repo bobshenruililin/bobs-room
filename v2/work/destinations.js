@@ -92,7 +92,7 @@
       bridge: 'Beyond the temple door is the first room I built. Walk over to the little television and change the channel.',
       action: 'Walk into the original room',
       credit: 'Bob’s Room · Shen Ruililin',
-      href: '../../index.html',
+      href: '../../original.html',
     },
   };
 

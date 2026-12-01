@@ -18,6 +18,10 @@ window.BobFilms=(()=>{
   function details(name,assets,take){
     if(!settings[name])return null;
     const [id,mode,hint]=settings[name];
+    if(id==='gallery' && (take==='native' || !take)){
+      const shape=format(),src='../round6/gallery/'+shape;
+      return {id,mode,choices:['native',...(assets.gallery?.[shape]||[])],active:'native',shape,src,poster:src+'.jpg'};
+    }
     const formats={...assets[id]};
     if(examples.has(id))formats.wide=[...new Set(['a',...(formats.wide||[])])];
     const shape=formats[format()]?format():Object.keys(formats)[0];
@@ -27,24 +31,9 @@ window.BobFilms=(()=>{
     const exemplar=examples.has(id)&&shape==='wide'&&active==='a';
     const folder=base+'films/'+id+'/';
     const src=exemplar?base+'exemplars/'+id:folder+shape+'-'+active;
-    return {id,mode,hint,choices,active,shape,src,poster:src+(exemplar?'-start.jpg':'.jpg')};
+    return {id,mode,hint,choices:id==='gallery'?['native',...choices]:choices,active,shape,src,poster:src+(exemplar?'-start.jpg':'.jpg')};
   }
   const codec=video=>video.canPlayType('video/mp4; codecs="avc1.42E01E"')?'mp4':'webm';
-  let warmTimer=0,warmer=null,warmName=null;
-  function clearWarm(){
-    clearTimeout(warmTimer);
-    warmName=null;
-    if(warmer){warmer.removeAttribute('src');warmer.load();warmer=null;}
-  }
-  function warm(name){
-    if(motion.matches||warmName===name||navigator.connection?.saveData)return;
-    clearWarm();warmName=name;
-    warmTimer=setTimeout(async()=>{
-      const info=details(name,await available,name==='Gallery'?'b':'a');
-      if(!info||warmName!==name)return;
-      warmer=document.createElement('video');warmer.muted=true;warmer.preload='metadata';warmer.src=info.src+'.'+codec(warmer);
-    },160);
-  }
   function play(cfg,done,resume=null){
     const video=el('fv'), surface=el('fpaper'),hint=el('fh'),action=el('fplay'), skip=el('fskip'), sound=el('fsnd');
     const controller=new AbortController();
@@ -122,7 +111,7 @@ window.BobFilms=(()=>{
       at={x:e.clientX,y:e.clientY,t:video.currentTime};lastX=e.clientX;travelled=0;
       surface.setPointerCapture(pointer);
       cancelAnimationFrame(frame);
-      if(cfg.id==='gallery'){
+      if(cfg.id==='gallery' && cfg.active!=='native'){
         video.currentTime=0;video.playbackRate=.8;start();
       }
       if(cfg.id==='kitchen'&&!video.muted){
@@ -227,7 +216,7 @@ window.BobFilms=(()=>{
     video.playbackRate=1;
     video.style.transform='';
     surface.style.cursor=cfg.mode==='play'?'default':'grab';
-    sound.hidden=false;skip.hidden=false;action.hidden=false;
+    sound.hidden=cfg.active==='native';skip.hidden=false;action.hidden=false;
     updateSound();hintText(cfg.hint);
     const extension=codec(video);
     const alternatives=[extension,extension==='mp4'?'webm':'mp4'];
@@ -236,7 +225,7 @@ window.BobFilms=(()=>{
       const ext=alternatives.shift();
       if(!ext){video.hidden=true;video.style.display='none';finish();return;}
       const path=cfg.src+'.'+ext;
-      if(['scrub','hold','rock','pull','catch'].includes(cfg.mode)||cfg.id==='gallery'){
+      if(['scrub','hold','rock','pull','catch'].includes(cfg.mode)||(cfg.id==='gallery'&&cfg.active!=='native')){
         // A complete local Blob also supports reliable seeks on static servers
         // that omit Range support or serve video with a generic MIME type.
         try{
@@ -274,5 +263,5 @@ window.BobFilms=(()=>{
       }
     };
   }
-  return {available,details,play,motion,format,warm,clearWarm,idFor:name=>settings[name]?.[0]};
+  return {available,details,play,motion,format,idFor:name=>settings[name]?.[0]};
 })();

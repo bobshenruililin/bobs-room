@@ -1,5 +1,10 @@
 {
+  "redirects": [
+    { "source": "/original", "destination": "/original.html", "permanent": true }
+  ],
   "rewrites": [
+    { "source": "/", "destination": "/v2/index.html" },
+    { "source": "/index.html", "destination": "/v2/index.html" },
     { "source": "/docs/redesign/ideation/round3/rooms.html", "destination": "/v2/index.html" }
   ]
 }

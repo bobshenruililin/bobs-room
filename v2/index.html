@@ -1,11 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bob’s Room</title>
+<title>Bob’s Room · Shen Ruililin</title>
+<meta name="description" content="Meet Bob on the roof. Downstairs, twelve paper rooms open onto his games, research, photographs and poems.">
+<meta property="og:title" content="Bob’s Room · Shen Ruililin">
+<meta property="og:description" content="A building full of short films and things I’ve made. Come in through any room.">
+<meta property="og:image" content="https://bobs-room.vercel.app/docs/redesign/ideation/round6/building.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/art/bob-emblem.png">
 <base href="/docs/redesign/ideation/round3/">
 <script>
   // Preserve a repository prefix on project Pages as well as the full historical prototype URL.
   const entry=location.pathname.match(/^(.*)\/(?:v2(?:\/index\.html|\/)?|docs\/redesign\/ideation\/round3\/rooms\.html)$/);
   if(entry?.[1])document.querySelector('base').href=entry[1]+'/docs/redesign/ideation/round3/';
+  if(location.hash==='#room-index')location.replace(new URL('../../../../original.html'+location.search+location.hash,document.baseURI));
   const phoneGrid=matchMedia('(max-width:600px) and (orientation:portrait)');
   const lightGrid=matchMedia('(max-resolution:1.49dppx)');
   const phoneRoof=()=>lightGrid.matches?'grid/roof-phone.webp':'grid/roof-native.webp';
@@ -40,11 +47,13 @@ body.fit{overflow:hidden}
 .roof{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#2747b8 no-repeat}
 .building-title{position:absolute;z-index:3;pointer-events:none}
 .building-title h1{font:400 var(--title-size)/.88 'Abril Fatface',Georgia,serif}
-.building-title p{margin-top:.48em;font:600 clamp(10px,1vw,14px)/1.12 Inter,sans-serif}
 .side .building-title{left:12%;right:5%;bottom:9%}
 .roof:before{content:'';position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(90deg,#121a3f63,transparent);pointer-events:none}
-.roof .building-title{left:3vw;top:50%;transform:translateY(-50%);color:#fff6dd;text-shadow:0 1px 3px #251924,1px 1px 2px #251924}
+.roof-caption{position:absolute;z-index:4;inset:0 auto 0 3vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(8px,1.8vh,16px);pointer-events:none}
+.roof .building-title{position:static;color:#fff6dd;text-shadow:0 1px 3px #251924,1px 1px 2px #251924}
 .roof-invite{position:absolute;bottom:8px;right:10px;z-index:3;pointer-events:none;background:#fff1cf;color:#261e19;padding:.35em .62em;box-shadow:2px 2px 0 #382e277a;font:700 clamp(11px,1.05vw,15px)/1.2 Inter,sans-serif;transform:rotate(-2deg)}
+.roof-caption .roof-invite{position:static}
+.roof:focus-visible{outline:3px solid #fff3c4;outline-offset:-4px;z-index:4}
 .roof-invite [aria-hidden]{margin-left:.25em}
 .roof-link-detail{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .filler{background:var(--paper);display:grid;place-items:center}
@@ -89,7 +98,26 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 #fpaper.has-plate::before{content:"";position:absolute;inset:-22px;background:inherit;filter:blur(18px) brightness(.64)}
 #fcapture{position:absolute;z-index:4;transform:translate(-50%,-50%);width:clamp(74px,12vw,160px);height:clamp(65px,12vh,115px);border:1px dashed #f7edd0;border-radius:50%;background:transparent;box-shadow:0 0 0 1px #392d24a8;cursor:grab}
 #fcapture:hover,#fcapture:focus-visible{border:2px solid #fff8d5;box-shadow:0 0 0 2px #50442a}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.roof .hero{transition:transform .2s ease}.roof:hover .hero,.roof:focus-visible .hero{transform:rotate(-4deg)}}
+.roof .hero{transform-origin:70% 49%;touch-action:none;cursor:grab}
+.roof .hero:active{cursor:grabbing}
+.roof .runner{transform-origin:18% 98%;pointer-events:none}
+@keyframes roof-swing{
+  0%,100%{transform:rotate(0deg)} 20%{transform:rotate(4deg)}
+  48%{transform:rotate(-16deg)} 72%{transform:rotate(6deg)} 88%{transform:rotate(-2deg)}
+}
+@keyframes roof-bound{
+  0%,100%{transform:none} 16%{transform:scale(1.03,.94) rotate(5deg)}
+  42%{transform:translate(12%,-18%) rotate(8deg)} 65%{transform:translate(24%,0) scale(1.05,.93)}
+  82%{transform:translate(12%,-6%) rotate(-3deg)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .roof:hover .hero{animation:roof-swing 980ms ease-in-out}
+  .roof:hover .runner{animation:roof-bound 860ms 70ms ease-in-out}
+}
+@media(prefers-reduced-motion:no-preference){
+  .roof:focus-visible .hero{animation:roof-swing 980ms ease-in-out}
+  .roof:focus-visible .runner{animation:roof-bound 860ms 70ms ease-in-out}
+}
 #flens{position:absolute;z-index:4;width:clamp(108px,17vmin,220px);aspect-ratio:1;border:2px solid #f6ead0;border-radius:50%;box-shadow:0 3px 14px #20191282;pointer-events:none}
 #namecard{position:absolute;left:5%;bottom:24%;padding:9px 13px;color:#302515;background:#efdbb0;font:700 clamp(16px,2.3vw,38px)/1.25 Inter,sans-serif;transform:rotate(-3deg);z-index:4}
 .clean #full .film-controls,.clean #full .bar,.clean #full .say,.clean #hello{display:none!important}
@@ -129,6 +157,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </div>
 <script src="../../../../v2/work/destinations.js"></script>
 <script src="room-films.js"></script>
+<script src="../../../../v2/room-hovers.js"></script>
 <script>
 const WORLD='world-building.webp';
 // Rooms decomposed from the building (production: each room is generated as its own image with bleed)
@@ -152,7 +181,7 @@ const GAP=6;
 // Twelve rooms always on one screen: try every split of 12 and flex the roof height and an optional side margin
 function layout(W,H){
  const N=R.length, portrait=W/H<0.9;
- const roofMin=H*(portrait?0.1:0.12), roofMax=H*0.3;
+ const roofMin=H*(W/H>2.1?.32:.255), roofMax=H*(W/H>2.1?.37:.32);
  let best=null;
  for(const c of [2,3,4,6]){const r=N/c;
   for(const side of (portrait?[false]:[false,true])){
@@ -188,48 +217,42 @@ function figure(parent,c,geo,cw,ch){const img=document.createElement('img');img.
  img.src=gridFigureSource(c.id,fh);
  const top=Math.min(ch-fh,Math.max(ch*.06,(geo.h-12)*geo.k-geo.oy-fh));
  img.style.cssText=`width:${fw}px;left:${Math.max(0,Math.min(cw-fw,c.cx*geo.k-fw/2-geo.ox))}px;top:${top}px`+(c.flip?';transform:scaleX(-1)':'');parent.append(img);return img}
-function buildRoof(roof,BW,RH){
- const geo=cover(roof,ROOF.r,BW,RH,{cx:560});            // whole roof image, cover crop, floor kept
- const [x0,y0]=ROOF.r, S=(wx,wy)=>[(wx-x0)*geo.k-geo.ox,(wy-y0)*geo.k-geo.oy];
- const add=(id,a,h,ax,ay,rot)=>{const im=document.createElement('img');im.className='fig';im.alt='';im.src=gridFigureSource(id,h);im.draggable=false;
-  const w=h*a;im.dataset.w=w;im.dataset.h=h;im.dataset.angle=rot||0;im.style.cssText=`width:${w}px;left:${ax-w/2}px;top:${ay-h}px`+(rot?`;transform:rotate(${rot}deg)`:'');roof.append(im);return im};
- const [dx,dy]=S(706,246), [tx,ty]=S(330,124);
- const hero=add('p40b',.566,Math.min(RH*0.78,RH-8),dx,dy);hero.classList.add('hero');
- const leap=add('p19',.504,RH*0.42,tx+RH*0.12,ty+RH*0.05,-6);
+function buildRoof(roof,width,height){
+ // Stage the seat on a painted ladder rung. Limit stretching on wide skylines
+ // and preserve the dome on narrow crops. All positions are local to this roof.
+ const artWidth=920,artHeight=228,ladderX=665;
+ const sx=Math.max(width/artWidth,height/artHeight*.63);
+ const sy=Math.max(height/artHeight,sx/1.4);
+ const xOffset=Math.max(0,Math.min(sx*artWidth-width,ladderX*sx-width*.79));
+ const heroHeight=Math.min(height*.91,width*.275/.566);
+ const seatY=height*.98-heroHeight*.51;
+ const maxCrop=Math.max(0,artHeight*sy-height);
+ const rungs=[102,127,151,177];
+ const nearestRung=rungs.reduce((best,y)=>Math.abs(y*sy-maxCrop*.65-seatY)<Math.abs(best*sy-maxCrop*.65-seatY)?y:best);
+ const yOffset=Math.max(0,Math.min(maxCrop,nearestRung*sy-seatY));
+ roof.style.backgroundImage=`url(${phoneRoof()})`;
+ roof.style.backgroundSize=`${artWidth*sx}px ${artHeight*sy}px`;
+ roof.style.backgroundPosition=`${-xOffset}px ${-yOffset}px`;
+ const actor=(id,name,h,aspect,left,top)=>{
+  const img=document.createElement('img');img.className='fig '+name;img.alt='';img.draggable=false;
+  img.src=gridFigureSource(id,h);img.style.cssText=`width:${h*aspect}px;left:${left}px;top:${top}px`;
+  roof.append(img);return img;
+ };
+ const heroWidth=heroHeight*.566;
+ const heroLeft=ladderX*sx-xOffset-heroWidth*.70;
+ const heroTop=Math.min(height-heroHeight-2,Math.max(2,nearestRung*sy-yOffset-heroHeight*.49));
+ const hero=actor('p40b','hero',heroHeight,.566,heroLeft,heroTop);
+ // The runner pushes off with his extended left shoe on the foreground deck.
+ const runHeight=Math.min(height*.745,width*.22/.504),runWidth=runHeight*.504;
+ const shoeX=Math.min(width*.445,heroLeft-runWidth*.85-height*.055);
+ actor('p19','runner',runHeight,.504,shoeX-runWidth*.18,height*.98-runHeight);
  enableDrag(hero);
 }
-// Use the rotated image bounds so the leaping figure clears both the title and the roof edge.
-function resolve(roof,figures){
- const bounds=roof.getBoundingClientRect();
- const blocked=[roof.querySelector('.building-title'),roof.querySelector('.roof-invite'),document.getElementById('hello')].filter(Boolean).map(el=>{
-   const r=el.getBoundingClientRect();
-   return {left:r.left-bounds.left,right:r.right-bounds.left,top:r.top-bounds.top,bottom:r.bottom-bounds.top};
- });
- for(const figure of figures){
-   let w=Number(figure.dataset.w),h=Number(figure.dataset.h);
-   const originX=parseFloat(figure.style.left)+w/2,foot=parseFloat(figure.style.top)+h;
-   const angle=Number(figure.dataset.angle)*Math.PI/180;
-   for(let attempt=0;attempt<18;attempt++,w*=.85,h*=.85){
-     const boxW=Math.abs(Math.cos(angle))*w+Math.abs(Math.sin(angle))*h;
-     const boxH=Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h;
-     const headroom=bounds.height*.06+1;
-     if(boxH+headroom>bounds.height)continue;
-     const top=Math.max(headroom,Math.min(bounds.height-boxH,foot-h/2-boxH/2));
-     const left=Math.max(2,Math.min(bounds.width-boxW-2,originX-boxW/2));
-     const positions=[left,...blocked.map(b=>b.right+6).filter(x=>x>=left).sort((a,b)=>a-b),
-       ...blocked.map(b=>b.left-boxW-6).filter(x=>x<=left).sort((a,b)=>b-a)];
-     const x=positions.find(x=>x>=1&&x+boxW<bounds.width&&blocked.every(b=>
-       x+boxW<=b.left-2||x>=b.right+2||top+boxH<=b.top-2||top>=b.bottom+2));
-     if(x===undefined)continue;
-     figure.style.width=w+'px';figure.style.left=(x+(boxW-w)/2)+'px';figure.style.top=(top+(boxH-h)/2)+'px';
-     blocked.push({left:x,right:x+boxW,top,bottom:top+boxH});break;
-   }
- }
-}
 function buildingTitle(size){
- return `<div class="building-title" style="--title-size:${size}px"><h1>Bob’s<br>Room</h1><p>Choose a room</p></div>`;
+ return `<div class="building-title" style="--title-size:${size}px"><h1>Bob’s<br>Room</h1></div>`;
 }
-function render(settle=false){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
+function render(settle=false){
+ BobHovers.stop();const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
  if(!L)return;
  document.body.classList.add('fit');b.style.height=H+'px';
  // optional side margin: paper, title in black
@@ -241,9 +264,8 @@ function render(settle=false){const W=innerWidth,H=innerHeight,L=layout(W,H),b=d
  roof.style.cursor='pointer';roof.tabIndex=0;roof.dataset.room='Roof';roof.setAttribute('role','button');
  roof.onclick=()=>open(roofRoom);
  roof.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();roof.click()}};
- if(!L.side)roof.insertAdjacentHTML('beforeend',buildingTitle(Math.min(L.roofH*.32,104)));
- roof.insertAdjacentHTML('beforeend','<span class="roof-invite">Swing in<span aria-hidden="true">↗</span><span class="roof-link-detail"> to meet Bob on the roof</span></span>');
- resolve(roof,[...roof.querySelectorAll('img.fig')]);
+ const invite='<span class="roof-invite">Swing in<span aria-hidden="true">↗</span><span class="roof-link-detail"> to meet Bob on the roof</span></span>';
+ roof.insertAdjacentHTML('beforeend',L.side?invite:`<div class="roof-caption">${buildingTitle(Math.min(L.roofH*.29,BW*.109,104))}${invite}</div>`);
  R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
   const x=X0+GAP+col*(L.cw+GAP),y=L.roofH+GAP+row*(L.ch+GAP);
   const btn=document.createElement('button');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;
@@ -253,9 +275,9 @@ function render(settle=false){const W=innerWidth,H=innerHeight,L=layout(W,H),b=d
     btn.style.setProperty('--drop-delay',((L.r-row-1)*23+col*14)+'ms');
   }
   if(room.n==='Gallery'){
-    // The robed statue and Bob's outlined silhouette share this camera setup.
-    art.style.backgroundImage='url(grid/gallery.webp)';
-    art.style.backgroundSize=L.cw/L.ch>1.77?'auto 100%':'cover';
+    // Both puppets are photographed in the same miniature set.
+    art.style.backgroundImage='url(../round6/gallery/tile.webp)';
+    art.style.backgroundSize='cover';
     art.style.backgroundPosition='center';art.style.backgroundRepeat='no-repeat';art.style.backgroundColor='#b77a42';
   }else{
     const geo=cover(art,room.r,L.cw,L.ch,room.c);
@@ -265,11 +287,11 @@ function render(settle=false){const W=innerWidth,H=innerHeight,L=layout(W,H),b=d
   btn.insertAdjacentHTML('beforeend',`<span class="nm">${room.to}</span>`);btn.onclick=()=>open(room);});
  window.__L=L;
 }
-const roofRoom={n:'Roof',to:'About Bob',r:ROOF.r,c:ROOF.cast[0],say:'hi, I’m Bob.',cr:'Global health at HKU · I build sites, games and tools for people',ph:['40','46','74']};
+const roofRoom={n:'Roof',to:'About Bob',r:ROOF.r,c:ROOF.cast[0],say:'hi, I’m Bob.',cr:'Global health at HKU · I build sites, games and tools for people',ph:['40','19','46','74']};
 let film=null,revealAnimation=null,generation=0,active=null,currentTake='a',entrance=null;
 const $=id=>document.getElementById(id);
 const slug=room=>BobFilms.idFor(room.n);
-const defaultTake=room=>room?.n==='Gallery'?'b':'a';
+const defaultTake=room=>room?.n==='Gallery'?'native':'a';
 const requestedRoom=value=>[roofRoom,...R].find(room=>slug(room)===value||room.n.toLowerCase().replace(/ /g,'-')===value)||(/^\d+$/.test(value||'')?R[Number(value)]:null);
 const hasDestinations=!!window.BobDestinations;
 const screeningQuery=new URLSearchParams(location.search);
@@ -281,6 +303,7 @@ const photoTitles={
   "09": "City Literary Awards 2026 ceremony",
   "15": "Using a map as a sunshade",
   "17": "Gesturing across the teal counter",
+  "19": "Mid-stride above the tiled roof",
   "21": "10K finisher with the heart sign",
   "26": "Presenting the animals in the fridge",
   "33": "Finisher medal and HKU Med shin",
@@ -333,7 +356,7 @@ function drawPaper(room){
   plate.hidden=!containPlate;paper.classList.toggle('has-plate',containPlate);
   const plateOnly=room.n==='Gallery'||(room.n==='Darkroom'&&BobFilms.format()==='phone');
   if(plateOnly){
-    const plateURL=room.n==='Gallery'?'gallery/'+BobFilms.format()+'.webp':'../round4/films/'+slug(room)+'/'+BobFilms.format()+'-start.jpg';
+    const plateURL=room.n==='Gallery'?'../round6/gallery/'+BobFilms.format()+'.jpg':'../round4/films/'+slug(room)+'/'+BobFilms.format()+'-start.jpg';
     if(containPlate)plate.src=plateURL;
     paper.style.backgroundImage=room.n==='Gallery'?'none':'url('+plateURL+')';
     if(room.n==='Gallery')paper.style.backgroundColor='#2e201a';
@@ -346,7 +369,7 @@ function drawPaper(room){
 }
 function setURL(room,method='replaceState'){
   const url=new URL(location.href);
-  for(const key of ['open','room','take','stay','clean'])url.searchParams.delete(key);
+  for(const key of ['open','room','take','stay','clean','print'])url.searchParams.delete(key);
   if(room){url.searchParams.set('room',slug(room));if(reviewing||currentTake!==defaultTake(room))url.searchParams.set('take',currentTake);}
   const openedFromBuilding=!!room&&(method==='pushState'||history.state?.openedFromBuilding===true);
   history[method]({openedFromBuilding},'',url);
@@ -367,12 +390,21 @@ function preparePhoto(room,index){
     if(ticket!==photoTicket||active!==room)return;
     $('fphoto').replaceWith(img);
     const link=$('photo-detail');
+    if(room.n==='Gallery'){
+      const printNames={'03':'open-palms','64':'the-offering','69':'a-hand-for-the-angel','65':'ready-for-the-catch'};
+      const next=new URL(BobDestinations.destinationFor('Gallery'));
+      if(id!=='03')next.searchParams.set('photo',printNames[id]);
+      $('fgo').href=next.href;
+    }
     link.href=id==='34'?'frames/detail/34.jpg':path;
     link.setAttribute('aria-label','Open full-size photograph in a new tab: '+img.alt);
     link.title='Open full-size photograph';
     $('photo-title').textContent=img.alt;
     $('photo-count').textContent=(index+1)+' / '+room.ph.length;
     $('fp').hidden=false;
+    if($('full').classList.contains('revealed')){
+      history.replaceState({...history.state,print:id},'');
+    }
   }).catch(()=>{if(ticket===photoTicket)$('fp').hidden=true;});
   return photoReady;
 }
@@ -389,6 +421,7 @@ async function showProof(room,stay){
   const full=$('full'),paper=$('fpaper'),proof=$('proof');
   full.classList.remove('projecting');full.classList.add('revealed');
   proof.inert=false;
+  if(stay!=='mid')history.replaceState({...history.state,roomView:'photo',print:room.ph[photoIndex]},'');
   $('fs').style.opacity=0;$('namecard').hidden=true;$('fsnd').hidden=true;
   const bridge=window.BobDestinations?.rooms?.[room.n]?.bridge;
   $('fbridge').textContent=bridge||'';$('fbridge').hidden=!bridge;
@@ -404,7 +437,7 @@ async function showProof(room,stay){
 async function open(room,stay,fromURL=false,resume=null){
   if(!room)return;
   const previous=active;
-  BobFilms.clearWarm();disposeFilm();
+  BobHovers.stop();disposeFilm();
   const version=generation;
   active=room;
   if(!fromURL&&!stay&&previous!==room)currentTake=defaultTake(room);
@@ -417,7 +450,13 @@ async function open(room,stay,fromURL=false,resume=null){
   if(!previous&&!fromURL&&!stay&&!BobFilms.motion.matches){
     entrance=F.animate([{opacity:.6},{opacity:1}],{duration:140,easing:'ease-out'});
   }
-  drawPaper(room);
+  if(stay==='paper' || stay==='mid'){
+    drawPaper(room);
+  }else{
+    P.classList.remove('has-plate','grounded-portrait');
+    P.style.background='var(--cinema)';
+    $('fplate').hidden=true;$('ff').hidden=true;$('fs').style.opacity=0;
+  }
   $('ft').textContent=room.to;$('fc').textContent=room.cr;
   const a=$('fgo');a.hidden=!hasDestinations;
   $('fbridge').hidden=true;
@@ -429,24 +468,23 @@ async function open(room,stay,fromURL=false,resume=null){
     $('fc').textContent=proof?.credit||room.cr;
   }
   $('fd').hidden=room.ph.length<2;
-  preparePhoto(room,0);
+  const savedPrint=stay==='photo' && (new URLSearchParams(location.search).get('print')||history.state?.print);
+  preparePhoto(room,Math.max(0,room.ph.indexOf(savedPrint)));
   take.hidden=true;$('freplay').hidden=true;
-  if(previous!==room&&!stay)$('fx').focus({preventScroll:true});
+  if(previous!==room)$('fx').focus({preventScroll:true});
   if(stay==='paper')return;
-  if(stay){showProof(room,stay);return;}
+  if(stay){
+    $('freplay').hidden=BobFilms.motion.matches;
+    showProof(room,stay);return;
+  }
   const assets=await BobFilms.available;
   if(generation!==version)return;
   const info=BobFilms.details(room.n,assets,currentTake);
-  if(BobFilms.motion.matches){
-    if(info&&room.n!=='Gallery'&&!(room.n==='Darkroom'&&BobFilms.format()==='phone')){
-      P.style.backgroundImage='url('+info.poster+')';P.style.backgroundSize='contain';P.style.backgroundRepeat='no-repeat';P.style.backgroundPosition='center';$('ff').hidden=true;
-    }
-    showProof(room);return;
-  }
+  if(BobFilms.motion.matches){showProof(room,'photo');return;}
   if(!info){showProof(room);return;}
   currentTake=info.active;
   if(info.choices.length>1){
-    take.replaceChildren(...info.choices.map(value=>new Option('Take '+value.toUpperCase(),value)));
+    take.replaceChildren(...info.choices.map(value=>new Option(value==='native'?'Paper cast':'Take '+value.toUpperCase(),value)));
     take.value=currentTake;take.hidden=!reviewing;
   }
   $('fs').style.opacity=0;
@@ -462,7 +500,10 @@ function closeRoom(changeURL=true){
 }
 $('fx').onclick=()=>{if(history.state?.openedFromBuilding)history.back();else closeRoom();};
 $('ftake').onchange=e=>{currentTake=e.target.value;setURL(active);open(active,null,true);};
-$('freplay').onclick=()=>open(active,null,true);
+$('freplay').onclick=()=>{
+  setURL(active);
+  open(active,null,true);
+};
 $('fv').ontimeupdate=e=>{
   const v=e.target;
   $('namecard').hidden=active!==roofRoom||!v.duration||v.currentTime/v.duration<.80;
@@ -470,10 +511,10 @@ $('fv').ontimeupdate=e=>{
 function readLocation(){
   const q=new URLSearchParams(location.search);
   const room=requestedRoom(q.get('room')||q.get('open'));
-  currentTake=['a','b'].includes(q.get('take'))?q.get('take'):defaultTake(room);
+  currentTake=(room?.n==='Gallery'?['native','a','b']:['a','b']).includes(q.get('take'))?q.get('take'):defaultTake(room);
   if(q.get('clean'))document.body.classList.add('clean');
   else document.body.classList.remove('clean');
-  if(room)open(room,q.get('stay'),true);
+  if(room)open(room,q.get('stay')||history.state?.roomView,true);
   else closeRoom(false);
 }
 function settleOnArrival(){
@@ -490,17 +531,7 @@ function settleOnArrival(){
 }
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)$('fx').click();});
 window.addEventListener('popstate',readLocation);
-function warmRoom(e){
-  const cell=e.target.closest('[data-room]');
-  if(cell&&!active)BobFilms.warm(cell.dataset.room);
-}
-$('b').addEventListener('pointerover',e=>{if(e.pointerType!=='touch')warmRoom(e);});
-$('b').addEventListener('focusin',warmRoom);
-$('b').addEventListener('pointerleave',BobFilms.clearWarm);
-render(settleOnArrival());document.fonts.ready.then(()=>{
-  const roof=document.querySelector('.roof');
-  if(roof)resolve(roof,[...roof.querySelectorAll('.fig')]);
-});
+render(settleOnArrival());
 let viewportShape=BobFilms.format();
 window.addEventListener('resize',()=>{
   const shape=BobFilms.format(),rotated=shape!==viewportShape;
@@ -511,7 +542,7 @@ window.addEventListener('resize',()=>{
     const video=$('fv');
     const resume=Number.isFinite(video.duration)?{fraction:video.currentTime/video.duration,playing:!video.paused}:null;
     open(active,null,true,resume);
-  }else if($('fpaper').style.visibility!=='hidden'){
+  }else if(new URLSearchParams(location.search).get('stay')==='paper'){
     const opacity=$('fs').style.opacity;
     drawPaper(active);
     $('fs').style.opacity=opacity;

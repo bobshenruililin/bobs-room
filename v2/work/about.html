@@ -1,35 +1,22 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f2e8">
-  <title>Meet Bob · Bob’s Room</title>
-  <link rel="stylesheet" href="work.css">
-  <link rel="stylesheet" href="contact.css">
-  <script defer src="contact.js"></script>
-</head>
-<body>
-  <header class="topline">
-    <a href="../?room=roof"><span aria-hidden="true">←</span> Back to the roof</a>
-    <a data-contact href="mailto:bobshenruililin@gmail.com">Say hello</a>
-  </header>
-  <main class="about">
-    <article class="about-text">
-      <p class="kicker">Shen Ruililin</p>
-      <h1>Hi, I’m <em>Bob.</em></h1>
-      <p class="lead">I study Global Health and Development at the University of Hong Kong. Shanghai, Singapore and Hong Kong have all been home.</p>
-      <p>I’ve interviewed families in Gansu about their water supply and studied what happens to hospital admissions when Hong Kong gets hotter. Sometimes the thing I’m trying to understand comes out as a poem. <i>Temple of Cement</i> took me to the City Literary Awards in 2026.</p>
-      <p>The photographs in this building are mine to remember. At museums, I seem to have a habit of joining in.</p>
-      <nav class="text-links" aria-label="More about Bob">
-        <a href="gallery.html">See the museum photographs <span aria-hidden="true">↗</span></a>
-        <a href="../../assets/Shen-Ruililin-CV.pdf">Read my CV (PDF) <span aria-hidden="true">↗</span></a>
-      </nav>
-    </article>
-    <figure class="portrait">
-      <img class="author-photo" src="../../docs/redesign/ideation/round3/frames/40.jpg" width="768" height="1024" alt="Bob reaches down through the blue rings of a climbing frame.">
-      <figcaption>From the roof</figcaption>
-    </figure>
-  </main>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f2e8">
+<title>Meet Bob · Bob’s Room</title>
+<link rel="stylesheet" href="work.css"><link rel="stylesheet" href="prints.css"><link rel="stylesheet" href="contact.css">
+<script defer src="contact.js"></script><script type="module" src="about.mjs"></script>
+</head><body>
+<header class="topline"><a href="../?room=roof&amp;stay=photo">← Back to the roof</a><a data-contact href="mailto:bobshenruililin@gmail.com">Say hello</a></header>
+<main class="profile-spread">
+  <article class="about-text">
+    <p class="kicker">Shen Ruililin</p><h1>Hi, I’m <em>Bob.</em></h1>
+    <p class="lead">I study Global Health and Development at the University of Hong Kong. Shanghai, Singapore and Hong Kong have all been home.</p>
+    <p>I’ve interviewed families in Gansu about their water supply and studied how Hong Kong’s weather relates to hospital admissions. Sometimes a question becomes a poem.</p>
+    <nav class="profile-links" aria-label="More about Bob"><a href="gallery.html">My museum photographs ↗</a><a href="../../assets/Shen-Ruililin-CV.pdf">My CV (PDF) ↗</a></nav>
+  </article>
+  <section class="album" aria-label="Bob’s photo album">
+    <figure id="roof"><img src="../../docs/redesign/ideation/round3/frames/40.jpg" width="768" height="1024" alt="Bob reaches through a blue climbing frame towards the camera."><figcaption><strong>From the roof</strong>There’s room for one more up here.</figcaption></figure>
+    <figure id="research"><img src="../../docs/redesign/ideation/round3/frames/52.jpg" width="1368" height="1824" alt="Bob stands by his Laidlaw research poster in a patch of sunlight."><figcaption><strong>At the poster</strong>Eleven years of weather and hospital data. This is the question I took to HKU’s School of Public Health. <a href="https://github.com/bobshenruililin/Laidlaw-Heat-Project#what-this-project-is-now">Read the study design ↗</a></figcaption></figure>
+    <figure id="poem"><img src="../../docs/redesign/ideation/round3/frames/09.jpg" width="768" height="1024" alt="Bob holds his award in front of the City Literary Awards 2026 sign."><figcaption><strong>At the awards</strong><i>Temple of Cement</i> won a New Poetry Recommended Award at the 2026 City Literary Awards. <a href="mailto:bobshenruililin@gmail.com?subject=Temple%20of%20Cement">Ask me about the poem ↗</a></figcaption></figure>
+    <nav class="album-tabs" aria-label="Choose a print" hidden></nav>
+  </section>
+</main></body></html>

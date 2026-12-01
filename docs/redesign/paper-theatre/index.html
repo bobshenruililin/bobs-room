@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9deca">
+  <title>The drawer theatre · Bob’s Room</title>
+  <link rel="stylesheet" href="theatre.css">
+</head>
+<body>
+  <main class="lobby" id="cabinet">
+    <header class="lobby-head">
+      <a class="wordmark" href="https://bobshen.dev/">Bob’s Room</a>
+      <a class="notes" href="https://github.com/bobshenruililin/bobs-room/blob/redesign/v2/docs/redesign/paper-theatre/PROMPT.md">Director’s brief ↗</a>
+    </header>
+    <div class="lobby-body">
+      <section class="invitation" aria-labelledby="show-title">
+        <h1 id="show-title">The drawer<br><em>theatre.</em></h1>
+        <p>Pick a painted drawer. There’s a little play inside, a photograph that started it, and a piece of my work.</p>
+        <button class="ticket" id="audition">Pull the CV drawer <span aria-hidden="true">↗</span></button>
+        <p class="credit-line">Now playing <i>The reading lamp interviews Bob</i></p>
+      </section>
+      <section class="cabinet-area" aria-label="Room cabinet">
+        <div class="mode-bar" role="group" aria-label="Cabinet mode">
+          <button id="browse" aria-pressed="true">Explore</button>
+          <button id="slide" aria-pressed="false">Slide puzzle</button>
+        </div>
+        <button type="button" class="roof" id="roof"><span>Meet Bob</span><b aria-hidden="true">↗</b></button>
+        <div class="board-frame"><div id="board" aria-label="Twelve drawers"></div><span class="exit" hidden>exit</span></div>
+        <section class="puzzle" id="puzzle" aria-label="Puzzle controls" hidden>
+          <p id="puzzle-tip">Slide the big CV drawer to the bottom centre. Drag one square, or pick a piece and use the arrows.</p>
+          <div class="puzzle-tools">
+            <div class="arrows" aria-label="Move the selected piece"><button data-dx="-1" data-dy="0" aria-label="Move left">←</button><button data-dx="0" data-dy="-1" aria-label="Move up">↑</button><button data-dx="0" data-dy="1" aria-label="Move down">↓</button><button data-dx="1" data-dy="0" aria-label="Move right">→</button></div>
+            <button id="undo" disabled>Undo</button><button id="reset" disabled>Reset</button>
+          </div>
+          <p id="moves" role="status"></p>
+        </section>
+      </section>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="room-heading">
+    <div class="playbill">
+      <div class="playbill-bar">
+        <button id="shut" type="button">← Cabinet</button>
+        <div data-music-for="room" hidden><button data-sound type="button" aria-pressed="true">Sound on</button><button data-replay-music type="button" aria-label="Replay music">↻</button></div>
+      </div>
+      <div class="spread">
+        <section class="show" aria-label="Paper theatre and source portrait">
+          <div class="stage-space" id="stage-space">
+            <button type="button" class="stage" id="stage" aria-label="Turn the stage over to see the paper portrait">
+              <span class="wall rear"><i></i><i></i></span>
+              <span class="inside-wall west"></span><span class="inside-wall east"></span>
+              <span class="floorboards"></span><span class="lamp-light"></span>
+              <span class="scene-print" hidden></span>
+              <span class="cast-member"><img id="actor" alt=""></span>
+              <span class="reading-lamp"><i class="foot"></i><i class="arm"></i><i class="shade"></i></span>
+              <span class="desk"><i></i></span>
+              <span class="slip"><small>A writing sample</small><i>Temple of Cement</i></span>
+              <span class="line">Brought any writing?</span>
+              <span class="curtain left"></span><span class="curtain right"></span>
+              <span class="stage-head"></span>
+              <span class="apron"><span id="apron-title">The reading lamp</span><i class="pull" aria-hidden="true"></i></span>
+            </button>
+            <div id="portrait" class="portrait" hidden>
+              <button type="button" class="print" id="compare" aria-pressed="false" aria-label="Show the original photograph">
+                <span class="paper-portrait"><img id="cutout" alt=""></span>
+                <img class="photo" id="photo" alt="">
+              </button>
+              <span class="print-label" id="print-label" aria-hidden="true">Paper portrait</span>
+            </div>
+          </div>
+          <div class="stage-actions"><button id="turn" type="button">Turn over for the portrait ↻</button><button id="photo-switch" type="button" hidden>Show photograph</button></div>
+          <span class="sr" id="portrait-status" role="status"></span>
+        </section>
+        <article class="story">
+          <p id="work-type" class="work-type"></p>
+          <h2 id="room-heading"></h2>
+          <p id="room-copy"></p>
+          <p class="byline" id="room-credit"></p>
+          <a class="ticket" id="project"></a>
+        </article>
+      </div>
+    </div>
+  </dialog>
+  <noscript><p>The cabinet uses JavaScript. <a href="https://bobshen.dev/assets/Shen-Ruililin-CV.pdf">Read Bob’s CV</a> or <a href="https://bobshen.dev/">visit his portfolio</a>.</p></noscript>
+  <audio id="room-waltz" preload="none"></audio>
+  <script src="../../../v2/work/destinations.js"></script>
+  <script src="../../../v2/scene-music.js"></script>
+  <script type="module" src="cabinet.mjs"></script>
+</body>
+</html>

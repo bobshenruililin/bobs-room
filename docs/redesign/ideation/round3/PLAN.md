@@ -1,5 +1,7 @@
 # Bob’s Room V2 · the build plan
 
+[Current picture and transition review for Opus](../round5/README.md)
+
 > **Motion direction after Bob’s lab review.** Opus directed the [thirteen room films](../round4/FILMS.md). The [screening notes](../round4/REVIEW.md) connect each cut to its work and record which takes Bob has approved.
 
 > **Also read [ASTRA-BRIEF.md](ASTRA-BRIEF.md):** creative interactive transitions per room, sizing rules, the demo lab workflow and the rules for adding or retiring projects.

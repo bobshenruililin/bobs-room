@@ -2,7 +2,7 @@
 window.BobFilms=(()=>{
   const base='../round4/';
   const settings={
-    Roof:['roof','play'], Gallery:['gallery','play','Tap for a slower second take'], Darkroom:['darkroom','rock','Rock left and right to develop'],
+    Roof:['roof','play'], Gallery:['gallery','play','Tap to replay in slow motion'], Darkroom:['darkroom','rock','Rock left and right to develop'],
     Kitchen:['kitchen','play'], Train:['train','scrub','Drag sideways to travel'], Stage:['stage','rhythm','Tap along to the music'],
     Gym:['gym','pull','Pull down on the chains'], Library:['library','hold','Hold to turn up the heat'],
     'Reading room':['reading','lens','Move to magnify the glow'], Balcony:['balcony','catch','Tap the map to catch it'],
@@ -40,7 +40,7 @@ window.BobFilms=(()=>{
     if(motion.matches||warmName===name||navigator.connection?.saveData)return;
     clearWarm();warmName=name;
     warmTimer=setTimeout(async()=>{
-      const info=details(name,await available,'a');
+      const info=details(name,await available,name==='Gallery'?'b':'a');
       if(!info||warmName!==name)return;
       warmer=document.createElement('video');warmer.muted=true;warmer.preload='metadata';warmer.src=info.src+'.'+codec(warmer);
     },160);
@@ -56,13 +56,14 @@ window.BobFilms=(()=>{
       lensPoint=null;lens.hidden=true;
       if(cfg.mode==='lens')cancelAnimationFrame(frame);
     }
-    // Sample the one decoding film, mapping the cover-cropped pixels back to its natural size.
+    // Map the visible film inside its letterbox to the original pixels.
     function paintLens(){
       if(!lensPoint||!video.videoWidth||finished)return;
-      const scale=Math.max(surface.clientWidth/video.videoWidth,surface.clientHeight/video.videoHeight);
+      const scale=Math.min(surface.clientWidth/video.videoWidth,surface.clientHeight/video.videoHeight);
       const x=(lensPoint.x+(video.videoWidth*scale-surface.clientWidth)/2)/scale;
       const y=(lensPoint.y+(video.videoHeight*scale-surface.clientHeight)/2)/scale;
       const side=lens.width/(1.85*scale);
+      if(x<0||y<0||x>video.videoWidth||y>video.videoHeight){hideLens();return;}
       lens.getContext('2d').drawImage(video,x-side/2,y-side/2,side,side,0,0,lens.width,lens.height);
       frame=requestAnimationFrame(paintLens);
     }
@@ -122,10 +123,6 @@ window.BobFilms=(()=>{
       surface.setPointerCapture(pointer);
       cancelAnimationFrame(frame);
       if(cfg.id==='gallery'){
-        const take=el('ftake');
-        if(cfg.active==='a'&&cfg.choices.includes('b')){
-          take.value='b';take.dispatchEvent(new Event('change'));return;
-        }
         video.currentTime=0;video.playbackRate=.8;start();
       }
       if(cfg.id==='kitchen'&&!video.muted){
@@ -216,7 +213,7 @@ window.BobFilms=(()=>{
       video.pause();video.currentTime=2.7;action.hidden=false;
       // Each shot follows a different gust. These points sit on the map in the frame at 2.7 s.
       const positions=cfg.shape==='phone'?{a:[.70,.18],b:[.80,.36]}:{a:[.775,.13],b:[.48,.15]};
-      const [x,y]=positions[cfg.active],scale=Math.max(surface.clientWidth/video.videoWidth,surface.clientHeight/video.videoHeight);
+      const [x,y]=positions[cfg.active],scale=Math.min(surface.clientWidth/video.videoWidth,surface.clientHeight/video.videoHeight);
       const onScreen=(fraction,natural,display)=>clamp(display/2+(fraction-.5)*natural*scale,display*.08,display*.92)+'px';
       capture.style.left=onScreen(x,video.videoWidth,surface.clientWidth);capture.style.top=onScreen(y,video.videoHeight,surface.clientHeight);
       capture.hidden=false;hintText('Catch the map');
@@ -227,7 +224,7 @@ window.BobFilms=(()=>{
     video.hidden=false;
     video.style.display='block';
     video.poster=cfg.poster;
-    video.playbackRate=cfg.id==='gallery'&&cfg.active==='b'?.8:1;
+    video.playbackRate=1;
     video.style.transform='';
     surface.style.cursor=cfg.mode==='play'?'default':'grab';
     sound.hidden=false;skip.hidden=false;action.hidden=false;

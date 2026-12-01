@@ -88,7 +88,7 @@ h1 em { font-weight: inherit; }
 .gallery-intro .lead { max-width: 25ch; }
 .photographs { background: #262723; padding: clamp(1rem, 2.5vw, 2rem); color: #faf5e9; }
 .photographs figure { padding-block: 1.2rem .5rem; }
-.photographs figure > img { display: block; object-fit: contain; width: 100%; height: min(47vh, 26rem); }
+.photographs figure > img { display: block; object-fit: contain; width: auto; max-width: 100%; height: auto; max-height: min(47vh, 26rem); margin-inline: auto; }
 .photographs figcaption { text-align: center; padding-top: 1.15rem; font: italic 450 clamp(1.24rem, 2vw, 1.6rem) Fraunces, Georgia, serif; }
 .print-controls {
   margin-top: 1rem;
@@ -121,6 +121,6 @@ h1 em { font-weight: inherit; }
   .gallery-intro .lead { max-width: 32ch; margin-top: .85rem; }
   .contact-sheet { grid-row: 3; margin: -.9rem 0 0; justify-self: center; }
   .photographs { padding: 1rem; }
-  .photographs figure > img { height: min(39svh, 24rem); }
+  .photographs figure > img { max-height: min(39svh, 24rem); }
   .portrait { width: min(75%, 18rem); }
 }

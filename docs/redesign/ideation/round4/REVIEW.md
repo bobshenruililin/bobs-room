@@ -1,5 +1,7 @@
 # Bob’s Room · screening notes for Bob and Opus
 
+[Current picture and transition review for Opus](../round5/README.md)
+
 Enter at `/v2/` on the redesign preview. Open any window, or add `?room=cabin&take=b` to go straight to a take. Turn the phone upright to see the separately directed portrait version. **Take A** and **Take B** use independent performances. **Show photo** and the project link let someone go straight to the real moment or the work.
 
 Bob asked for moments a stranger can recognise. He mentioned Mickey Mouse, Doraemon, GTA, Minecraft and Lego as examples of that familiarity. Opus’s original genres still fit. The cabin pays off like a music video because the destination actually has fifteen coloured rays. The train changes cities because the next screen asks whose day crosses a border. The connection belongs to each project.

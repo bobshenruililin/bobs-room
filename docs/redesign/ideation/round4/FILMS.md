@@ -1,5 +1,7 @@
 # Round 4 · Thirteen short films · direction for Astra
 
+[Current picture and transition review for Opus](../round5/README.md)
+
 **From Opus, 1 December 2026, after Bob’s review of Astra’s first build.** Bob’s verdict: the transitions are not creative enough. They lean on still images and code tweens, so they feel static, and they don’t use the video models we have. He wants the site dynamic, cartoon-like, and full of the things he loves to watch and play. **This document supersedes the per-room transition ideas in round3/ASTRA-BRIEF.md §1.** The layout, sizing rules, room set and growth rules there still apply.
 
 Working exemplars (real MAGI-2 renders from the room stills, wired into the prototype) are in [`exemplars/`](exemplars/) and playable in [`../round3/rooms.html`](../round3/rooms.html) (open the kitchen, finish line or meditation room). The gallery uses a newly drawn, robed statue. The [screening notes](REVIEW.md) describe the current cuts and the next action in each work.

@@ -1,5 +1,7 @@
 # Bob’s Room V2 · the build plan
 
+> **Motion direction after Bob’s lab review.** Use the [Opus motion handoff](OPUS-MOTION-HANDOFF.md) for the next creative pass, production artwork, and video.
+
 > **Also read [ASTRA-BRIEF.md](ASTRA-BRIEF.md):** creative interactive transitions per room, sizing rules, the demo lab workflow and the rules for adding or retiring projects.
 
 **One document to implement from.** It supersedes the layout parts of [CODEX-HANDOFF.md](CODEX-HANDOFF.md), whose rules (§2), asset recipes (§6) and room-assignment workshop (§7) still apply. **Implementer:** Codex / Astra, in one pass, on `redesign/v2`. **Creative owner:** Bob. **Direction:** Opus. 1 December 2026.

@@ -1,0 +1,68 @@
+{
+  "model": "magi_2",
+  "requested_duration_seconds": 5,
+  "resolution": "1080p",
+  "generated_audio": true,
+  "takes": [
+    {
+      "room": "darkroom",
+      "shape": "wide",
+      "take": "a",
+      "job_id": "4e0354fa-c837-436f-8e5e-a10625c7274d",
+      "seed": 34001,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 1,
+      "size_bytes": {
+        "mp4": 2195633,
+        "webm": 2212954
+      }
+    },
+    {
+      "room": "darkroom",
+      "shape": "wide",
+      "take": "b",
+      "job_id": "18ba78c6-47fe-431d-96d6-ed3bfca22695",
+      "seed": 34002,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 1,
+      "size_bytes": {
+        "mp4": 2240254,
+        "webm": 2271578
+      }
+    },
+    {
+      "room": "darkroom",
+      "shape": "phone",
+      "take": "a",
+      "job_id": "6c667e0d-e0af-4a93-b839-0083e7701b4e",
+      "seed": 34011,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 1,
+      "size_bytes": {
+        "mp4": 2307858,
+        "webm": 2170087
+      },
+      "frames_per_second": {
+        "mp4": 25,
+        "webm": 20
+      }
+    },
+    {
+      "room": "darkroom",
+      "shape": "phone",
+      "take": "b",
+      "job_id": "fe639f87-4b56-4d23-b611-c637911ba9f8",
+      "seed": 34012,
+      "duration_seconds": 5.2,
+      "keyframe_interval": 1,
+      "size_bytes": {
+        "mp4": 2201059,
+        "webm": 2251213
+      },
+      "frames_per_second": {
+        "mp4": 25,
+        "webm": 25
+      }
+    }
+  ]
+}

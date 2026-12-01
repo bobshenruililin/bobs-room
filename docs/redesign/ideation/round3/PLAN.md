@@ -1,5 +1,7 @@
 # Bob’s Room V2 · the build plan
 
+> **Also read [ASTRA-BRIEF.md](ASTRA-BRIEF.md):** creative interactive transitions per room, sizing rules, the demo lab workflow and the rules for adding or retiring projects.
+
 **One document to implement from.** It supersedes the layout parts of [CODEX-HANDOFF.md](CODEX-HANDOFF.md), whose rules (§2), asset recipes (§6) and room-assignment workshop (§7) still apply. **Implementer:** Codex / Astra, in one pass, on `redesign/v2`. **Creative owner:** Bob. **Direction:** Opus. 1 December 2026.
 
 ---
@@ -78,22 +80,11 @@ Bob: About on the roof; the CV in a formal room; keep the original room, Carryis
 | Log cabin | `p76`, log | **Carryistic** |
 | Meditation | `p85` | **The original Bob’s Room (V1)** |
 
-### 1.5 The roof, built from layers (fixes the misplaced figures)
+### 1.5 The roof: one image, only the figures move
 
-The roof is not a crop. Cropping one picture made the figures drift into corners. It is composed in code from **separate transparent layers**, all anchored to the roof’s floor line, so every piece and figure has a fixed home at any width:
+Bob: don’t cut the roof into pieces. The roof is **one whole image**, cover-cropped like the rooms. **Only the figures move.** Each is anchored to a landmark in the roof art: the hero (`p40b`) sits in the climbing dome; the leap (`p19`) jumps off the water-tower roof. Then each is **collision-checked** against the title, the Say hello pill and each other: slide right, then left, then shrink by 15% and retry; never overlap the title. **Production roof:** generate it wide (about 8:1) with the tower and dome in the bottom 60% and plain sky above, so short laptop roofs crop sky only. Full sizing rules: [ASTRA-BRIEF.md §2](ASTRA-BRIEF.md#2--sizing-and-placement-rules-bob-my-head-gets-cut-off).
 
-| Layer | Anchor | Size |
-| --- | --- | --- |
-| Sky | full roof, cover, tileable horizontally | — |
-| Railing | bottom, full width, repeats horizontally (no stretching in production) | 29% of roof height |
-| Water tower block | bottom; left at 6% of width, or right of the title zone when the title is on the roof | 92% of roof height |
-| Climbing dome | bottom; right at 6% of width | 75% of roof height |
-| **Hero** (`p40b`, hand sign, About) | sitting on the dome, centred on it, feet on the floor | 86% of roof height |
-| Leap (`p19`) | mid-air just right of the tower roof, rotated −6° | 50% of roof height |
-
-The title zone (when “Bob’s Room” is on the roof) is the left 30% of the roof (or 1.9 × roof height, whichever is larger). Nothing else goes in it.
-
-![The composed roof at 1440, 2560, tablet and phone](boards/12-roof-every-screen.webp)
+![The roof at laptop, 1280, ultra-wide, tablet and phone: one image, figures placed and kept off the title](boards/13-roof-figures-only.webp)
 
 ### 1.6 Drag Bob into a room (an Easter egg, not the main path)
 
@@ -116,7 +107,7 @@ v2/
   app.mjs               boot · router · state machine · reduced-motion and session flags
   layout.mjs            the 12-room fit algorithm (§1.1) · resize/orientation
   building.mjs          renders roof + 12 room <button>s from data · cover-crop · hover · expand (FLIP)
-  roof.mjs              composed roof layers (§1.5) · drag-into-room (§1.6)
+  roof.mjs              roof image · figure anchors + collision avoidance (§1.5) · drag-into-room (§1.6)
   intro.mjs             Polaroid drop (blue-noise) · registered slide-in · torn-paper swap
   card.mjs              expanded-room bar (title · credit · Go in) · work pages · postcard
   media.mjs             lazy video for room clips · poster stills · reduced-motion fallbacks
@@ -338,7 +329,7 @@ No drop, swap or clips. The rest state shows at once, rooms cross-fade, and acti
 | Asset | Count | Method |
 | --- | --- | --- |
 | **12 individual rooms**, 4K each, with bleed | 12 | One generation per room, all against the same style references and a **shared spec**: frontal orthographic cutaway, camera height at mid-wall, floor line at 82% of the height, side walls visible in the outer 8%, 3:2 canvas with the character safe zone in the centre 60%. The current `world-building.webp` rooms are the composition references |
-| **Roof layers** | 4 | Transparent layers per §1.5: tileable sky, repeating railing, water-tower block, climbing dome. Same style references as the rooms |
+| **Roof** | 1 | One wide image (about 8:1), tower and dome in the bottom 60%, extendable sky above (§1.5) |
 | Night set *(optional, later)* | 13 | Night versions of each room plus the roof with Easter eggs (everyone asleep their own way) |
 | Character sheet | 1 | Iterate with Bob until “that’s me” |
 | Characters from originals | 14 | Recipe in handoff §6.2, against the sheet |
@@ -361,7 +352,7 @@ No drop, swap or clips. The rest state shows at once, rooms cross-fade, and acti
 4. **Expand** (FLIP to full screen) and the expanded-room bar; swipe down / Esc back.
 5. **Intro:** blue-noise drop, registered slide-in, torn swap.
 6. **Code transitions:** `paper-tear` (the reveal, used by every room), `zoom-through`, `develop`, `curtain`, `door-swing`, `parallax-window`, `fold-map`, `rain`, `pixel-dissolve`, `sky peel`.
-7. **Assets:** room spec → 12 rooms + roof layers (§1.5) → Bob, character sheet → Bob, cast → Bob, composites.
+7. **Assets:** room spec → 12 rooms + roof (§1.5) → Bob, character sheet → Bob, cast → Bob, composites.
 8. **MAGI-2:** three tests (kitchen, log cabin V3, train) → Bob → the rest.
 9. **Work pages** and captures; credits verified with Bob.
 10. **Polish:** sound (off by default), performance budgets, cross-browser checks.

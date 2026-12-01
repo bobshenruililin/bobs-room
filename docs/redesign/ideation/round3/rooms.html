@@ -86,9 +86,13 @@ function layout(W,H){
     if(!best||cost<best.cost)best={c,r,cw,ch,roofH,sideW,cost,side};}}}
  return best;
 }
-function cover(el,rect,cw,ch,cast){ // crop the room to the cell, biased to keep the character in frame
- const [x0,y0,x1,y1]=rect,w=x1-x0,h=y1-y0,k=Math.max(cw/w,ch/h);
- const fx=cast?Math.min(1,Math.max(0,(cast.cx/w))):0.5, ox=(w*k-cw)*fx, oy=(h*k-ch);
+function cover(el,rect,cw,ch,cast){ // cover-crop the room to the box, keeping the character fully visible when possible
+ const [x0,y0,x1,y1]=rect,w=x1-x0,h=y1-y0;let k=Math.max(cw/w,ch/h);
+ if(cast&&cast.h){const maxFig=0.80*ch; if(cast.h*k>maxFig){/* production rooms have bleed; here we accept the cap */}}
+ const fx=cast?Math.min(1,Math.max(0,(cast.cx/w))):0.5, ox=(w*k-cw)*fx;
+ let oy=(h*k-ch);                                   // default: bottom-aligned (floor visible)
+ if(cast&&cast.h){const figTop=((cast.top!=null?cast.top:(h-cast.h-12)))*k, head=0.06*ch;
+  if(figTop-oy<head)oy=Math.max(0,figTop-head);}      // head-safe: lift the crop until the head clears
  el.style.backgroundImage=`url(${WORLD})`;el.style.backgroundSize=`${1000*k}px ${1506*k}px`;el.style.backgroundPosition=`${-x0*k-ox}px ${-y0*k-oy}px`;
  return {k,ox,oy,h};
 }
@@ -103,20 +107,29 @@ function piece(parent,name,left,bottom,h,stretchW){const r=PIECE[name],k=h/(r[3]
  d.style.cssText=`position:absolute;left:${left}px;bottom:${bottom}px;width:${w}px;height:${h}px`;crop(d,r,w,h);parent.append(d);return {el:d,w,h,k}}
 let HERO=null;
 function buildRoof(roof,BW,RH,titleOnRoof){
- roof.style.background='none';
- const sky=document.createElement('div');sky.style.cssText='position:absolute;inset:0';crop(sky,PIECE.sky,BW,RH);roof.append(sky);
- const k=RH/228, floor=0;
- const tL=titleOnRoof?Math.max(BW*0.30,RH*1.9):BW*0.06;            // keep the title zone clear
- const tower=piece(roof,'tower',tL,floor,RH*0.92);
- const dome=piece(roof,'dome',BW-BW*0.06-(PIECE.dome[2]-PIECE.dome[0])*RH*0.75/(172),floor,RH*0.75);
- piece(roof,'rail',0,floor,RH*0.29,BW);
- // the leap: mid-jump off the tower roof, toward the dome
- const lh=RH*0.5,lw=lh*.504;const leap=document.createElement('img');leap.className='fig';leap.src='figures/p19.webp';
- leap.style.cssText=`width:${lw}px;left:${tL+tower.w*0.98}px;top:${RH*0.06}px;transform:rotate(-6deg)`;roof.append(leap);
- // the hero: perched in front of the dome, feet on the roof floor; draggable
- const hh=Math.min(RH*0.86,RH-6),hw=hh*.566;const hero=document.createElement('img');hero.className='fig hero';hero.src='figures/p40b.webp';hero.draggable=false;
- const hx=parseFloat(dome.el.style.left)+dome.w*0.5-hw*0.5;hero.style.cssText=`width:${hw}px;left:${hx}px;bottom:${RH*0.04}px;pointer-events:auto;cursor:grab;touch-action:none`;
- roof.append(hero);HERO={el:hero,w:hw,h:hh};enableDrag(hero);
+ const geo=cover(roof,ROOF.r,BW,RH,{cx:560});            // whole roof image, cover crop, floor kept
+ const [x0,y0]=ROOF.r, S=(wx,wy)=>[(wx-x0)*geo.k-geo.ox,(wy-y0)*geo.k-geo.oy];
+ const add=(id,a,h,ax,ay,rot)=>{const im=document.createElement('img');im.className='fig';im.src=`figures/${id}.webp`;im.draggable=false;
+  const w=h*a;im.dataset.w=w;im.dataset.h=h;im.style.cssText=`width:${w}px;left:${ax-w/2}px;top:${ay-h}px`+(rot?`;transform:rotate(${rot}deg)`:'');roof.append(im);return im};
+ const [dx,dy]=S(706,246), [tx,ty]=S(330,124);
+ const hero=add('p40b',.566,Math.min(RH*0.78,RH-8),dx,dy);hero.classList.add('hero');
+ const leap=add('p19',.504,RH*0.42,tx+RH*0.12,ty+RH*0.05,-6);
+ HERO={el:hero};enableDrag(hero);
+}
+// keep figures inside the roof and off the title and each other: nudge right, then left, then shrink
+// keep figures inside the roof and off the title and each other, using known sizes (no DOM timing issues)
+function resolve(roof,figs){const RW=roof.clientWidth,RH=roof.clientHeight,t=roof.querySelector('h1'),R0=roof.getBoundingClientRect();
+ const blocks=[];if(t){const r=t.getBoundingClientRect();blocks.push({l:r.left-R0.left,t:r.top-R0.top,r:r.right-R0.left,b:r.bottom-R0.top})}
+ const hit=(a,b)=>!(a.r<b.l+4||a.l>b.r-4||a.b<b.t+4||a.t>b.b-4);
+ for(const f of figs){let w=+f.dataset.w,h=+f.dataset.h,l=parseFloat(f.style.left),top=parseFloat(f.style.top);const feet=top+h;
+  const box=()=>({l,t:top,r:l+w,b:top+h});
+  for(let tries=0;tries<4;tries++){
+   if(h>RH-6){const k=(RH-6)/h;w*=k;h*=k;top=feet-h}            // fit the roof height, feet stay on the roof
+   if(top<2)top=2;
+   let ok=false;for(const dir of [1,-1]){let x=l;for(let i=0;i<200;i++){const bx={l:x,t:top,r:x+w,b:top+h};
+     if(bx.l>=4&&bx.r<=RW-4&&!blocks.some(b=>hit(bx,b))){l=x;ok=true;break}x+=dir*6}if(ok)break}
+   if(ok)break; const k=0.85;w*=k;h*=k;top=feet-h;}                 // still blocked: shrink a little and retry
+  f.style.left=l+'px';f.style.top=top+'px';f.style.width=w+'px';blocks.push(box());}
 }
 function render(){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
  document.body.className='fit';b.style.height=H+'px';
@@ -128,6 +141,7 @@ function render(){const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getE
  buildRoof(roof,BW,L.roofH,!L.side);
  roof.style.cursor='pointer';roof.onclick=()=>open({n:'Roof',to:'About Bob',r:ROOF.r,c:ROOF.cast[0],say:'hi, I’m Bob.',cr:'Global health at HKU · I build sites, games and tools for people',ph:['40','46','74']});
  if(!L.side)roof.insertAdjacentHTML('beforeend',`<h1 style="font-size:${Math.min(L.roofH*0.36,104)}px">Bob’s<br>Room</h1>`);
+ resolve(roof,[...roof.querySelectorAll('img.fig')]);
  R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
   const x=X0+GAP+col*(L.cw+GAP),y=L.roofH+GAP+row*(L.ch+GAP);
   const btn=document.createElement('button');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;

@@ -95,3 +95,11 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; }
 }
+/* Bob leans from the ankles. The arch and the statue stay on the page. */
+@media (prefers-reduced-motion:no-preference) {
+  .cell[data-room="Gallery"] .fig {
+    transform-origin: 50% 96%;
+    transform: translateX(var(--gallery-reach,0px)) rotate(var(--gallery-lean,0deg));
+    transition: transform 150ms ease-out;
+  }
+}

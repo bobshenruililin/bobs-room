@@ -274,15 +274,8 @@ function render(settle=false){
     btn.classList.add('settling');
     btn.style.setProperty('--drop-delay',((L.r-row-1)*23+col*14)+'ms');
   }
-  if(room.n==='Gallery'){
-    // Both puppets are photographed in the same miniature set.
-    art.style.backgroundImage='url(../round6/gallery/tile.webp)';
-    art.style.backgroundSize='cover';
-    art.style.backgroundPosition='center';art.style.backgroundRepeat='no-repeat';art.style.backgroundColor='#b77a42';
-  }else{
-    const geo=cover(art,room.r,L.cw,L.ch,room.c);
-    figure(art,room.c,geo,L.cw,L.ch);
-  }
+  const geo=cover(art,room.r,L.cw,L.ch,room.c);
+  figure(art,room.c,geo,L.cw,L.ch);
   btn.dataset.room=room.n;btn.setAttribute('aria-label',`${room.n}: ${room.to}`);
   btn.insertAdjacentHTML('beforeend',`<span class="nm">${room.to}</span>`);btn.onclick=()=>open(room);});
  window.__L=L;

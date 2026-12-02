@@ -42,7 +42,7 @@ export const plays = {
   },
   train: {
     title:'Two Places, One Commute', duration:5.65, accent:'#eed7ae', backdrop:'#1f2a42', make:train,
-    lines:[[.45,'','bite'],[3.22,'','spark'],[3.80,'','drawer']],
+    lines:[[0,'','bite'],[3.22,'','spark'],[3.80,'','drawer']],
     actions:{
       doors:{type:'link',href:'https://bobshenruililin.github.io/jamie-crossing-lives-site/#step-manager'},
       photo:print('screen/63.jpg','Bob takes a bite of fruit beside the red rail of a train.'),
@@ -69,17 +69,16 @@ export const plays = {
     title:'It’s Getting Hot In Here', duration:8.9, accent:'#f7d39d', backdrop:'#383022', make:library,
     lines:[[.3,'Sunlight moves across the library.'],[2.4,'The thermometer climbs.'],[5.45,'Bob fans himself with a book.']],
     actions:{
-      book:print('screen/52.jpg','Bob beside his Heat & Health research poster.',{
+      photo:print('screen/52.jpg','Bob stands next to his Heat & Health research poster.',{
         caption:'Heat & Health in Hong Kong, 2013–2023', linkLabel:'Read the study design'
-      }),
-      photo:print('screen/52.jpg','Bob stands next to his Heat & Health research poster.')
+      })
     }
   },
   reading: {
     title:'Storytime', duration:8.4, accent:'#fed1a0', backdrop:'#30213b', make:reading,
-    lines:[[.5,'The goat leans in.'],[4.7,'What happens inside a brain?']],
+    lines:[[.5,'The goat leans in.'],[4.7,'A closer look.']],
     actions:{
-      brain:link,
+      magnifier:link,
       photo:print('67.jpg','A goat peers back over Bob’s shoulder beside the sea.')
     }
   },
@@ -109,7 +108,7 @@ export const plays = {
   },
   meditation: {
     title:'Enlightenment, Briefly', duration:9, accent:'#ffddab', backdrop:'#2b2244', make:meditation,
-    lines:[[.45,'Bob sits under the banners.'],[2.4,'The room fills with light.'],[5.5,'Duoji comes out of my first room.']],
+    lines:[[.45,'Bob sits under the banners.'],[2.4,'The room fills with light.'],[5.5,'Duoji comes out of my first room.'],[6.36,'','bark']],
     actions:{
       photo:print('85.jpg','Bob sits cross-legged inside the illuminated exhibit.'),
       doorway:door('Enter the original Bob’s Room')

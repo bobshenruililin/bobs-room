@@ -75,7 +75,7 @@ export function balcony(kit) {
   const couch=chair(kit,-1.67,-.41,-.42,kit.surface(0xbec3a2,'linen'),wood,{width:1.46,depth:1.61});
   couch.rotation.x=-.047;
   const bob=kit.sprite('balcony-bob',1.62,-1.73,.34,.07);
-  kit.photo(bob,-1);
+  kit.photo(couch,'See the deckchair photograph',[1.55,.92,1.45],[-.74,.54,.30]);
   const tableHeight=.80;
   const mapLanding=FLOOR+tableHeight+.07+.105;
   table(kit,{x:1.76,z:.11,width:2.43,depth:1.41,height:tableHeight,wood});
@@ -173,7 +173,7 @@ export function finish(kit) {
   const heart=kit.sprite('p21',2.36,-.58,FLOOR+.04,-.46);
   const pip=kit.prop('pip','Follow Pip into Pocket Rain',kit.sprite('crochet-pip',1.21,1.27,.29,.92),1.05,'spark',[1.17,1.28,.65],[0,.58,0]);
   const cloud=kit.sprite('rain-cloud',1.11,1.29,2.6,-1.30);
-  kit.photo(heart,-1);
+  kit.photo(cloud,'See the finish-line photograph',[1.13,.90,.43],[0,.46,0]);
   const droplets=Array.from({length:17},(_,i)=>kit.ball(.042,.17,.045,0,0,0,kit.surface([0xb1cad0,0xbacdcc,0xdcc087][i%3])));
   table(kit,{x:3.45,z:1.18,width:.98,depth:.90,height:.58,wood:baseWood(kit)});
   for(const z of [.95,1.42]){
@@ -265,7 +265,8 @@ export function cabin(kit) {
       [.75,Math.cos(angle+.14)*.177,Math.sin(angle+.14)*.177]],.013,bark,log);
   }
   const bob=kit.sprite('cabin-bob',2.68,-2.21,FLOOR,.73);
-  kit.photo(bob,-1);
+  const photoSpot=kit.group(-.79,1.62,.27,bob);
+  kit.photo(photoSpot,'See the original sunset photograph',[.38,.50,.46],[-.08,-.05,0]);
   const grip=new Three.Vector3(), release=new Three.Vector3(-2.21,2.99,.97);
   const coals=new Three.Vector3(.69,.659,-1.36);
   const flareMotion=t=>smooth(4.06,6.41,t);

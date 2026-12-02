@@ -222,7 +222,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       entranceCue=true;
       if (!mutedVisually) onSound(entranceInView.cue[1],.46);
     }
-    const index=play.lines.findLastIndex(([time])=>time<=playTime);
+    const index=begun ? play.lines.findLastIndex(([time])=>time<=playTime) : -1;
     if(index!==selectedCue){
       const previous=selectedCue;
       selectedCue=index;

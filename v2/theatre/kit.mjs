@@ -170,11 +170,8 @@ export class Kit {
     return node;
   }
 
-  photo(actor, side = 1, {target, size = [.40,.46,.38], offset = [0,0,0], duration = .65} = {}) {
-    const {width,height} = actor.children[0].geometry.parameters;
-    const anchor = this.group(side*(width*.5+.19),height*.61,.32,actor);
-    this.prop('photo','See the original photograph',target ?? anchor,duration,'pages',size,offset);
-    this.effects.get('photo').anchor = anchor;
+  photo(node, label, size, offset, duration = .65, baseline) {
+    return this.prop('photo',label,node,duration,'pages',size,offset,baseline);
   }
 
   // Bake nearby solid scenery by material. Moving props keep their own meshes.

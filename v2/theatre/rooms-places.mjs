@@ -1,59 +1,94 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, lamp, table, shelves, hingedBook } from './scenery.mjs';
 import { trainEntrance } from './train-entrance.mjs';
+import { buildDuoji } from './duoji.mjs';
 
 const metal = kit => kit.surface(0xa78a6a,'',.42);
 const timber = kit => kit.surface(0x9c7858,'walnut');
 
-function munchPose(face) {
+function munchPose(kit, actor, face) {
   const {width,height}=face.geometry.parameters;
-  const geometry=new Three.PlaneGeometry(width,height,42,122);
+  const geometry=new Three.PlaneGeometry(width,height,54,145);
   face.geometry.dispose();
   face.geometry=geometry;
-  const {position,uv}=geometry.attributes;
-  const moving=[];
-  // The mouth and fingers are separate regions of the 211 × 609 paper cutout.
-  for(let i=0;i<position.count;i++){
-    const x=uv.getX(i)*211, y=(1-uv.getY(i))*609;
-    const jaw=pulse(81,94,104,139,x)*pulse(117,126,141,161,y);
-    const hand=pulse(31,49,64,93,x)*pulse(117,132,164,225,y);
-    if(jaw>0 || hand>0) moving.push({i,x:position.getX(i),y:position.getY(i),jaw,hand});
+
+  function handWeight(x,y) {
+    return pulse(30,52,82,98,x)*pulse(111,121,164,226,y);
   }
+  function paperPoint(point,x,y) {
+    return point.set((x/211-.5)*width,(1-y/609)*height,0);
+  }
+
+  // The original fingertip texture passes in front of the apple as the hand lifts it.
+  const outline=new Three.Shape();
+  const fingers=[[46,142],[50,131],[58,125],[69,119],[76,116],[79,119],[72,124],
+    [65,132],[61,138],[72,131],[81,124],[87,123],[90,127],[85,135],[75,147],[69,155],[56,155],[48,149]];
+  fingers.forEach(([x,y],i)=>{if(i) outline.lineTo(x,-y);else outline.moveTo(x,-y);});
+  outline.closePath();
+  const fingertips=new Three.ShapeGeometry(outline);
+  const foreground=kit.mesh(fingertips,face.material,0,0,.122,actor);
+  foreground.castShadow=foreground.receiveShadow=false;
+  const uv=fingertips.attributes.uv, finger=fingertips.attributes.position;
+  const point=new Three.Vector3();
+  for(let i=0;i<finger.count;i++){
+    const x=finger.getX(i), y=-finger.getY(i);
+    uv.setXY(i,x/211,1-y/609);
+    paperPoint(point,x,y);
+    finger.setXYZ(i,point.x,point.y,0);
+  }
+  const moving=[];
+  for(const layer of [geometry,fingertips]){
+    const {position,uv}=layer.attributes;
+    for(let i=0;i<position.count;i++){
+      const x=uv.getX(i)*211, y=(1-uv.getY(i))*609;
+      const jaw=layer===geometry ? pulse(87,98,107,134,x)*pulse(116,127,145,168,y) : 0;
+      const hand=handWeight(x,y);
+      if(jaw>0 || hand>0) moving.push({position,i,x:position.getX(i),y:position.getY(i),jaw,hand});
+    }
+  }
+  // One source of motion drives both the paper fingers and their contact point.
+  const held=new Three.Vector3();
+  const gripX=73, gripY=130;
+  const weight=handWeight(gripX,gripY);
   let previousLift=-1, previousChew=-1;
-  return (lift,chew)=>{
+  return (lift,chew,fruit)=>{
+    const dx=-.036*(1-lift), dy=-.057*(1-lift);
+    paperPoint(held,gripX,gripY);
+    fruit.position.set(held.x+dx*weight,held.y+dy*weight,.036);
     if(lift===previousLift && chew===previousChew) return;
     previousLift=lift;
     previousChew=chew;
     for(const point of moving){
-      position.setX(point.i,point.x+lift*.092*point.hand);
-      position.setY(point.i,point.y+lift*.128*point.hand-chew*.052*point.jaw);
+      point.position.setX(point.i,point.x+dx*point.hand);
+      point.position.setY(point.i,point.y+dy*point.hand-chew*.042*point.jaw);
     }
-    position.needsUpdate=true;
+    geometry.attributes.position.needsUpdate=true;
+    finger.needsUpdate=true;
   };
 }
 
 function apple(kit, actor) {
   const fruit=kit.group(-.208,1.914,.12,actor);
   const skin=kit.surface(0xbb5c4e,'glaze');
-  const whole=kit.ball(.104,.105,.093,0,0,0,skin,fruit);
+  const whole=kit.ball(.082,.086,.077,0,0,0,skin,fruit);
   const bittenGeometry=new Three.SphereGeometry(1,32,24);
   const position=bittenGeometry.attributes.position;
   const colors=new Float32Array(position.count*3);
   const peel=new Three.Color(0xb75344), flesh=new Three.Color(0xf6dba0);
-  const cut=new Three.Vector3(.65,.36,.76).normalize();
+  const cut=new Three.Vector3(.57,.37,.78).normalize();
   const point=new Three.Vector3();
   for(let i=0;i<position.count;i++){
     point.fromBufferAttribute(position,i);
     const aboveCut=point.dot(cut)-.62;
     if(aboveCut>0) point.addScaledVector(cut,-aboveCut*1.30);
-    position.setXYZ(i,point.x*.104,point.y*.105,point.z*.093);
+    position.setXYZ(i,point.x*.082,point.y*.086,point.z*.077);
     (aboveCut>0?flesh:peel).toArray(colors,i*3);
   }
   bittenGeometry.setAttribute('color',new Three.BufferAttribute(colors,3));
   bittenGeometry.computeVertexNormals();
   const bitten=kit.mesh(bittenGeometry,new Three.MeshStandardMaterial({vertexColors:true,roughness:.74}),0,0,0,fruit);
-  kit.barrel([[-.009,.082,0],[-.018,.118,0],[-.034,.141,0]],.010,kit.surface(0x574337),fruit);
-  kit.ball(.044,.010,.019,-.048,.115,.009,kit.surface(0x708461),fruit).rotation.z=-.15;
+  kit.barrel([[-.007,.065,0],[-.016,.097,0],[-.027,.109,0]],.008,kit.surface(0x574337),fruit);
+  kit.ball(.030,.008,.015,-.036,.098,.007,kit.surface(0x708461),fruit).rotation.z=-.23;
   return {fruit,whole,bitten};
 }
 
@@ -166,13 +201,14 @@ export function train(kit) {
   const gate=kit.prop('doors','Enter Crossing Lives',kit.group(0,FLOOR,-2.64),.64,'drawer',[3.49,2.68,.52],[0,1.25,-.04]);
 
   const bob=kit.sprite('train-bob',2.52,-1.07,FLOOR,1.02);
-  kit.photo(bob,1);
-  const pose=munchPose(bob.children[0]);
+  const photoRail=kit.group(-2.26,2.63,-2.36);
+  kit.photo(photoRail,'See the photograph by the red handrail',[.40,.78,.40],[-.10,-.04,.04]);
+  const pose=munchPose(kit,bob,bob.children[0]);
   const mouth=kit.ball(.056,.024,.011,-.032,2.030,.019,kit.surface(0x6e352e),bob);
   const {fruit,whole,bitten}=apple(kit,bob);
   kit.prop('apple','Make Bob take another bite',fruit,2.40,'bite',[.42,.43,.32],[0,0,0]);
   const biteEffect=kit.effects.get('apple');
-  biteEffect.anchor=fruit;
+  biteEffect.anchor=kit.group(-.39,.29,.092,fruit);
   biteEffect.sample=elapsed=>elapsed;
   const stationLight=new Three.PointLight(0xffdbab,0,6,1.9);
   stationLight.position.set(0,2.3,-2.58);
@@ -193,21 +229,22 @@ export function train(kit) {
     lineDisplay(brake>.91 ? 1 : 0);
 
     const biteTime=kit.still ? t : fx('apple',t);
-    const lift=pulse(.13,.72,.91,1.36,biteTime);
-    const openJaw=pulse(.43,.75,.83,.99,biteTime);
-    const chewing=Math.abs(beat(biteTime,.96,2.30,6.2));
-    const jaw=Math.max(openJaw,.85*chewing);
-    const nod=pulse(.8,.94,.97,1.20,biteTime);
+    const lift=pulse(.14,.73,.91,1.51,biteTime);
+    const openJaw=pulse(.40,.67,.76,.88,biteTime);
+    const chew=.63*pulse(.99,1.055,1.15,1.26,biteTime)
+      +.43*pulse(1.36,1.43,1.53,1.65,biteTime)
+      +.17*pulse(1.77,1.82,1.86,2.04,biteTime);
+    const jaw=Math.max(openJaw,chew);
+    const nod=pulse(.71,.86,.95,1.30,biteTime);
     const shift=pulse(2.18,2.57,2.91,3.61,t);
     bob.position.set(-1.07+.16*shift+.145*open,FLOOR,1.02-.19*open);
-    bob.rotation.set(.032*shift+.086*nod,.14*open,-.089*lift-.11*shift+.058*chewing);
-    pose(lift,jaw);
-    mouth.visible=jaw>.13;
-    mouth.scale.y=.019+.034*jaw;
-    mouth.position.y=2.033-.017*jaw;
-    fruit.position.set(-.208+.098*lift,1.914+.123*lift,.12);
-    fruit.rotation.set(-.11*lift,-.22*lift,-.12+.34*lift);
-    whole.visible=biteTime<.86;
+    bob.rotation.set(.032*shift+.072*nod,.14*open,-.054*lift-.11*shift+.015*chew);
+    pose(lift,jaw,fruit);
+    mouth.visible=jaw>.11;
+    mouth.scale.y=.008+.026*jaw;
+    mouth.position.y=2.033-.011*jaw;
+    fruit.rotation.set(-.058*lift,-.21*lift,-.13+.26*lift);
+    whole.visible=biteTime<.835;
     bitten.visible=!whole.visible;
 
     doors.forEach((door,i)=>{door.position.x=(i?1:-1)*(1.052+1.59*open);});
@@ -278,8 +315,8 @@ export function gym(kit) {
   kit.block(2.83,.13,.22,0,1.86,-.02,gold,stage,.03);
   const curtains=[-1,1].map(side=>kit.block(1.38,1.52,.103,side*.71,1.035,.12,kit.surface(0x9b5955,'velour'),stage,.04));
   kit.sign('ASTERWIND',1.23,.29,0,1.11,-.31,{parent:stage,size:60});
-  kit.photo(bob,-1);
   const crane=kit.sprite('paper-crane',.75,-2.18,1.80,-1.50);
+  kit.photo(crane,'See the original chain photograph',[1.01,.83,.53],[-.09,.39,0]);
   const cheer=kit.sign('ADD OIL!',1.06,.38,.16,.92,.075,{parent:crane,background:'#f6db9e',size:70});
   const curtainMotion=t=>smooth(5.08,7.20,t);
   const chainTap=kit.prop('chain','Pull the chains',kit.group(),.86,'drawer',[1.71,.98,1.22],[0,.05,0],curtainMotion);
@@ -333,7 +370,7 @@ export function library(kit) {
   const fan = t => pulse(5.1,5.72,7.38,8.46,t);
   const {book,cover}=hingedBook(kit,{parent:desk,x:.41,y:.99,z:.14,cloth:inks[1],
     coverLabel:'FIELD NOTES',leftLabel:'TEMPERATURE',rightLabel:'HOSPITAL STAYS'});
-  kit.prop('book','Open the book and see the poster',book,.54,'pages',[1.13,.46,.76],[0,.12,0],t=>fan(t)*.69);
+  kit.photo(book,'Open the field book and see the research poster',[1.13,.46,.76],[0,.12,0],.54,t=>fan(t)*.69);
   const sun=new Three.PointLight(0xffb56d,19,11,2);sun.position.set(-1.21,3.35,-2.66);kit.root.add(sun);
   const shade=kit.group(0,3.05,-3.35);
   for (let i=0;i<6;i++)kit.block(3.28,.12,.19,0,-.18*i,0,kit.surface(0xc4b194,'linen'),shade,.016);
@@ -343,16 +380,15 @@ export function library(kit) {
   const column=kit.round(.033,.79,0,-.38,.12,kit.surface(0xad664f),scale,.034);
   kit.ball(.112,.11,.096,0,-.48,.095,kit.surface(0xb56544),scale);
   const bob=kit.sprite('p52',2.56,-1.0,FLOOR,.74);
-  kit.photo(bob,-1);
   return(t,fx)=>{
     const hot=pulse(.9,3.75,5.31,7.47,t);
-    const fanning=fx('book',-1)<0 ? fan(t) : 0;
+    const fanning=fx('photo',-1)<0 ? fan(t) : 0;
     sun.position.x=-1.27+2.67*smooth(.40,5.5,t);
     sun.intensity=16+hot*32;
     shade.scale.y=.18+.57*smooth(6.2,7.78,t);
     column.scale.y=.25+.75*hot;column.position.y=-.38+.31*hot;
     bob.rotation.z=-.11*hot+.09*beat(t,4.7,8.25,2.3);
-    cover.rotation.z=2.99*fx('book',.69*fanning);
+    cover.rotation.z=2.99*fx('photo',.69*fanning);
     book.rotation.set(.83*fanning+.19*fanning*Math.sin(t*10),.22*fanning,-.13*fanning);
     book.position.y=.99+fanning*.70;
     book.position.x=.41-fanning*.76;
@@ -385,8 +421,17 @@ export function meditation(kit) {
     return kit.sign(label,.91,1.03,x,2.93,-2.82,{background:['#a78b5e','#685d80','#567670'][i],ink:'#eee5c4',size:48});
   });
   const brand=kit.sprite('p85',1.66,0,.77,.02);
-  kit.photo(brand,-1);
-  const dog=kit.sprite('duoji',.79,.73,.82,-2.1);
+  kit.photo(banners[0],'See the photograph beneath the banners',[.94,.90,.47],[-.40,.05,.02]);
+  const {dog,pose:dogPose}=buildDuoji(kit);
+  const lap=new Three.CatmullRomCurve3([
+    new Three.Vector3(.61,.84,-2.88),new Three.Vector3(1.29,.76,-1.87),
+    new Three.Vector3(2.35,.32,-.71),new Three.Vector3(2.47,FLOOR,1.35),
+    new Three.Vector3(.70,FLOOR,2.31),new Three.Vector3(-1.58,FLOOR,1.84),
+    new Three.Vector3(-1.13,FLOOR,.64),new Three.Vector3(.72,FLOOR,1.28),
+    new Three.Vector3(1.63,FLOOR,1.48)
+  ]);
+  const tangent=new Three.Vector3();
+  let facing=1;
   const aureole=kit.group(0,1.83,-.57);
   const mats=[0xdab271,0xcd8c87,0x9481ac].map(color=>new Three.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.68,roughness:.87}));
   for(let i=0;i<3;i++)kit.ring(.69+i*.21,.025,0,0,-.015*i,mats[i],aureole);
@@ -399,7 +444,16 @@ export function meditation(kit) {
     const pass=fx('doorway',openDoor(t));
     panels.forEach((door,i)=>door.position.x=(i?1:-1)*(.83+1.33*pass));
     banners.forEach((banner,i)=>banner.rotation.z=.017*Math.sin(t*2.32+i)+.056*beat(t,2.32,6.23,2.5));
-    dog.visible=pass>.34;
-    dog.position.set(.88+.66*pass,.35+.15*Math.abs(Math.sin(pass*8.2))*(1-pass),-2.45+3.57*pass);
+    const run=Math.max(0,Math.min(1,(t-5.70)/3.16));
+    const running=run>0 && run<1;
+    dog.visible=pass>.37 && t>=5.70;
+    const distance=.65*run+.35*smooth(0,1,run);
+    lap.getPointAt(distance,dog.position);
+    lap.getTangentAt(distance,tangent);
+    if(Math.abs(tangent.x)>.19) facing=tangent.x>0 ? 1 : -1;
+    dog.position.y=Math.max(FLOOR,dog.position.y)+.049*Math.abs(Math.sin(t*27.5))*running;
+    dog.rotation.y=-.14*tangent.z;
+    dog.rotation.z=running ? -.08*tangent.x : 0;
+    dogPose(t-5.70,running ? facing : 1,running);
   };
 }

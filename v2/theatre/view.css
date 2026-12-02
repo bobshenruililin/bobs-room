@@ -221,14 +221,7 @@
   transform: scale(1.15);
 }
 #theatre-view .theatre-pin[data-enter="true"]::after { content: "↗"; }
-#theatre-view .theatre-pin[data-prop="apple"]:focus-visible { outline: none; }
-#theatre-view .theatre-pin[data-prop="apple"]::after {
-  content: "↻";
-  transform: translate(-15px, -20px);
-  opacity: 0;
-}
-#theatre-view .theatre-pin[data-prop="apple"]:is(:hover, :focus-visible)::after { opacity: 1; }
-#theatre-view .theatre-pin[data-prop="apple"]:focus-visible::after { outline: 2px solid #fff4cf; }
+#theatre-view .theatre-pin[data-prop="apple"]::after { content: "↻"; }
 #theatre-view[data-phase="closing"] .theatre-markers { display: none; }
 @media (max-width: 540px) {
   #theatre-view .theatre-pin::after { width: 17px; height: 17px; font-size: 13px; }

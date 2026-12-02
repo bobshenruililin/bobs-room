@@ -46,7 +46,7 @@ function screenToWorld(rect, view) {
   );
 }
 
-export function makeWorld({id, host, stage, source, face, still, onState, onLine, onSound, onPoke, onMarkers, onLost}) {
+export function makeWorld({id, host, stage, source, face, still, onState, onLine, onSound, onActivate, onMarkers, onLost}) {
   const play=plays[id];
   const renderer = new Three.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
   renderer.setClearColor(0x000000,0);
@@ -98,7 +98,8 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   const drawer=makeDrawer(closedKit,Math.max(.7,startRect.width/startRect.height),face);
   target.add(closedKit.root);
 
-  const hits = [...kit.effects.values()].map(effect=>{
+  const props = [...kit.effects.values()].filter(effect=>play.actions[effect.id]);
+  const hits = props.map(effect=>{
     const box = new Three.Mesh(new Three.BoxGeometry(...effect.size),new Three.MeshBasicMaterial());
     box.visible=false;
     box.position.fromArray(effect.offset);
@@ -107,6 +108,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     return box;
   });
   const activeEffects=new Map();
+  const switches=new Map();
   let handle=0, dead=false, begun=false, close=null;
   let openSince=performance.now(), playSince=null, playTime=still?play.duration:0;
   let closeSince=null, amount=0, selectedCue=-1, hover=null, playing=!still;
@@ -153,6 +155,11 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     begun=true;
     playSince=performance.now();
     onState('open');
+  }
+
+  function switchPosition(state, now) {
+    const progress=still ? 1 : smooth(0,state.duration,now-state.started);
+    return lerp(state.from,1,progress);
   }
 
   function frame(now) {
@@ -206,7 +213,12 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       playTime=clamp((now-playSince)/1000,0,play.duration);
       if(playTime===play.duration) playing=false;
     }
-    animate(playTime,key=>effectAmounts[key]??0,mutedVisually || closeSince!==null);
+    for(const [key,state] of switches){
+      const value=switchPosition(state,now);
+      effectAmounts[key]=value;
+      hasEffects ||= value<1;
+    }
+    animate(playTime,(key,fallback=0)=>effectAmounts[key]??fallback,mutedVisually || closeSince!==null);
     const index=play.lines.findLastIndex(([time])=>time<=playTime);
     if(index!==selectedCue){
       const previous=selectedCue;
@@ -219,11 +231,12 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     renderer.shadowMap.needsUpdate=drawNumber++%3===0 || (!playing&&!hasEffects&&!press);
     renderer.render(scene,camera);
     if(begun && closeSince===null && onMarkers) {
-      for(const effect of kit.effects.values()){
+      for(const effect of props){
         const [x,y,z]=effect.offset;
         marker.set(x+effect.size[0]*.40,y+effect.size[1]*.27,z+.26);
         effect.node.localToWorld(marker).project(camera);
-        onMarkers(effect.id,(marker.x+1)*view.width/2,(1-marker.y)*view.height/2,effect.node.visible);
+        const value=effectAmounts[effect.id]??effect.baseline?.(playTime)??0;
+        onMarkers(effect.id,(marker.x+1)*view.width/2,(1-marker.y)*view.height/2,effect.node.visible,value>=.97);
       }
     }
 
@@ -242,8 +255,11 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   function poke(name) {
     const effect=kit.effects.get(name);
     if(!effect || closeSince!==null || !begun) return;
-    activeEffects.set(name,performance.now());
-    onPoke(name);
+    const now=performance.now();
+    if(effect.baseline){
+      const previous=switches.get(name);
+      if(!previous) switches.set(name,{from:effect.baseline(playTime),started:now,duration:effect.duration*1000});
+    }else activeEffects.set(name,now);
     onSound(effect.sound,.76);
     refresh();
   }
@@ -283,7 +299,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     const prop=press.moved?null:hit(event);
     press=null;
     c.style.cursor=prop?'pointer':still?'default':'grab';
-    if(prop) poke(prop);
+    if(prop) onActivate(prop);
     refresh();
   });
   listen(c,'pointercancel',()=>{press=null;refresh();});
@@ -309,19 +325,9 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   resize();
   return {
     play,
-    props:[...kit.effects.values()].map(({id,label})=>({id,label})),
+    props:props.map(({id,label})=>({id,label})),
     poke,
     refresh,
-    replay() {
-      if(dead||closeSince!==null||!begun) return;
-      if(still){animate(play.duration,()=>0);refresh();return;}
-      activeEffects.clear();
-      selectedCue=-1;
-      playSince=performance.now();
-      playTime=0;
-      playing=true;
-      refresh();
-    },
     close(done) {
       if(close || dead) return;
       close={start:amount,done};

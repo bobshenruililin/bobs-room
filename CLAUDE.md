@@ -64,6 +64,8 @@ Open [the photo sourcebook](docs/redesign/photo-sourcebook/README.md) before the
 
 The review build opens thirteen playable rooms from the existing building. Each room’s furniture and choreography live in its own set. Start with the [recordings and room samples](docs/redesign/ideation/round5/review/README.md).
 
+Give every stage dot a consequence. It can reveal a print, open something the visitor can enter, or go straight to the work. Read the [room actions and examples](docs/redesign/ideation/round5/discoveries/README.md) before adding a prop.
+
 Start with Bob’s existing landing page and slider. The room click pulls a 3D drawer from that building. It unfolds and floats in the middle as a paper theatre. Project details sit to its left on desktop and below it on phones. Read Opus’s plan and review The Interview storyboard before building the first playable scene. [Opus’s plan](docs/redesign/ideation/round5/DRAWER-THEATRE.md) · [The Interview storyboard](docs/redesign/ideation/round5/interview/README.md)
 
 For the original building, room sizing and cast, use the round-three plan and handoff. For the performances, reuse the round-four animation styles and exemplars. [Building plan](docs/redesign/ideation/round3/PLAN.md) · [Astra’s brief](docs/redesign/ideation/round3/ASTRA-BRIEF.md) · [Codex handoff](docs/redesign/ideation/round3/CODEX-HANDOFF.md) · [Films](docs/redesign/ideation/round4/FILMS.md) · [Exploration history](docs/redesign/ideation/README.md)

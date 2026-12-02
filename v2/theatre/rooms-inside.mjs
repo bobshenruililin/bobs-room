@@ -1,5 +1,5 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
-import { shell, table, chair, lamp, shelves } from './scenery.mjs';
+import { shell, table, chair, lamp, shelves, hingedBook } from './scenery.mjs';
 import { cutoutMotion } from './cutout-motion.mjs';
 
 const wood = kit => kit.surface(0xb78a61,'walnut');
@@ -34,10 +34,18 @@ export function interview(kit) {
   const bob=kit.sprite('interview-bob',2.58,-1.89,FLOOR+.19,.35);
   const danceClip=kit.still ? () => false : cutoutMotion(kit,bob,'interview-dance.mp4',2.95,7.13);
   const duck=kit.sprite('panel-duck',1.05,.12,1.03,-1.08);
-  const goat=kit.prop('goat','Make the goat chew',kit.sprite('panel-goat',1.26,1.34,1.05,-1.08),1.2,'pages',[1.12,1.26,.5],[0,.68,.02]);
-  const statue=kit.prop('statue','Raise the scorecard',kit.sprite('panel-statue',1.34,2.48,1.08,-1.27),1.45,'spark',[1.03,1.35,.65],[0,.73,.04]);
-  const score=kit.sign('10',.67,.46,2.50,2.45,-.57,{ink:'#5b353e',size:96});
-  const sheet=kit.sign('CV',.53,.61,1.36,1.85,-.59,{ink:'#593b47'});
+  const goat=kit.sprite('panel-goat',1.26,1.34,1.05,-1.08);
+  const statue=kit.sprite('panel-statue',1.34,2.48,1.08,-1.27);
+  const score=kit.group(2.50,2.45,-.57);
+  kit.prop('score','Raise ten and see the award photo',score,1.35,'spark',[.91,.68,.41],[0,0,0]);
+  kit.block(.73,.50,.028,0,0,0,kit.surface(0xdbc195),score,.02);
+  kit.sign('10',.67,.46,0,0,.017,{ink:'#5b353e',size:96,parent:score});
+  const duckScore=kit.sign('10',.58,.42,.12,1.70,-.56,{ink:'#5b353e',size:96});
+  const cvMotion=t=>smooth(7.0,7.87,t);
+  const sheet=kit.prop('cv','Have the goat raise the CV',kit.group(1.33,1.60,-.49),.64,'pages',[.72,.85,.45],[0,.02,0],cvMotion);
+  kit.block(.63,.79,.028,0,0,0,kit.surface(0xe8d8b6),sheet,.02);
+  kit.sign('CV',.51,.29,0,.18,.018,{ink:'#593b47',background:'#e8d8b6',size:74,parent:sheet});
+  for(let i=0;i<4;i++)kit.block(.36-i*.027,.013,.014,-.02,-.044-.092*i,.02,kit.surface(0xa18376),sheet);
   const papers=Array.from({length:11},(_,i)=>kit.block(.32+(i%3)*.09,.29,.019,0,0,0,kit.surface(i%3===0?0xc5a67e:0xe8d4ac),undefined,.01));
   const quip=kit.sign('?',.27,.3,.02,2.20,-.80,{size:115});
   return (time,fx,quiet) => {
@@ -47,17 +55,17 @@ export function interview(kit) {
     bob.position.set(-1.93+.81*dance+(hasClip?0:.21*feet),.45+(hasClip?0:.22*Math.abs(feet)),.42+.43*dance);
     bob.rotation.set(hasClip?0:.04*feet,.22-.57*dance,hasClip?0:.12*feet);
     duck.rotation.z=-.17*pulse(.38,.84,2.25,2.91,time);
-    const bite = smooth(6.65,7.45,time);
-    goat.rotation.z=-.17*bite+.11*Math.sin(fx('goat')*32)*fx('goat');
-    goat.position.y=1.04-.08*bite+.065*Math.sin(fx('goat')*30)*fx('goat');
-    statue.rotation.y=-.19*smooth(6.1,6.9,time)-.19*fx('statue');
-    score.visible=time>6.14 || fx('statue')>0;
-    score.position.y=2.05+.65*Math.max(smooth(6.13,7.1,time),fx('statue'));
-    score.rotation.z=.15-.12*fx('statue');
-    sheet.visible=time>5.85;
-    sheet.position.y=1.56+.24*bite;
-    sheet.scale.set(1,1-.72*smooth(7.44,8.38,time)+.18*fx('goat'),1);
-    sheet.rotation.z=-.39-.2*bite;
+    const showCV=fx('cv',cvMotion(time));
+    goat.rotation.z=-.12*showCV;
+    goat.position.y=1.04+.08*showCV;
+    const raise=Math.max(smooth(6.13,7.1,time),.82*fx('score'));
+    statue.rotation.y=-.19*raise;
+    score.position.y=1.66+1.01*raise+.14*fx('score');
+    score.rotation.z=.15-.20*fx('score');
+    duckScore.position.y=1.47+1.07*raise;
+    duckScore.rotation.z=-.09*raise;
+    sheet.position.set(1.37,1.46+1.06*showCV,-.42+.26*showCV);
+    sheet.rotation.set(-1.13*(1-showCV),.13*showCV,-.09*showCV);
     quip.visible=time>.32&&time<2.45;
     quip.position.y=2.23+.22*smooth(.35,.91,time);
     for(let i=0;i<papers.length;i++){
@@ -88,21 +96,16 @@ export function gallery(kit) {
   arch.scale.x=1.56;
   for(const x of [-2.12,2.12]) kit.block(.23,1.80,.2,x,1.44,-3.33,limestone,undefined,.023);
   for(let i=0;i<3;i++) kit.block(2.25-i*.24,.23,1.11-i*.12,.10,.35+i*.21,-1.66,cork,undefined,.045);
-  const statue=kit.prop('statue','Ask the statue to pose',kit.sprite('museum-statue',2.27,.06,.91,-1.72),1.6,'pages',[1.55,2.25,.50],[0,1.12,0]);
+  const statue=kit.prop('statue','See the museum photographs',kit.sprite('museum-statue',2.27,.06,.91,-1.72),1.6,'pages',[1.55,2.25,.50],[0,1.12,0]);
   const bob=kit.sprite('p03b',2.52,-1.28,FLOOR,.86,{flip:true});
-  const cone=kit.prop('guard','Call the museum guard',kit.group(2.75,FLOOR,1.95),1.2,'spark',[.81,1.58,.61],[0,.79,0]);
-  kit.round(.43,1.01,0,.51,0,kit.surface(0xa05c40),cone,.14);
-  for(const x of [-.105,.105]) kit.ball(.042,.044,.029,x,.73,.245,black,cone);
   railRopes(kit,black,kit.surface(0x8c4c4d));
   return (t,fx)=>{
     const answer=pulse(.65,1.44,4.9,7.7,t);
     const exchange=beat(t,2.55,6.05,3.15)+beat(t,.6,2.8,1.4)*.34;
-    bob.rotation.z=-.26*exchange-.13*answer;
+    bob.rotation.z=-.26*exchange-.13*answer-.18*fx('statue');
     bob.rotation.y=.26*answer;
     statue.rotation.z=.23*exchange-.13*smooth(5.95,6.56,t)+.26*fx('statue');
     statue.rotation.y=.19*answer+.35*fx('statue');
-    cone.position.x=2.89-smooth(5.78,6.88,t)*.69-.51*fx('guard');
-    cone.rotation.z=.07*beat(t,5.85,7.3,6)+.25*fx('guard');
   };
 }
 
@@ -124,12 +127,12 @@ export function darkroom(kit) {
   kit.block(2.33,.03,.78,.40,1.259,0,kit.surface(0x6d514a,'',.42),bench,.01);
   for(const x of [-.79,1.59]) kit.block(.091,.08,1.02,x,1.258,0,red,bench);
   kit.barrel([[1.36,1.22,-.25],[1.36,1.62,-.25],[1.54,1.65,-.22],[1.70,1.54,-.15]],.045,steel,bench);
-  const safelight=kit.prop('light','Switch the safe light',lamp(kit,-2.72,FLOOR,-1.37,steel,red,{height:2.60}),1.7,'spark',[1.0,1.02,.80],[.31,2.09,0]);
+  lamp(kit,-2.72,FLOOR,-1.37,steel,red,{height:2.60});
   const glow = new Three.PointLight(0xf75146,7.8,6.5,2);
   glow.position.set(-2.37,2.58,-1.24);kit.root.add(glow);
   kit.barrel([[-3.88,3.02,-2.46],[-2.19,2.78,-1.31],[-.39,2.69,-.11],[1.67,2.98,1.46]],.017,steel);
   const paper=kit.group(.88,2.1,-.06);
-  kit.prop('prints','Flutter the drying prints',paper,1.75,'pages',[2.45,1.18,2.0],[-.55,.28,0]);
+  kit.prop('prints','See the original darkroom photo',paper,1.75,'pages',[2.45,1.18,2.0],[-1.20,.28,0]);
   const photos=Array.from({length:6},(_,i)=>{
     const sheet=kit.group(-2.97+i*.72,.39,-2.0+i*.59,paper);
     kit.block(.43,.62,.023,0,0,0,kit.surface(i%2?0xe8baa3:0xd69884),sheet);
@@ -137,11 +140,18 @@ export function darkroom(kit) {
     kit.block(.064,.17,.062,0,.36,0,timber,sheet);
     return sheet;
   });
+  const writingDesk=table(kit,{x:2.57,z:1.43,width:1.92,depth:1.25,height:.75,wood:timber});
+  const {book,cover}=hingedBook(kit,{parent:writingDesk,x:.09,y:.838,z:0,cloth:kit.surface(0x723d4d,'linen'),
+    coverLabel:'YAN’S NOTEBOOK',leftLabel:'SIX FLIGHTS',rightLabel:'MONDAY'});
+  const pencil=kit.round(.027,.51,.58,.853,.29,kit.surface(0xb2a074),writingDesk,.025);
+  pencil.rotation.z=Math.PI/2;
+  const openNotebook=t=>smooth(7.34,8.78,t);
+  kit.prop('notebook','Open Yan’s notebook',book,.66,'pages',[1.63,.89,.94],[-.30,.25,.08],openNotebook);
   const bob=kit.sprite('p34',2.58,-1.78,FLOOR,.05);
   return (t,fx)=>{
     const charge=smooth(5.0,7.96,t);
-    glow.intensity=7.6+2.1*Math.sin(t*.7)+14*fx('light');
-    safelight.rotation.y=.32*fx('light');
+    glow.intensity=7.6+2.1*Math.sin(t*.7);
+    cover.rotation.z=2.99*fx('notebook',openNotebook(t));
     bob.rotation.z=-.17*pulse(.38,1.22,2.25,3.67,t)+.17*charge;
     photos.forEach((print,i)=>{
       const fly=smooth(5.05+i*.12,8.3+i*.11,t);
@@ -186,16 +196,17 @@ export function kitchen(kit) {
   kit.block(1.56,2.65,.13,-.76,1.32,0,cream,door,.062);
   kit.block(1.44,.014,.15,-.77,1.19,.026,steel,door);
   kit.block(.058,.46,.09,-1.29,1.58,.10,steel,door,.02);
-  kit.prop('fridge','Open the fridge',door,2.2,'drawer',[1.48,2.56,.58],[-.76,1.3,.07]);
-  const duck=kit.prop('duck','Make the duck quack',kit.sprite('kitchen-duck',.87,2.47,1.05,-1.73),1.15,'duck',[.94,.92,.58],[0,.48,.04]);
+  const fridgeSwing=t=>pulse(.9,2.06,4.35,5.95,t);
+  kit.prop('fridge','Open the fridge and see the photo',fridge,.62,'drawer',[1.52,2.56,1.44],[0,1.3,.07],fridgeSwing);
+  const duck=kit.sprite('kitchen-duck',.87,2.47,1.05,-1.73);
   const bob=kit.sprite('p26b',2.64,-.91,FLOOR,.76);
   const menu=kit.sign('MENU',.64,.47,-1.44,1.88,.99);
   return (t,fx)=>{
-    const open=Math.max(pulse(.9,2.06,4.35,5.95,t),fx('fridge'));
+    const open=fx('fridge',fridgeSwing(t));
     const jump=smooth(2.05,5.39,t);
     door.rotation.y=open*1.49;
-    duck.position.set(2.46-3.36*jump,1.07+(FLOOR+2.32-1.07)*jump+Math.sin(jump*Math.PI)*.91+fx('duck')*.27,-1.74+2.57*jump);
-    duck.rotation.z=.28*beat(t,2.12,5.76,3.15)+.29*fx('duck');
+    duck.position.set(2.46-3.36*jump,1.07+(FLOOR+2.32-1.07)*jump+Math.sin(jump*Math.PI)*.91,-1.74+2.57*jump);
+    duck.rotation.z=.28*beat(t,2.12,5.76,3.15);
     bob.rotation.z=.16*beat(t,2.2,5.96,2);
     bob.rotation.y=-.22*smooth(2.04,2.61,t);
     menu.visible=t>=5.12;
@@ -210,39 +221,32 @@ export function reading(kit) {
   chair(kit,-.97,-.74,-.38,plush,dark,{width:1.6,depth:1.20});
   const side=table(kit,{x:2.7,z:-.56,width:1.2,depth:1.07,height:.67,wood:dark});
   kit.block(.51,.13,.27,0,.77,.12,kit.surface(0xad6755,'linen'),side,.014);
-  const lampNode=kit.prop('lamp','Switch on the branching lamp',lamp(kit,2.52,FLOOR,-1.76,gold,kit.surface(0xd5a04e),{height:2.42}),2.1,'spark',[.9,1.3,1],[.27,1.93,0]);
+  const lampNode=kit.prop('lamp','Light the poster',lamp(kit,2.52,FLOOR,-1.76,gold,kit.surface(0xd5a04e),{height:2.42}),2.1,'spark',[.9,1.2,1],[.29,1.96,0]);
   const bulb=new Three.PointLight(0xf8a05c,9.5,5.2,2);
   bulb.position.set(2.82,2.42,-1.73);kit.root.add(bulb);
   const bob=kit.sprite('p67b',2.58,-1.50,FLOOR,.67);
-  const goat=kit.prop('goat','Feed the goat a page',kit.sprite('reader-goat',1.16,1.0,.40,-.12),1.55,'pages',[1.28,1.16,.65],[0,.63,.15]);
-  const page=kit.sign('A B C',.48,.36,.95,1.53,.14,{size:53,parent:kit.root});
-  const lines=[];
-  for(const [origin,color] of [[2.08,0xe9a766],[.16,0x9fb5cf]]) {
-    const branch=kit.group(origin,1.78,-3.27);
-    for(let i=0;i<3;i++){
-      const y=(i-1)*.62;
-      const mat=new Three.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.24,roughness:.74});
-      kit.barrel([[0,-1.08,0],[.0,-.46,.009],[.48,y*.6,.018],[.84,y,.028],[1.0,y+.15,.028]],.035,mat,branch);
-      kit.ball(.085,.085,.04,1.00,y+.15,.028,mat,branch);
-    }
-    lines.push(branch);
-  }
+  const goat=kit.sprite('reader-goat',1.27,1.02,.45,-.18);
+  const poster=kit.group(1.24,.83,.52);
+  const sample=new URL('../work/synapse-preview.webp',import.meta.url);
+  kit.block(1.93,.77,.039,0,0,0,kit.surface(0xe3caa1),poster,.016);
+  kit.surfacePlane(1.76,.543,0,.045,.024,new Three.MeshBasicMaterial({map:kit.texture(sample),toneMapped:false}),poster);
+  kit.block(1.25,.017,.013,0,-.302,.024,kit.surface(0x9c7868),poster);
+  const liftPoster=t=>smooth(4.4,6.15,t);
+  const goatTap=kit.prop('goat','Lift the goat’s poster',kit.group(),.69,'pages',[1.53,1.0,.66],[0,0,0],liftPoster);
+  const muzzle=new Three.Vector3();
   return(t,fx)=>{
     const read=pulse(.52,1.13,2.48,3.2,t);
-    const eat=smooth(2.52,3.92,t);
-    const light=Math.max(pulse(4.08,5.35,7.20,8.14,t),fx('lamp'));
-    bob.rotation.z=-.12*read+.16*eat;
-    goat.rotation.z=-.19*eat+.14*Math.sin(fx('goat')*26)*fx('goat');
-    goat.position.y=.52+.12*fx('goat');
-    page.visible=t>1.02;
-    page.scale.y=1-.72*eat+.22*fx('goat');
-    page.rotation.z=.44*eat;
+    const lift=fx('goat',liftPoster(t));
+    const light=Math.max(smooth(3.83,5.35,t),fx('lamp'));
+    bob.rotation.z=-.12*read+.05*lift;
+    goat.rotation.set(-.37*lift,.22*lift,.13*read-.16*lift);
+    goat.position.y=.45+.23*lift;
+    poster.position.set(1.21+.17*lift,.77+.81*lift,.44+.25*lift);
+    poster.rotation.set(-1.26*(1-lift),.13*lift,.08*lift);
+    poster.visible=lift>.10;
+    muzzle.copy(goat.position).y+=.66;
+    goatTap.position.copy(muzzle).lerp(poster.position,smooth(.55,1,lift));
     lampNode.rotation.y=.27*fx('lamp');
-    bulb.intensity=8+15*light;
-    lines.forEach((line,i)=>{
-      const amount=i===0?Math.max(light,.54*smooth(5.25,6.65,t)):light;
-      line.visible=amount>.02;
-      line.scale.setScalar(.40+amount*.60);
-    });
+    bulb.intensity=6+23*light;
   };
 }

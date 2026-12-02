@@ -1,5 +1,6 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, rail, chair, table } from './scenery.mjs';
+import { drawTravelMap, loadMap } from '../../travel.mjs';
 
 const baseWood = kit => kit.surface(0xa78463,'walnut');
 const blueMetal = kit => kit.surface(0x57819a,'',.29);
@@ -31,21 +32,21 @@ export function roof(kit) {
     kit.barrel([[x,.55,-1.12],[x,.83,-.33],[x,1.0,.22],[x,.87,1.02],[x,.63,1.63]],.055,blue);
   }
   const bob=kit.sprite('p40b',2.10,1.28,.68,.48);
-  const bird=kit.prop('pigeon','Send the pigeon flying',kit.sprite('roof-pigeon',.60,-1.46,1.18,-2.62),1.78,'pages',[.81,.68,.51],[0,.33,.065]);
+  const bird=kit.prop('pigeon','See the rooftop inspiration photo',kit.sprite('roof-pigeon',.60,-1.46,1.18,-2.62),1.78,'pages',[.81,.68,.51],[0,.33,.065]);
   const light=kit.group(3.17,.35,1.70);
   kit.block(.44,.34,.42,0,.17,0,frame,light,.06);
   kit.round(.22,.32,0,.433,0,kit.surface(0x9b7848,'',.39),light,.18).rotation.x=.55;
-  kit.prop('spotlight','Swing the spotlight',light,2,'spark',[.77,.72,.67],[0,.43,0]);
   const spot = new Three.SpotLight(0xffdd8c,42,8,.45,.8,1.6);
   spot.position.set(3.16,2.65,2.59);kit.root.add(spot,spot.target);
   const cards=['BOB SHEN','PUBLIC HEALTH','BUILDS THINGS','…ALSO WRITES'].map((line,i)=>
     kit.sign(line,2.04,.53,-1.18,2.41,-.17,{size:62,background:['#efd4a0','#eac99a','#d0d7c7','#e3aa6d'][i]}));
+  kit.prop('card','Meet Bob',cards[0],.6,'pages',[2.03,.54,.21],[-.14,-.12,0]);
   return(t,fx)=>{
     const flutter=Math.max(pulse(.18,1.08,1.64,2.65,t),fx('pigeon'));
     bird.position.set(-1.47+flutter*2.59,1.18+flutter*.93,-2.61+flutter*1.47);
     bird.rotation.z=.26*Math.sin(Math.PI*flutter);
-    light.rotation.y=.71*fx('spotlight')+.28*flutter;
-    spot.target.position.set(1.4+fx('spotlight')*2.1,.52,-.2+flutter);
+    light.rotation.y=.28*flutter;
+    spot.target.position.set(1.4,.52,-.2+flutter);
     bob.rotation.z=.075*beat(t,1.32,3.4,2);
     cards.forEach((card,i)=>{
       const a=2.10+i*.87,b=smooth(a,a+.58,t);
@@ -73,36 +74,32 @@ export function balcony(kit) {
   }
   const couch=chair(kit,-1.67,-.41,-.42,kit.surface(0xbec3a2,'linen'),wood,{width:1.46,depth:1.61});
   couch.rotation.x=-.047;
+  kit.prop('chair','See the deckchair photo',couch,1.1,'pages',[1.52,.98,1.12],[-.45,.58,.24]);
   const bob=kit.sprite('balcony-bob',1.62,-1.73,.34,.07);
-  const map=kit.group(-1.57,1.72,.45);
-  kit.block(.91,.021,.62,0,0,0,kit.surface(0xe3d7a6,'plaster'),map,.009);
-  for(let i=0;i<3;i++)kit.block(.68,.006,.016,0,.018,-.2+i*.2,kit.surface(0x9c9a75),map);
-  const bench=table(kit,{x:1.80,z:-.03,width:2.38,depth:1.42,height:.80,wood});
-  const sheet=kit.block(1.62,.035,1.03,0,.909,.03,kit.surface(0xf1ca6c),bench,.013);
-  const marks=kit.group(0,.951,0,bench);
-  for(let i=0;i<19;i++){
-    kit.ball(.025,.016,.024,(i%5-2)*.274+Math.sin(i)*.065,.023,(Math.floor(i/5)-1.43)*.245+Math.cos(i)*.033,kit.surface(0x695730),marks);
-  }
-  const lens=kit.group(1.52,1.17,.11);
-  kit.ring(.44,.057,0,0,0,brass(kit),lens);
-  kit.barrel([[.31,-.31,0],[.68,-.67,0]],.054,wood,lens);
-  kit.prop('lens','Inspect the yellow sheet',lens,2.12,'pages',[1.3,1.22,.71],[.12,-.08,0]);
-  const leaves=kit.group(2.54,1.26,1.92);
-  for(let i=0;i<5;i++)kit.ball(.16,.033,.093,.18*Math.sin(i),i*.1,.17*i,grass,leaves).rotation.set(.26*i,i*.43,-.18*i);
-  kit.prop('wind','Send a gust through the leaves',leaves,1.65,'pages',[1.42,.94,1.15],[0,.31,.35]);
+  table(kit,{x:1.76,z:.11,width:2.43,depth:1.41,height:.80,wood});
+  const map=kit.prop('map','Unfold the travel atlas',kit.group(-1.56,1.68,.73),1.1,'pages',[1.92,.43,1.08],[0,.10,0]);
+  kit.block(1.85,.047,1.04,0,0,0,kit.surface(0xe8d3a6,'plaster'),map,.018);
+  const canvas=document.createElement('canvas');
+  const texture=new Three.CanvasTexture(canvas);
+  texture.colorSpace=Three.SRGBColorSpace;
+  texture.magFilter=Three.NearestFilter;
+  const mapFace=kit.surfacePlane(1.70,.85,0,.028,0,new Three.MeshBasicMaterial({map:texture,toneMapped:false}),map);
+  mapFace.rotation.x=-Math.PI/2;
+  mapFace.visible=false;
+  loadMap().then(data=>{
+    if (kit.disposed) return;
+    drawTravelMap(canvas,data);
+    texture.needsUpdate=true;
+    mapFace.visible=true;
+    kit.invalidate();
+  }).catch(()=>{});
   return(t,fx)=>{
     const chase=smooth(1.87,4.69,t);
     const land=smooth(4.55,6.12,t);
-    map.position.set(-1.57+chase*3.31,1.71+Math.sin(chase*Math.PI)*1.34-land*.61,.42+Math.sin(chase*3.4)*.98);
-    map.rotation.set(.18+chase*5.92,.22*chase,.2*Math.sin(chase*7.2));
-    map.visible=t<5.59;
-    bob.rotation.z=.11*beat(t,1.96,5.64,1.8);
-    marks.visible=sheet.visible=t>=5.49;
-    lens.rotation.x=-.83*Math.max(land*.48,fx('lens'));
-    lens.position.y=1.56+fx('lens')*.46;
-    lens.position.x=1.47-.33*fx('lens');
-    leaves.position.y=.91+1.37*Math.max(pulse(1.82,2.77,3.4,4.31,t),fx('wind'));
-    leaves.rotation.set(.38*t+fx('wind')*2.5,fx('wind')*3.4,.6*beat(t,1.8,5.5,3.2));
+    map.position.set(-1.57+chase*3.33,1.69+Math.sin(chase*Math.PI)*1.31-land*.59+.19*fx('map'),
+      .70-.59*chase+Math.sin(chase*Math.PI)*.86);
+    map.rotation.set(-.59*(1-land)+.67*Math.sin(chase*Math.PI)-.30*fx('map'),.22*chase,.16*Math.sin(chase*6.28));
+    bob.rotation.z=.11*beat(t,1.96,5.64,1.8)-.05*fx('chair');
   };
 }
 
@@ -127,8 +124,8 @@ export function finish(kit) {
   });
   const runner=kit.sprite('p19',2.51,-.62,FLOOR+ .06,2.45);
   const heart=kit.sprite('p21',2.36,-.58,FLOOR+.04,-.46);
-  const pip=kit.prop('pip','Make Pip bounce',kit.sprite('crochet-pip',1.21,1.27,.29,.92),1.05,'spark',[1.41,1.28,.65],[0,.58,0]);
-  const cloud=kit.prop('cloud','Shake the rain cloud',kit.sprite('rain-cloud',1.11,1.29,2.6,-1.30),1.9,'pages',[1.62,1.21,.68],[0,.59,0]);
+  const pip=kit.prop('pip','Follow Pip into Pocket Rain',kit.sprite('crochet-pip',1.21,1.27,.29,.92),1.05,'spark',[1.17,1.28,.65],[0,.58,0]);
+  const cloud=kit.prop('cloud','See the finish-line photo',kit.sprite('rain-cloud',1.11,1.29,2.6,-1.30),1.9,'pages',[1.62,1.21,.68],[0,.59,0]);
   const droplets=Array.from({length:17},(_,i)=>kit.ball(.042,.17,.045,0,0,0,kit.surface([0xb1cad0,0xbacdcc,0xdcc087][i%3])));
   table(kit,{x:3.45,z:1.18,width:.98,depth:.90,height:.58,wood:baseWood(kit)});
   for(const z of [.95,1.42]){
@@ -143,8 +140,8 @@ export function finish(kit) {
     runner.position.set(-.65+.39*finish,FLOOR+.043+.18*Math.abs(beat(t,.32,3.59,7)),2.46-3.25*finish);
     runner.rotation.z=.075*beat(t,.32,3.62,5);
     tapes.forEach((tape,i)=>tape.rotation.y=(i?1:-1)*1.43*smooth(2.87,3.61,t));
-    pip.visible=t>4.76||fx('pip')>0;
-    pip.position.y=FLOOR+.20+1.65*(1-smooth(4.76,5.55,t))+.27*Math.max(fx('pip'),Math.abs(beat(t,5.54,6.65,4.6)));
+    pip.visible=t>4.76;
+    pip.position.y=FLOOR+.20+1.65*(1-smooth(4.76,5.55,t))+.27*Math.abs(beat(t,5.54,6.65,4.6));
     cloud.position.y=2.27+.4*splash+.16*fx('cloud');
     cloud.rotation.z=.18*fx('cloud');
     droplets.forEach((drop,i)=>{
@@ -171,7 +168,7 @@ export function cabin(kit) {
   }
   kit.block(3.41,.22,1.36,0,2.27,-.16,walnut,hearth,.06);
   kit.block(2.11,.78,.55,0,2.76,-.44,stone,hearth,.074);
-  const log=kit.prop('log','Roll the log to the hearth',kit.group(-2.42,1.14,1.31),1.95,'drawer',[1.78,.72,.77],[0,0,0]);
+  const log=kit.prop('log','See the sunset photo',kit.group(-2.42,1.14,1.31),1.95,'drawer',[1.78,.72,.77],[-.46,-.04,0]);
   const body=kit.round(.21,1.62,0,0,0,logMat,log,.172,15);
   body.rotation.z=Math.PI/2;
   for(const x of [-.81,.81]){
@@ -180,7 +177,9 @@ export function cabin(kit) {
     kit.ring(.096,.011,x,0,0,walnut,log).rotation.y=Math.PI/2;
   }
   const bob=kit.sprite('cabin-bob',2.68,-2.21,FLOOR,.73);
-  const flame=kit.prop('fire','Wake the fire',kit.group(.75,.68,-1.26),2.1,'spark',[1.55,1.73,1.55],[0,.53,.11]);
+  const flareMotion=t=>smooth(4.06,6.41,t);
+  const fireTap=kit.prop('fire','Fan the fire into rays',kit.group(.75,1.24,-1.26),.75,'spark',[3.05,2.48,1.25],[-.44,.29,.12],flareMotion);
+  const flame=kit.group(.75,.68,-1.26);
   const spark=new Three.PointLight(0xff9860,22,5.4,2);
   spark.position.set(0,.72,.30);flame.add(spark);
   const rays=kit.group(.96,1.25,-1.58);
@@ -198,7 +197,9 @@ export function cabin(kit) {
   return(t,fx)=>{
     const put=smooth(.48,3.07,t);
     const ignite=Math.max(smooth(2.39,3.73,t),fx('fire'));
-    const flare=Math.max(smooth(4.06,6.41,t),fx('fire')*.93);
+    const flare=fx('fire',flareMotion(t));
+    fireTap.position.y=1.24+.57*flare;
+    fireTap.position.z=-1.35+.43*flare;
     log.position.set(-2.52+3.16*put+.27*fx('log'),2.97-2.39*put+.48*Math.sin(put*Math.PI)+.24*fx('log'),1.13-2.53*put);
     log.rotation.set(.23*fx('log'),.84*put,.38*(1-put)+fx('log')*.58);
     bob.rotation.z=-.15*beat(t,.42,3.48,1.83);

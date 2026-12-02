@@ -56,11 +56,6 @@ body.fit{overflow:hidden}
 .building-sound button{min-height:44px;min-width:44px;padding:0 .6rem;border:0;background:transparent;color:#282221;font:700 .83rem/1.15 Inter,sans-serif}
 .building-sound button:focus-visible{outline:2px solid #38568c;outline-offset:-3px}
 .building-sound [data-replay-music]{border-left:1px solid #7e72544f}
-.sound-demo{display:none}
-@media(min-width:960px) and (orientation:landscape){
-  .sound-demo{display:inline-flex;align-items:center;min-height:44px;color:#fff7dc;font:700 .81rem/1.2 Inter,sans-serif;text-underline-offset:.2em;text-shadow:0 1px 2px #231b28,0 0 5px #231b28}
-  .sound-demo:focus-visible{outline:3px solid #fff1cf;outline-offset:2px}
-}
 body.open .building-sound,.clean .building-sound{display:none}
 .cell img.fig{position:absolute;pointer-events:none;transform-origin:50% 100%;
  filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
@@ -152,7 +147,6 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </head>
 <body>
 <div class="building-sound">
-<a class="sound-demo" href="../../../../docs/redesign/ideation/round8/desktop-entrance.mp4">Watch sound demo</a>
 <span data-music-for="building" hidden><button type="button" data-sound aria-label="Music" aria-pressed="true">Sound on</button><button type="button" data-replay-music aria-label="Replay entrance">↻</button></span>
 </div>
 <audio id="room-waltz" preload="none"></audio>
@@ -188,18 +182,22 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 <dialog id="theatre-view" aria-labelledby="theatre-title">
   <button type="button" class="theatre-close">← Building</button>
   <div class="theatre-world"></div>
-  <div class="theatre-markers" aria-hidden="true"></div>
   <div class="theatre-centre"><img class="theatre-still" alt="" hidden></div>
   <article class="theatre-info">
     <h2 id="theatre-title"></h2>
     <p class="theatre-bridge"></p>
     <p class="theatre-credit"></p>
     <a class="theatre-destination"></a>
+    <button type="button" class="theatre-destination" data-open-reveal hidden></button>
   </article>
-  <div class="theatre-controls">
-    <p class="theatre-caption" aria-live="polite"></p>
-    <div class="theatre-actions" aria-label="Theatre actions"></div>
-  </div>
+  <p class="theatre-caption" aria-live="polite"></p>
+  <div class="theatre-markers"></div>
+  <dialog id="theatre-reveal" class="theatre-reveal">
+    <div class="reveal-paper">
+      <button type="button" class="reveal-close" aria-label="Close this view">×</button>
+      <div class="reveal-content"></div>
+    </div>
+  </dialog>
 </dialog>
 <script src="../../../../v2/work/destinations.js"></script>
 <script src="room-films.js"></script>
@@ -213,15 +211,15 @@ const WORLD='world-building.webp';
 // Rooms decomposed from the building (production: each room is generated as its own image with bleed)
 const ROOF={r:[40,22,960,250],cast:[{id:'p40b',a:.566,cx:700,h:185},{id:'p19',a:.504,cx:380,h:150,top:36}]};
 const R=[
- {n:'Gallery',to:'Side quest',r:[55,285,345,525],c:{id:'p03b',a:.597,cx:150,h:150},say:'the statue is not impressed.',cr:'Six statues, six answers',ph:['03','64','69','65']},
+ {n:'Gallery',to:'Answer the museum',r:[55,285,345,525],c:{id:'p03b',a:.597,cx:150,h:150},say:'the statue is not impressed.',cr:'Museum photographs',ph:['03','64','69','65']},
  {n:'Darkroom',to:'Six Flights',r:[358,285,645,525],c:{id:'p34',a:.63,cx:120,h:200},say:'developing…',cr:'Course films · group project',ph:['34']},
- {n:'Kitchen',to:'Eating Simulator',r:[655,285,945,525],c:{id:'p26b',a:.447,cx:95,h:205,flip:1},say:'today’s special: one duck.',cr:'A finished game',ph:['26','17']},
+ {n:'Kitchen',to:'The museum fridge',r:[655,285,945,525],c:{id:'p26b',a:.447,cx:95,h:205,flip:1},say:'today’s special: one duck.',cr:'Museum photographs',ph:['26','17']},
  {n:'Train',to:'Crossing Lives',r:[55,543,345,775],c:{id:'p63',a:.432,cx:150,h:190},say:'next stop: the other side.',cr:'Research: Jamie Ko · interactive visualisation: Bob',ph:['63']},
  {n:'Stage',to:'CV',r:[358,543,645,775],c:{id:'p09',a:.352,cx:143,h:200},say:'I’d like to thank the fridge.',cr:'Education, research, awards (incl. City Literary Awards 2026) · PDF',ph:['09']},
  {n:'Gym',to:'Asterwind',r:[655,543,945,775],c:{id:'p54',a:1.524,cx:140,h:140},say:'holding it together.',cr:'Leadership paper theatre · group project',ph:['54']},
  {n:'Library',to:'Heat & Health',r:[55,795,345,1022],c:{id:'p52',a:.348,cx:145,h:195},say:'it’s getting hot in here.',cr:'Laidlaw research · Hong Kong',ph:['52']},
- {n:'Reading room',to:'Glutamate Atlas',r:[358,795,645,1022],c:{id:'p67b',a:.337,cx:185,h:218},say:'baa.',cr:'Research visualisation · pairing to confirm',ph:['67']},
- {n:'Balcony',to:'GX Board Counter',r:[655,795,945,1022],c:{id:'p15',a:1.225,cx:200,h:150},say:'do not disturb.',cr:'Technology for people · pairing to confirm',ph:['15']},
+ {n:'Reading room',to:'Glutamate Atlas',r:[358,795,645,1022],c:{id:'p67b',a:.337,cx:185,h:218},say:'baa.',cr:'Interactive research poster',ph:['67']},
+ {n:'Balcony',to:'Travel',r:[655,795,945,1022],c:{id:'p15',a:1.225,cx:200,h:150},say:'do not disturb.',cr:'Places I’ve been',ph:['15']},
  {n:'Finish line',to:'Pocket Rain',r:[55,1040,345,1285],c:{id:'p21',a:.5,cx:145,h:205},say:'10K. heart full.',cr:'GX Foundation story',ph:['21','33']},
  {n:'Log cabin',to:'Carryistic',r:[358,1040,645,1285],c:{id:'p76',a:.626,cx:110,h:210},say:'carry-istic.',cr:'Designed & built by Bob · art & photography by Carry',ph:['76','47']},
  {n:'Meditation',to:'The original room',r:[655,1040,945,1285],c:{id:'p85',a:.594,cx:110,h:180},say:'ommm… the old room is through here.',cr:'Bob’s Room V1',ph:['85','78']},
@@ -450,12 +448,6 @@ function preparePhoto(room,index){
     if(ticket!==photoTicket||active!==room)return;
     $('fphoto').replaceWith(img);
     const link=$('photo-detail');
-    if(room.n==='Gallery'){
-      const printNames={'03':'open-palms','64':'the-offering','69':'a-hand-for-the-angel','65':'ready-for-the-catch'};
-      const next=new URL(BobDestinations.destinationFor('Gallery'));
-      if(id!=='03')next.searchParams.set('photo',printNames[id]);
-      $('fgo').href=next.href;
-    }
     link.href=id==='34'?'frames/detail/34.jpg':path;
     link.setAttribute('aria-label','Open full-size photograph in a new tab: '+img.alt);
     link.title='Open full-size photograph';
@@ -499,12 +491,8 @@ async function showProof(room,stay){
   }
 }
 $('fgo').addEventListener('click',event=>{
-  const link=event.currentTarget;
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   BobScore.stop();
-  if(!link.href.startsWith('mailto:')||!window.BobContact)return;
-  event.preventDefault();
-  BobContact.open({title:'Try Eating Simulator',href:link.href,returnFocus:link});
 });
 async function open(room,stay,fromURL=false,resume=null){
   if(!room)return;
@@ -569,7 +557,7 @@ async function open(room,stay,fromURL=false,resume=null){
     BobScore.select(slug(room),restoredNote?{playing:false}:undefined);
     F.classList.add('projecting');$('fs').style.opacity=0;
     $('fx').focus({preventScroll:true});
-    const localPage=room===roofRoom||room.n==='Gallery';
+    const localPage=room===roofRoom;
     if(!localPage){
       $('fd').hidden=room.ph.length<2;
       $('fp').hidden=true;

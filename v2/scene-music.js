@@ -8,7 +8,7 @@ window.BobScore = (() => {
   audio.preload = 'none';
   let room = document.body.dataset.scene || 'building';
   let enabled = true, pending = false, blocked = false, played = false, generation = 0;
-  let tail;
+  let tail, startDrops;
   try {
     const saved = localStorage.getItem(key);
     enabled = saved === null ? sessionStorage.getItem('room-score-enabled') !== 'no' : saved === 'on';
@@ -19,7 +19,7 @@ window.BobScore = (() => {
       const building = group.dataset.musicFor === 'building';
       group.hidden = !room || building !== (room === 'building');
       const toggle = group.querySelector('[data-sound]');
-      toggle.textContent = enabled ? 'Sound off' : 'Sound on';
+      toggle.textContent = enabled && !blocked ? 'Sound off' : 'Sound on';
     }
   }
   function stop() {
@@ -30,20 +30,30 @@ window.BobScore = (() => {
     update();
   }
   function play(at = 0) {
-    if (!room || !enabled || document.hidden) return;
+    if (!room || !enabled) return Promise.resolve(false);
+    if (document.hidden) {
+      blocked = true;
+      update();
+      return Promise.resolve(false);
+    }
     clearTimeout(tail);
     const ticket = ++generation;
-    const file = room === 'building' ? 'room-waltz.mp3' : 'rooms/' + room + '.mp3';
+    const entrance = room === 'building';
+    const file = entrance ? (startDrops ? 'room-arrival.mp3' : 'room-waltz.mp3') : 'rooms/' + room + '.mp3';
     const url = new URL(file, root).href;
     if (audio.src !== url) audio.src = url;
     audio.currentTime = at;
     blocked = false;
     pending = true;
     update();
-    audio.play().then(() => {
-      if (ticket === generation) played = true;
+    return audio.play().then(() => {
+      if (ticket !== generation) return false;
+      played = true;
+      if (entrance) startDrops?.(audio);
+      return true;
     }).catch(error => {
       if (ticket === generation && error.name === 'NotAllowedError') blocked = true;
+      return false;
     }).finally(() => {
       if (ticket === generation) { pending = false; update(); }
     });
@@ -56,7 +66,7 @@ window.BobScore = (() => {
     window.dispatchEvent(new Event('bob-sound-change'));
   }
   function retry() {
-    if (blocked) play(audio.currentTime);
+    if (blocked) play(room === 'building' && startDrops ? 0 : audio.currentTime);
   }
   document.addEventListener('click', retry);
   document.addEventListener('keydown', event => {
@@ -64,6 +74,7 @@ window.BobScore = (() => {
   });
   for (const group of controls) {
     group.querySelector('[data-sound]').addEventListener('click', () => {
+      if (enabled && blocked) { retry(); return; }
       setEnabled(!enabled);
       try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
       if (enabled) play();
@@ -72,7 +83,8 @@ window.BobScore = (() => {
   function select(id, resume) {
     stop();
     room = id;
-    blocked = played = false;
+    startDrops = null;
+    played = false;
     update();
     if (enabled && (!resume || resume.playing)) play(resume?.at || 0);
   }
@@ -95,17 +107,27 @@ window.BobScore = (() => {
 
   audio.addEventListener('pause', update);
   audio.addEventListener('ended', update);
-  window.addEventListener('pagehide', stop);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  function pauseWhileHidden() {
+    const shouldRetry = enabled && (blocked || pending || !audio.paused);
+    stop();
+    blocked = shouldRetry;
+    update();
+  }
+  window.addEventListener('pagehide', pauseWhileHidden);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseWhileHidden();
+    else retry();
+  });
   window.addEventListener('storage', event => {
     if (event.key !== key) return;
     setEnabled(event.newValue !== 'off');
   });
-  window.addEventListener('pageshow', () => {
+  window.addEventListener('pageshow', event => {
     try {
       const saved = localStorage.getItem(key);
       if (saved !== null) setEnabled(saved === 'on');
     } catch {}
+    if (event.persisted) retry();
     update();
   });
 
@@ -119,5 +141,11 @@ window.BobScore = (() => {
     select(room, resume);
   } else update();
 
-  return { select, leave, stop, handoff, finishFilm, isEnabled: () => enabled, playEntrance() { if (room === 'building') play(); } };
+  function playEntrance(onStart) {
+    if (room !== 'building') return Promise.resolve(false);
+    startDrops = onStart;
+    return play();
+  }
+
+  return { select, leave, stop, handoff, finishFilm, isEnabled: () => enabled, playEntrance };
 })();

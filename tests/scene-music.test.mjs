@@ -58,9 +58,24 @@ test('blocked autoplay leaves playback available without changing the preference
   const v=launch(null,false);
   v.score.select('reading');
   await new Promise(resolve=>setImmediate(resolve));
-  assert.equal(v.toggle.textContent,'Sound off');
+  assert.equal(v.toggle.textContent,'Sound on');
   assert.equal(v.storage.has('bobs-room-sound'),false);
   v.permit();
-  v.document.dispatchEvent(new Event('click'));
+  v.toggle.dispatchEvent(new Event('click'));
   assert.equal(v.audio.starts,1);
+  assert.equal(v.score.isEnabled(),true);
+  assert.equal(v.storage.has('bobs-room-sound'),false);
+});
+
+test('an entrance queued while hidden starts its synchronized drop when shown',async()=>{
+  const v=launch();
+  let drops=0;
+  v.document.hidden=true;
+  assert.equal(await v.score.playEntrance(()=>drops++),false);
+  assert.equal(v.audio.starts,0);
+  v.document.hidden=false;
+  v.document.dispatchEvent(new Event('visibilitychange'));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(drops,1);
+  assert.match(v.audio.src,/room-arrival\.mp3$/);
 });

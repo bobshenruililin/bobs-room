@@ -1,6 +1,6 @@
 # Small plays inside Bob’s Room
 
-[Watch the iPhone roof](roof-iphone.mp4) · [Watch the updated room details](room-details.mp4) · [Watch three earlier rehearsals](room-stories.mp4) · [Look through the stage stills](stages.webp)
+[Watch the six room entrances](entrances.mp4) · [Read the entrance and modeling plan](entrances.md) · [Watch the iPhone roof](roof-iphone.mp4) · [Watch the updated room details](room-details.mp4) · [Watch three earlier rehearsals](room-stories.mp4) · [Look through the stage stills](stages.webp)
 
 Turn a room into a little set before it starts to move. The painted front pulls free first, the drawer travels to centre, and the panels fold down around the floor of the scene.
 

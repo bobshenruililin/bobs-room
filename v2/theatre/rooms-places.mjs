@@ -1,5 +1,6 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, lamp, table, shelves, hingedBook } from './scenery.mjs';
+import { trainEntrance } from './train-entrance.mjs';
 
 const metal = kit => kit.surface(0xa78a6a,'',.42);
 const timber = kit => kit.surface(0x9c7858,'walnut');
@@ -176,6 +177,12 @@ export function train(kit) {
   const stationLight=new Three.PointLight(0xffdbab,0,6,1.9);
   stationLight.position.set(0,2.3,-2.58);
   kit.root.add(stationLight);
+  if(kit.roomEntrances){
+    const scenery=kit.root.children.slice();
+    const interior=kit.group();
+    interior.add(...scenery);
+    kit.entrance=trainEntrance(kit,interior);
+  }
 
   return (t,fx)=>{
     const brake=smooth(2.29,3.76,t);
@@ -221,7 +228,9 @@ function buildChain(kit, x, grip, metal) {
   });
   return {
     holder,
-    follow(matrix,tension) {
+    follow(matrix,tension,offset) {
+      post.set(x,1.83,-1.06);
+      if(offset) post.add(offset);
       end.copy(grip).applyMatrix4(matrix);
       span.subVectors(end,post);
       const sag=.34-.29*tension;
@@ -231,6 +240,7 @@ function buildChain(kit, x, grip, metal) {
         const t=(i+1)/links.length;
         link.position.copy(post).addScaledVector(span,t).sub(holder.position);
         link.position.y-=sag*Math.sin(Math.PI*t);
+        link.scale.x=1.36+(offset?.length() ?? 0)*.28;
         tangent.copy(span);
         tangent.y-=sag*Math.PI*Math.cos(Math.PI*t);
         link.quaternion.copy(roll.setFromUnitVectors(axis,tangent.normalize())).multiply(twist);
@@ -242,13 +252,19 @@ function buildChain(kit, x, grip, metal) {
 export function gym(kit) {
   const wood=timber(kit), navy=kit.surface(0x657a8a,'plywood'), pale=kit.surface(0xafafa5,'plaster');
   const gold=kit.surface(0xb19468,'',.46);
-  shell(kit,{wall:kit.surface(0x778998,'plywood'),floor:kit.surface(0x8f9290,'cork'),trim:navy,planks:true});
+  const walls=shell(kit,{wall:kit.surface(0x778998,'plywood'),floor:kit.surface(0x8f9290,'cork'),
+    trim:navy,planks:true,movingWalls:kit.roomEntrances});
   kit.block(5.35,.065,4.95,.05,.32,-.34,kit.surface(0x879f9c,'linen'),undefined,.03);
   for(const x of [-2.50,2.61]) kit.block(.05,.011,4.86,x,.363,-.34,pale);
   for(const x of [-3.31,3.23]){
-    kit.round(.23,.13,x,.33,-1.13,gold);
-    kit.round(.09,2.08,x,1.36,-1.13,navy);
-    kit.round(.14,.14,x,2.44,-1.13,gold);
+    const wall=x<0 ? walls?.left : walls?.right;
+    kit.round(.23,.13,x,.33,-1.13,gold,wall);
+    kit.round(.09,2.08,x,1.36,-1.13,navy,wall);
+    kit.round(.14,.14,x,2.44,-1.13,gold,wall);
+    if(wall){
+      const loop=kit.ring(.116,.027,x,1.83,-1.06,gold,wall);
+      loop.rotation.y=Math.PI/2;
+    }
   }
   const bob=kit.sprite('gym-bob',2.24,0,FLOOR+.08,.46);
   const body=bob.children[0].geometry.parameters;
@@ -268,6 +284,26 @@ export function gym(kit) {
   const curtainMotion=t=>smooth(5.08,7.20,t);
   const chainTap=kit.prop('chain','Pull the chains',kit.group(),.86,'drawer',[1.71,.98,1.22],[0,.05,0],curtainMotion);
   const entrance=new Three.Vector3(1.5,1.18,-2.35);
+  if(walls) kit.entrance={
+    duration:1610, carry:[.16,.61], fold:[.12,.51], cue:[.60,'drawer'],
+    pose(amount) {
+      // Each chain follows the eyelet on its own moving wall, all the way to Bob’s fist.
+      const strain=pulse(.28,.54,.65,.94,amount);
+      const shunt=1-smooth(.43,.87,amount);
+      const settle=pulse(.77,.85,.89,.99,amount);
+      walls.left.position.set(-1.61*shunt,0,-.18*shunt);
+      walls.right.position.set(1.47*shunt,0,-.24*shunt);
+      walls.rear.position.z=-1.48*(1-smooth(.58,.94,amount))+.071*settle;
+      stage.position.y=.35-1.72*(1-smooth(.64,.96,amount));
+      bob.position.y=FLOOR+.08-.19*strain;
+      bob.position.z=.46+.61*strain;
+      bob.rotation.x=-.24*strain;
+      bob.rotation.z=-.058*strain;
+      bob.updateMatrix();
+      chains[0].follow(bob.matrix,strain,walls.left.position);
+      chains[1].follow(bob.matrix,strain,walls.right.position);
+    }
+  };
   return(t,fx)=>{
     const tug=fx('chain');
     const pull=Math.max(pulse(.50,1.4,4.63,6.3,t),tug);

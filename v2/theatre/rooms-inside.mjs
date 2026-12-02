@@ -85,21 +85,26 @@ export function gallery(kit) {
   const cork=kit.surface(0x938165,'plaster');
   const black=kit.surface(0x52483c,'walnut');
   shell(kit,{wall:kit.surface(0xc4ab91,'plaster'),floor:limestone,trim:cork,tile:true});
-  for(const x of [-3.04,3.04]) {
-    kit.round(.31,.17,x,.35,-2.52,cork,undefined,.34);
-    kit.round(.205,2.55,x,1.67,-2.52,limestone,undefined,.18);
-    kit.round(.29,.17,x,2.98,-2.52,cork);
-    kit.block(.68,.15,.60,x,3.12,-2.52,limestone,undefined,.038);
+  const columns=[-3.04,3.04].map(x=>{
+    const column=kit.group(x,0,-2.52);
+    kit.round(.31,.17,0,.35,0,cork,column,.34);
+    kit.round(.205,2.55,0,1.67,0,limestone,column,.18);
+    kit.round(.29,.17,0,2.98,0,cork,column);
+    kit.block(.68,.15,.60,0,3.12,0,limestone,column,.038);
     for(let j=0;j<8;j++){
       const az=j*Math.PI*.25;
-      kit.round(.019,2.46,x+Math.cos(az)*.192,1.66,-2.52+Math.sin(az)*.192,limestone);
+      kit.round(.019,2.46,Math.cos(az)*.192,1.66,Math.sin(az)*.192,limestone,column);
     }
-  }
-  const arch=kit.ring(1.37,.146,0,2.34,-3.38,limestone,undefined,Math.PI);
+    kit.join(column.children);
+    return column;
+  });
+  const portal=kit.group();
+  const arch=kit.ring(1.37,.146,0,2.34,-3.38,limestone,portal,Math.PI);
   arch.scale.x=1.56;
-  for(const x of [-2.12,2.12]) kit.block(.23,1.80,.2,x,1.44,-3.33,limestone,undefined,.023);
-  for(let i=0;i<3;i++) kit.block(2.25-i*.24,.23,1.11-i*.12,.10,.35+i*.21,-1.66,cork,undefined,.045);
-  const statue=kit.sprite('museum-statue',2.27,.06,.91,-1.72);
+  for(const x of [-2.12,2.12]) kit.block(.23,1.80,.2,x,1.44,-3.33,limestone,portal,.023);
+  const pedestal=kit.group();
+  for(let i=0;i<3;i++) kit.block(2.25-i*.24,.23,1.11-i*.12,.10,.35+i*.21,-1.66,cork,pedestal,.045);
+  const statue=kit.sprite('museum-statue',2.27,.06,.91,-1.72,{parent:pedestal});
   const bob=kit.sprite('p03b',2.32,-1.52,FLOOR,1.37,{flip:true});
   kit.photo(bob,-1);
   const taps=kit.prop('statue','Look through the museum prints',kit.group(.22,.94,-1.40),.95,'pages',[1.48,2.02,.54],[.08,1.16,0]);
@@ -116,6 +121,27 @@ export function gallery(kit) {
     kit.surfacePlane(w,h,0,.031,.023,print,card).castShadow=false;
     return card;
   });
+  if(kit.roomEntrances) {
+    const spot=new Three.SpotLight(0xffdfb9,0,10,.32,.46,1.62);
+    spot.position.set(-1.7,5.30,1.3);
+    spot.target.position.set(-2.5,.35,.35);
+    kit.root.add(spot,spot.target);
+    kit.entrance={
+      duration:1500, carry:[.16,.62], fold:[.12,.53], cue:[.38,'pages'],
+      pose(amount) {
+        const rise=smooth(.43,.89,amount);
+        const gaze=smooth(.40,.90,amount);
+        pedestal.position.y=-2.55*(1-rise);
+        portal.position.y=-1.18*(1-smooth(.37,.83,amount));
+        columns.forEach((column,i)=>{column.position.y=-2.98*(1-smooth(.34+i*.055,.82+i*.08,amount));});
+        bob.position.x=-1.52-.86*(1-smooth(.45,.90,amount));
+        const reveal=pulse(.33,.59,.84,1,amount);
+        spot.target.position.set(-2.72+2.79*gaze,.26+1.64*gaze,1.42-3.03*gaze);
+        spot.intensity=47*reveal;
+        lamp.intensity=3+8*smooth(.63,1,amount);
+      }
+    };
+  }
   return (t,fx)=>{
     // Bob poses, waits, and hears the sculpture answer with the same motion.
     const invite=pulse(.36,1.29,1.87,2.82,t);
@@ -204,7 +230,8 @@ export function darkroom(kit) {
 export function kitchen(kit) {
   const timber=wood(kit), tile=kit.surface(0x9aba9e,'glaze');
   const steel=kit.surface(0x998f79,'',.42);
-  shell(kit,{wall:tile,floor:kit.surface(0xbfb098,'travertine'),trim:kit.surface(0x5b7b6f,'cork'),tile:true});
+  const walls=shell(kit,{wall:tile,floor:kit.surface(0xbfb098,'travertine'),
+    trim:kit.surface(0x5b7b6f,'cork'),tile:true,movingWalls:kit.roomEntrances});
   const counter=kit.group(-1.78,FLOOR,-2.48);
   kit.block(4.72,.89,1.14,0,.44,0,kit.surface(0x539087,'glaze'),counter,.065);
   kit.block(4.82,.12,1.26,0,.91,0,timber,counter,.08);
@@ -219,13 +246,49 @@ export function kitchen(kit) {
     const plate=kit.round(.266,.043,x,1.0,.02,kit.surface(0xd2c5aa),counter);
     plate.rotation.y=x;
   }
-  kit.block(4.23,.14,.29,-1.8,2.42,-3.21,timber,undefined,.035);
-  for(let i=0;i<6;i++) kit.round(.13+(i%2)*.028,.26+i*.021,-3.61+.37*i,2.62,-3.16,kit.surface([0xbd7658,0x738c82,0xd0bda1][i%3]),undefined,.12);
-  const {door,light}=buildFridge(kit,{x:2.51,z:-1.79});
+  kit.block(4.23,.14,.29,-1.8,2.42,-3.21,timber,walls?.rear,.035);
+  for(let i=0;i<6;i++) kit.round(.13+(i%2)*.028,.26+i*.021,-3.61+.37*i,2.62,-3.16,kit.surface([0xbd7658,0x738c82,0xd0bda1][i%3]),walls?.rear,.12);
+  const {cabinet,door,light}=buildFridge(kit,{x:2.51,z:-1.79});
   const cabinetTap=kit.group(2.52,FLOOR,-1.24);
   const duck=kit.sprite('kitchen-duck',.78,2.46,1.56,-1.53);
   const bob=kit.sprite('p26b',2.64,-1.09,FLOOR,.96);
   kit.photo(bob,-1,{target:cabinetTap,size:[1.89,2.71,.94],offset:[0,1.30,.08]});
+  if(walls){
+    const trolley=kit.group();
+    const enamel=kit.surface(0xa88b5e,'walnut');
+    const wheelStock=kit.surface(0x5b5c52,'asphalt');
+    kit.block(1.95,.105,1.57,0,.17,0,enamel,trolley,.028);
+    for(const x of [-.69,.69]) for(const z of [-.57,.57]){
+      kit.block(.108,.11,.11,x,.091,z,steel,trolley,.010);
+      const wheel=kit.round(.108,.075,x,.044,z,wheelStock,trolley,.102,14);
+      wheel.rotation.z=Math.PI/2;
+    }
+    kit.entrance={
+      duration:1580, carry:[.15,.63], fold:[.11,.51], cue:[.63,'drawer'],
+      pose(amount) {
+        const roll=smooth(.33,.91,amount);
+        const lock=smooth(.71,.98,amount);
+        const rollBump=pulse(.53,.68,.78,.97,amount);
+        const clue=pulse(.71,.83,.86,.997,amount);
+        const counterSlide=smooth(.48,.96,amount);
+        const roomIn=1-smooth(.44,.93,amount);
+        walls.rear.position.set(0,-1.78*roomIn,-.24*roomIn);
+        walls.left.position.x=-1.11*roomIn;
+        walls.right.position.x=1.11*roomIn;
+        counter.position.x=-1.78-2.32*(1-counterSlide);
+        cabinet.position.set(.69+1.82*roll,FLOOR+.198*(1-lock)+.065*rollBump,3.12-4.91*roll);
+        cabinet.rotation.set(.065*rollBump,-.65*(1-roll),-.046*rollBump);
+        door.rotation.y=.115*clue;
+        light.intensity=9*clue;
+        bob.position.x=-1.09-1.44*roomIn;
+        trolley.visible=amount>.20 && lock<.992;
+        trolley.position.set(cabinet.position.x,FLOOR-.03-.29*lock,cabinet.position.z);
+        trolley.rotation.y=cabinet.rotation.y;
+        trolley.scale.y=1-.96*lock;
+      }
+    };
+
+  }
   return (t)=>{
     // Three knocks. A light inside answers, then the duck steals Bob's pose.
     const knock=.05*(pulse(.53,.62,.69,.78,t)+pulse(.86,.96,1.02,1.13,t)+pulse(1.19,1.31,1.38,1.49,t));

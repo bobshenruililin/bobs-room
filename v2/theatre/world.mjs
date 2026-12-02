@@ -72,7 +72,11 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   rim.position.set(4,5,-6); scene.add(rim);
   const kit=new Kit(castArt,renderer.capabilities.getMaxAnisotropy(),refresh);
   kit.still=still;
+  kit.roomEntrances=!still && !navigator.connection?.saveData
+    && matchMedia('(min-width: 900px) and (min-aspect-ratio: 6/5)').matches;
   const animate=play.make(kit);
+  const entrance=kit.entrance;
+  const openDuration=entrance?.duration ?? OPEN_MS;
   kit.root.position.y=-1.69;
   target.add(kit.root);
   const closedKit=new Kit({},renderer.capabilities.getMaxAnisotropy(),refresh);
@@ -95,7 +99,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   let openSince=null, playSince=null, playTime=still?play.duration:0;
   let closeSince=null, amount=0, selectedCue=-1, hover=null, playing=!still;
   let view, scaleTo, scaleFrom, scaleClosed, turns=0, tilt=0, lookX=0, lookY=0, shownYaw=0, shownPitch=0;
-  let press=null, mutedVisually=false, drawNumber=0;
+  let press=null, mutedVisually=false, drawNumber=0, entranceCue=false, entranceSettled=false;
   host.append(renderer.domElement);
   const c=renderer.domElement;
   const listeners=new AbortController();
@@ -147,17 +151,18 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     if(dead) return;
     if(closeSince===null){
       openSince??=now;
-      amount=still?1:clamp((now-openSince)/OPEN_MS,0,1);
+      amount=still?1:clamp((now-openSince)/openDuration,0,1);
       if(amount===1) begin();
     }else{
       amount=still?0:close.start*(1-clamp((now-closeSince)/CLOSE_MS,0,1));
       if(amount===0){ const done=close.done; destroy(); done(); return; }
     }
 
+    const entranceInView=entrance && (!close || close.start<1) ? entrance : null;
     const pull=smooth(0,.28,amount);
-    const carry=smooth(.23,.75,amount);
-    const turn=smooth(.11,.73,amount);
-    const fold=smooth(.49,.995,amount);
+    const carry=entranceInView ? smooth(...entranceInView.carry,amount) : smooth(.23,.75,amount);
+    const turn=entranceInView ? smooth(.08,.60,amount) : smooth(.11,.73,amount);
+    const fold=entranceInView ? smooth(...entranceInView.fold,amount) : smooth(.49,.995,amount);
     const lift=Math.sin(Math.PI*carry);
     const drift=closeSince===null&&begun&&!still;
     const nextYaw=drift ? clamp(turns+lookX,-.43,.34) : 0;
@@ -187,7 +192,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     const floor=lerp(-drawer.height/2,-1.69,smooth(.05,.94,fold));
     drawer.fold(fold,floor);
     kit.root.position.y=floor;
-    kit.root.visible=fold>.32;
+    kit.root.visible=fold>(entranceInView ? .18 : .32);
 
     let hasEffects=false;
     const effectAmounts={};
@@ -208,6 +213,15 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       hasEffects ||= value<1;
     }
     animate(playTime,(key,fallback=0)=>effectAmounts[key]??fallback,mutedVisually || closeSince!==null);
+    if(entranceInView && !begun) entranceInView.pose(amount);
+    if(entrance && begun && !entranceSettled){
+      entranceSettled=true;
+      entrance.pose(1);
+    }
+    if(!entranceCue && entranceInView?.cue && closeSince===null && amount>=entranceInView.cue[0]){
+      entranceCue=true;
+      if (!mutedVisually) onSound(entranceInView.cue[1],.46);
+    }
     const index=play.lines.findLastIndex(([time])=>time<=playTime);
     if(index!==selectedCue){
       const previous=selectedCue;

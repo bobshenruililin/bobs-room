@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { plays } from '../v2/theatre/plays.mjs';
 
 const roomFolder = new URL('../docs/redesign/ideation/round3/', import.meta.url);
 const availability = JSON.parse(readFileSync(new URL('../round4/films/availability.json', roomFolder)));
@@ -66,7 +67,7 @@ test('high-density Side quest uses its 4K cut and leaving cancels pending naviga
   v.controller.stop();v.timeout();v.video.dispatchEvent(new Event('ended'));assert.equal(v.arrivals(),0);
 });
 
-test('every public room has a scene cue, credit and way into its work', () => {
+test('each public room has a score and a way to open its work or a reveal', () => {
   const context = {window:{}, URL, document:{currentScript:{src:'https://example.org/v2/work/destinations.js'}},
     matchMedia:()=>({matches:false}), fetch:async()=>({ok:true,json:async()=>availability})};
   vm.runInNewContext(player,context);
@@ -76,7 +77,15 @@ test('every public room has a scene cue, credit and way into its work', () => {
     const id=context.window.BobFilms.idFor(name);
     assert.ok(id,name);
     assert.ok(existsSync(new URL('../music/rooms/'+id+'.mp3', destinations)),name);
-    for (const field of ['title','bridge','action','credit','href']) assert.ok(entry[field], name+' '+field);
+    for (const field of ['title','bridge','action','href']) assert.ok(entry[field], name+' '+field);
+    const {actions} = plays[id];
+    assert.ok(Object.keys(actions).length, name+' stage actions');
+    if (entry.reveal) assert.ok(['print','album','atlas'].includes(actions[entry.reveal]?.type), name+' local reveal');
+    else assert.ok(entry.credit, name+' credit');
+    for (const action of Object.values(actions)) {
+      if (action.type==='print') assert.ok(existsSync(new URL(action.src)), action.alt);
+      if (action.type==='door') assert.ok(action.enter, name+' entry label');
+    }
     if (entry.preview) assert.ok(existsSync(new URL(entry.preview,destinations)),entry.preview);
   }
 });

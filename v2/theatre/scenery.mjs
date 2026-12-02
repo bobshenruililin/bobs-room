@@ -84,6 +84,22 @@ export function lamp(kit, x,y,z, metal, shade, {height=1.36, parent}={}) {
   return group;
 }
 
+export function hingedBook(kit, {parent, x, y, z, cloth, coverLabel, leftLabel, rightLabel}) {
+  const book=kit.group(x,y,z,parent);
+  const cover=kit.group(-.55,.147,0,book);
+  kit.block(1.14,.047,.78,0,.006,0,cloth,book,.018);
+  kit.block(1.04,.11,.71,.018,.070,0,kit.surface(0xe5d3ad),book,.015);
+  kit.block(.061,.158,.777,-.542,.066,0,cloth,book,.019);
+  kit.block(1.14,.046,.78,.55,.014,0,cloth,cover,.016);
+  const front=kit.sign(coverLabel,.80,.435,.55,.041,0,{parent:cover,background:'#e0bf91',size:62});
+  const left=kit.sign(leftLabel,.94,.64,.55,-.012,0,{parent:cover,background:'#efe1c2',size:51});
+  const right=kit.sign(rightLabel,.99,.64,.021,.129,0,{parent:book,background:'#efe1c2',size:49});
+  front.rotation.x=right.rotation.x=-Math.PI/2;
+  left.rotation.x=Math.PI/2;
+  left.rotation.z=Math.PI;
+  return {book, cover};
+}
+
 export function shelves(kit, x,z, width, levels, wood, colors, facing = 0) {
   const group=kit.group(x,FLOOR,z);
   group.rotation.y=facing;

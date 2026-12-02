@@ -86,7 +86,7 @@
   line-height: 1.36;
   margin-top: 10px;
 }
-#theatre-view .theatre-destination {
+#theatre-view .theatre-destination:not([hidden]) {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -99,48 +99,26 @@
   line-height: 1.1;
   background: var(--room-accent, #ffdcab);
   text-decoration: none;
+  border: 0;
   border-radius: 3px;
+  font-family: inherit;
 }
 #theatre-view .theatre-destination:hover { filter: brightness(1.095); }
-#theatre-view .theatre-controls {
+#theatre-view .theatre-credit:empty { display: none; }
+#theatre-view .theatre-caption {
   position: absolute;
-  z-index: 2;
-  bottom: clamp(16px, 5.5vh, 58px);
+  bottom: clamp(16px, 8vh, 72px);
   left: 50%;
   transform: translateX(-50%);
   width: min(65%, 920px);
-  text-align: center;
-  pointer-events: none;
-}
-#theatre-view .theatre-caption {
   min-height: 1.4em;
   color: #f8ead4;
   font-size: clamp(.86rem, 1.12vw, 1rem);
   line-height: 1.26;
+  text-align: center;
   text-wrap: balance;
+  pointer-events: none;
 }
-#theatre-view .theatre-actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 12px;
-  min-height: 44px;
-  margin-top: 2px;
-}
-#theatre-view .theatre-actions button {
-  color: var(--room-accent, #ffdcab);
-  background: transparent;
-  border: 0;
-  padding: 6px 5px;
-  min-height: 44px;
-  font: 650 clamp(.72rem, 1vw, .94rem)/1.05 Inter,sans-serif;
-  text-underline-offset: 4px;
-  text-decoration: underline;
-  pointer-events: auto;
-}
-#theatre-view .theatre-actions button:hover { color: #fff8e9; }
-#theatre-view .theatre-actions button:disabled { opacity: .59; cursor: default; }
 #theatre-view .theatre-rider {
   position: absolute;
   z-index: 1;
@@ -187,19 +165,16 @@
   #theatre-view .theatre-info p { font-size: .94rem; margin-top: 8px; }
   #theatre-view .theatre-info .theatre-credit { font-size: .75rem; margin-top: 8px; }
   #theatre-view .theatre-destination { margin-top: 10px; }
-  #theatre-view .theatre-controls {
-    position: absolute;
-    top: min(42dvh, 354px);
+  #theatre-view .theatre-caption {
+    top: min(45dvh, 380px);
     bottom: auto;
-    width: min(97%, 670px);
+    width: min(94%, 670px);
+    font-size: .78rem;
   }
-  #theatre-view .theatre-caption { font-size: .78rem; }
-  #theatre-view .theatre-actions { gap: 0 6px; }
-  #theatre-view .theatre-actions button { font-size: .74rem; padding-inline: 4px; min-height: 42px; }
 }
 @media (max-width: 790px) and (max-height: 610px) {
   #theatre-view .theatre-centre { height: 48dvh; top: 28dvh; }
-  #theatre-view .theatre-controls { top: 45.5dvh; }
+  #theatre-view .theatre-caption { top: 49dvh; }
   #theatre-view .theatre-info { margin-top: max(61dvh, 256px); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -215,8 +190,8 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   pointer-events: auto;
@@ -225,6 +200,7 @@
   color: #352934;
   background: transparent;
 }
+#theatre-view .theatre-pin[hidden] { display: none; }
 #theatre-view .theatre-pin::after {
   content: "+";
   display: grid;
@@ -242,6 +218,7 @@
   opacity: 1;
   transform: scale(1.15);
 }
+#theatre-view .theatre-pin[data-enter="true"]::after { content: "↗"; }
 #theatre-view[data-phase="closing"] .theatre-markers { display: none; }
 @media (max-width: 540px) {
   #theatre-view .theatre-pin::after { width: 17px; height: 17px; font-size: 13px; }
@@ -250,78 +227,182 @@
   #theatre-view .theatre-pin::after { transition: none; }
 }
 
-#theatre-view .theatre-discovery {
-  position: absolute;
-  z-index: 3;
-  right: clamp(18px, 3vw, 66px);
-  top: 49%;
-  transform: translateY(-50%);
-  width: clamp(149px, 16.5vw, 268px);
-  color: #faeddb;
-  text-align: start;
-  user-select: text;
-  animation: note-in .26s ease-out both;
-}
-#theatre-view .theatre-discovery-label {
-  color: var(--room-accent);
-  font-size: .74rem;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 7px;
-}
-#theatre-view .theatre-discovery h3 {
-  font: 540 clamp(21px, 2vw, 32px)/1.05 'Abril Fatface', Georgia, serif;
-  letter-spacing: -.025em;
-  text-wrap: balance;
-}
-#theatre-view .theatre-discovery h3:focus { outline: none; }
-#theatre-view .theatre-discovery-copy {
-  margin: 8px 0 10px;
-  font-size: clamp(.8rem, 1.05vw, .98rem);
-  line-height: 1.4;
-}
-#theatre-view .theatre-discovery-link {
-  display: block;
-  color: var(--room-accent);
-  font-size: clamp(.78rem, 1.04vw, .92rem);
-  font-weight: 700;
-  text-underline-offset: .24em;
-  width: fit-content;
-}
-#theatre-view .theatre-discovery-image:not([hidden]) {
-  display: block;
-  width: min(100%, 181px);
-  aspect-ratio: 3 / 4;
-  max-height: 223px;
-  object-fit: contain;
-  object-position: left;
-  margin-bottom: 8px;
-}
-#theatre-view .theatre-discovery-close {
-  display: block;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  color: #efdaca;
+#theatre-reveal {
+  color: #352822;
   background: transparent;
-  text-decoration: underline;
-  text-underline-offset: .21em;
-  font-size: .77rem;
+  border: 0;
+  overflow: visible;
+  padding: 0;
+  max-height: calc(100dvh - 36px);
+  --paper: #f6e9d1;
 }
-@keyframes note-in {
-  from { opacity: 0; translate: -15px 0; }
-  to { opacity: 1; translate: 0 0; }
+#theatre-reveal:not(:modal) {
+  position: absolute;
+  inset: 49% clamp(20px, 3vw, 68px) auto auto;
+  margin: 0;
+  transform: translateY(-50%);
+  width: clamp(142px, 17.4vw, 286px);
+  z-index: 3;
 }
-@media (max-width: 790px), (max-aspect-ratio: 1/1) {
-  #theatre-view .theatre-discovery {
-    position: relative;
-    transform: none;
-    inset: auto;
-    margin: 22px auto 16px;
-    width: min(calc(100% - 38px), 540px);
-  }
-  #theatre-view .theatre-discovery-image { max-height: 156px; }
+#theatre-reveal:modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(76vw, 445px);
+}
+#theatre-reveal::backdrop { background: #19151bd6; }
+#theatre-reveal .reveal-paper {
+  position: relative;
+  background: var(--paper);
+  padding: 9px 9px 17px;
+  filter: drop-shadow(0 11px 24px #100b1459);
+  animation: reveal-in .24s ease-out both;
+}
+#theatre-reveal[data-kind="print"]:not(:modal) .reveal-paper { rotate: 1.4deg; }
+#theatre-reveal .reveal-close {
+  position: absolute;
+  top: -14px;
+  right: -13px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  z-index: 2;
+  border: 0;
+  border-radius: 50%;
+  color: #382b28;
+  background: var(--paper);
+  font: 500 24px/1 Inter, sans-serif;
+  box-shadow: 0 3px 7px #100b143b;
+}
+#theatre-reveal button:focus-visible, #theatre-reveal a:focus-visible {
+  outline: 2px solid #78483b;
+  outline-offset: 3px;
+}
+#theatre-reveal .reveal-print {
+  margin: 0;
+}
+#theatre-reveal .reveal-print img {
+  display: block;
+  width: 100%;
+  max-height: 65dvh;
+  object-fit: contain;
+  background: #e5d4ba;
+}
+#theatre-reveal:not(:modal) .reveal-print img { max-height: 44dvh; }
+#theatre-reveal .reveal-print figcaption {
+  margin: 9px 2px 0;
+  font-size: .84rem;
+  line-height: 1.35;
+  text-align: center;
+}
+#theatre-reveal .reveal-link {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  margin-top: 4px;
+  color: #5a3a30;
+  font-size: .85rem;
+  font-weight: 750;
+  text-underline-offset: 3px;
+}
+#theatre-reveal .reveal-heading {
+  margin: 0;
+  font: 500 clamp(25px, 4.6vw, 43px)/1.1 'Abril Fatface', Georgia, serif;
+  letter-spacing: -.02em;
+  text-align: center;
+}
+#theatre-reveal:is([data-kind="wide"], [data-kind="atlas"]) {
+  width: min(88vw, 775px);
+}
+#theatre-reveal[data-kind="atlas"] .reveal-paper {
+  padding: clamp(14px, 2.6vw, 34px);
+}
+#theatre-reveal[data-kind="atlas"] .reveal-content {
+  max-height: calc(100dvh - 106px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#theatre-reveal .reveal-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: clamp(12px, 2vw, 22px);
+  border-radius: 3px;
+  image-rendering: pixelated;
+}
+#theatre-reveal :is(.reveal-map-key, .reveal-map-places, .reveal-map-status) {
+  margin: 11px 0 0;
+  font-size: .82rem;
+  line-height: 1.48;
+}
+#theatre-reveal .reveal-map-key { font-weight: 750; }
+#theatre-reveal .reveal-attribution {
+  display: inline-block;
+  margin-top: 10px;
+  color: #64493c;
+  font-size: .72rem;
+  text-underline-offset: 3px;
+}
+#theatre-reveal[data-kind="album"] {
+  width: min(90vw, 860px);
+  color: #fff0da;
+}
+#theatre-reveal[data-kind="album"] .reveal-paper {
+  padding: 4px 0;
+  background: transparent;
+  filter: none;
+}
+#theatre-reveal[data-kind="album"] .reveal-close { right: 0; top: 0; }
+#theatre-reveal[data-kind="album"] .reveal-heading { padding-inline: 44px; }
+#theatre-reveal .reveal-orbit {
+  position: relative;
+  height: min(66dvh, 520px);
+  margin-top: 8px;
+}
+#theatre-reveal .reveal-selected {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: min(39%, 272px);
+  padding: 7px 7px 12px;
+  transform: translate(-50%, -50%);
+  color: #352822;
+  background: var(--paper);
+  box-shadow: 0 8px 25px #140f1873;
+}
+#theatre-reveal .reveal-selected img {
+  aspect-ratio: 3 / 4;
+  max-height: 36dvh;
+}
+#theatre-reveal .reveal-thumbnail {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(45px, 13%, 99px);
+  padding: 4px 4px 7px;
+  border: 0;
+  background: var(--paper);
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  transition: transform .17s ease, box-shadow .17s ease;
+  box-shadow: 0 5px 14px #100b1478;
+}
+#theatre-reveal .reveal-thumbnail img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+#theatre-reveal .reveal-thumbnail[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #f5bf72, 0 5px 14px #100b1478;
+}
+#theatre-reveal .reveal-thumbnail:hover {
+  transform: translate(-50%, -50%) rotate(0) scale(1.06);
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(9px) scale(.97); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #theatre-view .theatre-discovery { animation: none; }
+  #theatre-reveal .reveal-paper { animation: none; }
+  #theatre-reveal .reveal-thumbnail { transition: none; }
 }

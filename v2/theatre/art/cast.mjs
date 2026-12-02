@@ -12,7 +12,7 @@ export const castArt = {
   'crochet-pip': {"aspect":1.01019,"local":true},
   'museum-statue': {"aspect":1.00144,"local":true},
   'reader-goat': {"aspect":1.0,"local":true},
-  'pixel-cat': {"aspect":1.0,"local":true},
+  'duoji': {aspect:1, url:new URL('../../../assets/art/shiba-closeup.webp',import.meta.url)},
   'paper-crane': {"aspect":1.0,"local":true},
   'rain-cloud': {"aspect":0.99856,"local":true},
   'p03b': {"aspect":0.597},

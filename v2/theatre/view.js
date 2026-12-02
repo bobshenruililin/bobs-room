@@ -6,23 +6,22 @@
   const space = view.querySelector('.theatre-centre');
   const markers = view.querySelector('.theatre-markers');
   const close = view.querySelector('.theatre-close');
-  const actions = view.querySelector('.theatre-actions');
   const caption = view.querySelector('.theatre-caption');
-  const workLink = view.querySelector('.theatre-destination');
-  const discovery = view.querySelector('.theatre-discovery');
-  const discoveryTitle = discovery.querySelector('h3');
-  const discoveryLink = discovery.querySelector('a');
-  const discoveryImage = discovery.querySelector('img');
+  const workLink = view.querySelector('a.theatre-destination');
+  const workReveal = view.querySelector('[data-open-reveal]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 790px), (max-aspect-ratio: 1/1)');
-  let engine, visit, audio;
+  let engine, reveals, visit, audio;
   const soundFiles = new Map();
 
   function prepare() {
-    if (!engine) engine=import(new URL('world.mjs',base)).catch(error=>{
-      engine=null;
-      throw error;
-    });
+    if (!engine) engine=Promise.all(['world.mjs','reveals.mjs'].map(file=>import(new URL(file,base))))
+      .then(([world,panel])=>{
+        reveals ||= panel.mountReveals(view);
+        return world;
+      }).catch(error=>{
+        engine=null;
+        throw error;
+      });
     return engine;
   }
 
@@ -43,7 +42,7 @@
       audio ||= new AudioContext();
       if(audio.state!=='running') audio.resume().catch(()=>{});
     } catch { return; }
-    for(const name of ['drawer','pages','duck','spark']) getSound(name);
+    for(const name of ['drawer','pages','spark']) getSound(name);
   }
 
   function sound(record, name, level=.65) {
@@ -121,48 +120,27 @@
     document.querySelectorAll('#b .drawer-source').forEach(node=>node.classList.remove('drawer-source'));
   }
 
-  function hideDiscovery(restoreFocus = false) {
-    if (discovery.hidden) return;
-    discovery.hidden=true;
-    const button=visit?.discoveryButton;
-    button?.setAttribute('aria-expanded','false');
-    if (restoreFocus) button?.focus({preventScroll:!narrow.matches});
-  }
-
-  function revealDiscovery(record, opened) {
-    const detail=record.discovery;
-    const button=record.discoveryButton;
-    if(detail.closeLabel){
-      const label=opened ? detail.closeLabel : button.dataset.openLabel;
-      button.textContent=label;
-      record.hotspots.get(detail.prop).title=label;
+  function activate(record, name, trigger) {
+    const action = record.description?.actions[name];
+    if (visit!==record || record.closing || !action) return;
+    view.dataset.playedProp=name;
+    if (action.type==='link' || (action.type==='door' && trigger.dataset.enter==='true')) {
+      window.BobScore.stop();
+      location.assign(action.href || record.link);
+      return;
     }
-    if(opened===false){hideDiscovery();return;}
-    if(!discovery.hidden) return;
-    discovery.querySelector('.theatre-discovery-label').textContent=detail.label;
-    discoveryTitle.textContent=detail.title;
-    discovery.querySelector('.theatre-discovery-copy').textContent=detail.text;
-    discoveryLink.href=detail.href;
-    discoveryLink.querySelector('span').textContent=detail.action+' ↗';
-    discoveryImage.hidden=!detail.image;
-    if(detail.image){
-      discoveryImage.src=detail.image;
-      discoveryImage.alt=detail.alt;
-    }else discoveryImage.removeAttribute('src');
-    discovery.hidden=false;
-    button.setAttribute('aria-expanded','true');
-    discoveryTitle.focus({preventScroll:true});
-    if(narrow.matches) discovery.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+    unlockSound();
+    record.game?.poke(name);
+    if (action.type!=='door') reveals.show(action,trigger,record.link);
   }
 
   function unmount() {
-    hideDiscovery();
+    reveals?.hide(false);
     clear(visit);
     visit=null;
     if(view.open) view.close();
     view.removeAttribute('data-phase');
     field.replaceChildren();
-    actions.replaceChildren();
     markers.replaceChildren();
   }
 
@@ -171,21 +149,28 @@
   }
 
   function show({id,room,link,work,fromURL,requestClose}) {
-    hideDiscovery();
+    reveals?.hide(false);
     clear(visit);
     const source=()=>[...document.querySelectorAll('#b [data-room]')].find(el=>el.dataset.room===room);
     const tile=source();
     const previousRect=normalized(tile?.getBoundingClientRect());
-    const record={id,source,voices:new Set(),hotspots:new Map(),requestClose,fromURL,started:false,closing:false};
+    const record={id,source,link,voices:new Set(),hotspots:new Map(),requestClose,fromURL,started:false,closing:false};
     visit=record;
-    actions.replaceChildren();
     markers.replaceChildren();
+    delete view.dataset.playedProp;
     caption.textContent='';
     view.querySelector('h2').textContent=work.title;
     view.querySelector('.theatre-bridge').textContent=work.bridge;
-    view.querySelector('.theatre-credit').textContent=work.credit;
+    view.querySelector('.theatre-credit').textContent=work.credit || '';
     workLink.textContent=work.action+' ↗';
     workLink.href=link;
+    workLink.hidden=Boolean(work.reveal);
+    workReveal.hidden=!work.reveal;
+    workReveal.disabled=true;
+    workReveal.textContent=work.action;
+    workReveal.setAttribute('aria-controls','theatre-reveal');
+    workReveal.setAttribute('aria-expanded','false');
+    workReveal.onclick=()=>activate(record,work.reveal,workReveal);
     view.style.setProperty('--room-accent','#f6d59f');
     view.style.setProperty('--room-backdrop','#2b2229');
     view.dataset.phase='opening';
@@ -219,7 +204,6 @@
       record.game=null;
       record.ghost?.remove();
       view.dataset.phase='still';
-      actions.replaceChildren();
       markers.replaceChildren();
       const slide = space.querySelector('img');
       slide.src=new URL('../../docs/redesign/ideation/round7/'+(id==='gallery'?'gallery':'doors/'+id)+'/wide.jpg',base);
@@ -233,65 +217,49 @@
       if(!description){fallback();return;}
       view.style.setProperty('--room-accent',description.accent);
       view.style.setProperty('--room-backdrop',description.backdrop);
-      view.querySelector('.theatre-bridge').textContent=description.bridge;
-      view.querySelector('.theatre-credit').textContent=description.credit || work.credit;
-      record.discovery=description.discovery;
+      record.description=description;
+      workReveal.disabled=false;
       record.game = module.makeWorld({
         id,host:field,stage:space,source:()=>normalized(source()?.getBoundingClientRect()),face:front,
         still:reduced.matches,
         onState(phase){
           if (visit!==record) return;
           view.dataset.phase=phase;
-          for(const button of actions.children) button.disabled=false;
         },
         onLine(text){ if (visit===record) caption.textContent=text; },
         onSound(name,amount){sound(record,name,amount);},
-        onPoke(name,opened){
-          view.dataset.playedProp=name;
-          if(visit===record && name===record.discovery?.prop) revealDiscovery(record,opened);
-        },
-        onMarkers(name,x,y,visible){
+        onActivate(name){activate(record,name,record.hotspots.get(name));},
+        onMarkers(name,x,y,visible,ready){
           const pin=record.hotspots.get(name);
           if(!pin) return;
           pin.hidden=!visible;
           pin.style.transform='translate('+x+'px,'+y+'px) translate(-50%, -50%)';
+          const action=description.actions[name];
+          if(action.type!=='door' || pin.dataset.enter===String(ready)) return;
+          pin.dataset.enter=String(ready);
+          const label=ready ? action.enter : pin.dataset.label;
+          pin.title=label;
+          pin.setAttribute('aria-label',label);
         },
         onLost:fallback
       });
       for (const prop of record.game.props) {
-        const button=document.createElement('button');
-        button.type='button';button.textContent=prop.label;button.dataset.poke=prop.id;
-        button.disabled=true;
-        if(prop.id===record.discovery?.prop){
-          button.setAttribute('aria-controls',discovery.id);
-          button.setAttribute('aria-expanded','false');
-          button.dataset.openLabel=prop.label;
-          record.discoveryButton=button;
-        }
-        button.onclick=()=>{unlockSound();record.game?.poke(prop.id);};
-        actions.append(button);
+        const action=description.actions[prop.id];
         const pin=document.createElement('button');
-        pin.className='theatre-pin';pin.type='button';pin.tabIndex=-1;
-        pin.title=prop.label;pin.hidden=true;
-        pin.onclick=button.onclick;
+        pin.className='theatre-pin';
+        pin.type='button';
+        pin.dataset.prop=prop.id;
+        pin.dataset.label=prop.label;
+        pin.title=prop.label;
+        pin.setAttribute('aria-label',prop.label);
+        pin.hidden=true;
+        if(action.type!=='door' && action.type!=='link'){
+          pin.setAttribute('aria-controls','theatre-reveal');
+          pin.setAttribute('aria-expanded','false');
+        }
+        pin.onclick=()=>activate(record,prop.id,pin);
         record.hotspots.set(prop.id,pin);
         markers.append(pin);
-      }
-      if(!reduced.matches) {
-        const replay=document.createElement('button');
-        replay.type='button';replay.textContent='Replay';replay.disabled=true;
-        replay.onclick=()=>{
-          hideDiscovery();
-          if(record.discovery?.closeLabel){
-            const button=record.discoveryButton;
-            button.textContent=button.dataset.openLabel;
-            record.hotspots.get(record.discovery.prop).title=button.dataset.openLabel;
-          }
-          window.BobScore.select(id);
-          unlockSound();
-          record.game?.replay();
-        };
-        actions.append(replay);
       }
       requestAnimationFrame(()=>record.ghost?.remove());
     }).catch(fallback);
@@ -302,6 +270,7 @@
     if(!record){done();return;}
     if(record.closing) return;
     record.closing=true;
+    reveals?.hide(false);
     view.dataset.phase='closing';
     for(const voice of record.voices) {
       try{voice.stop();}catch{}
@@ -322,19 +291,21 @@
     unlockSound();
   }
   close.onclick=()=>visit?.requestClose();
-  discovery.querySelector('button').onclick=()=>hideDiscovery(true);
   view.addEventListener('cancel',event=>{event.preventDefault();visit?.requestClose();});
   view.addEventListener('keydown',event=>{
-    if(event.key==='Escape') event.stopPropagation();
+    if(event.key==='Escape'){
+      event.stopPropagation();
+      if(reveals?.open()){
+        event.preventDefault();
+        reveals.hide();
+      }
+    }
     else if(event.key==='Enter'||event.key===' ') firstGesture();
   });
   view.addEventListener('pointerdown',event=>{if(event.target!==close) firstGesture();});
   workLink.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
     window.BobScore.stop();
-    if(!workLink.href.startsWith('mailto:')||!window.BobContact) return;
-    event.preventDefault();
-    window.BobContact.open({title:'Try Eating Simulator',href:workLink.href,returnFocus:workLink});
   });
 
   addEventListener('resize',()=>{

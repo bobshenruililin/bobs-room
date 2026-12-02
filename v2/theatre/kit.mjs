@@ -142,7 +142,7 @@ export class Kit {
 
   sprite(name, height, x, y, z, {parent, flip = false} = {}) {
     const asset = this.art[name];
-    const url = asset?.local ? new URL(name + '.webp', materials) : new URL(name + '.webp', paper);
+    const url = asset?.url ?? new URL(name + '.webp', asset?.local ? materials : paper);
     const map = this.texture(url);
     const material = new Three.MeshStandardMaterial({
       map, roughness:.98, transparent:true, alphaTest:.43, side:Three.DoubleSide, depthWrite:true,

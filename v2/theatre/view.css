@@ -87,7 +87,7 @@
   margin-top: 10px;
 }
 #theatre-view .theatre-destination:not([hidden]) {
-  min-height: 44px;
+  min-height: 49px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -105,6 +105,8 @@
 }
 #theatre-view .theatre-destination:hover { filter: brightness(1.095); }
 #theatre-view .theatre-credit:empty { display: none; }
+#theatre-view .theatre-info .theatre-pending { margin-top: 8px; font-size: .80rem; color: var(--room-accent); }
+#theatre-view .theatre-pending:empty { margin: 0; }
 #theatre-view .theatre-caption {
   position: absolute;
   bottom: clamp(16px, 8vh, 72px);

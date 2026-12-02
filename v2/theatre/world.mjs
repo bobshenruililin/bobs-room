@@ -1,39 +1,14 @@
 import { Three, Kit, WIDTH, DEPTH, smooth, pulse } from './kit.mjs';
 import { plays } from './plays.mjs';
 import { castArt } from './art/cast.mjs';
+import { buildDrawer } from './drawer-shell.mjs';
 
 const SCREEN_UNIT = 86;
-const OPEN_MS = 1120;
-const CLOSE_MS = 580;
+const CAMERA_DEPTH = 36;
+const OPEN_MS = 1160;
+const CLOSE_MS = 680;
 const clamp = Three.MathUtils.clamp;
 const lerp = Three.MathUtils.lerp;
-
-function makeDrawer(kit, aspect, image) {
-  const height=WIDTH/aspect;
-  const wood=kit.surface(0xa68869,'walnut');
-  const base=kit.group(0,0,0);
-  const door=kit.group(0,-height/2,DEPTH/2+.022,base);
-  kit.block(WIDTH,.13,DEPTH,0,-height/2+.065,0,wood,base,.034);
-  kit.block(WIDTH,height,.095,0,height/2,-.052,wood,door,.031);
-  let front;
-  if(image){
-    const map=new Three.CanvasTexture(image);
-    map.colorSpace=Three.SRGBColorSpace;
-    front=kit.surfacePlane(WIDTH,height,0,height/2,.005,new Three.MeshBasicMaterial({map,toneMapped:false}),door);
-  }
-  for (const edge of [-WIDTH/2+.05,WIDTH/2-.05]) {
-    kit.block(.10,height-.06,DEPTH-.13,edge,0,0,wood,base,.031);
-  }
-  kit.block(WIDTH-.08,height-.06,.12,0,0,-DEPTH/2,wood,base,.035);
-  const lid=kit.group(0,height/2,-DEPTH/2,base);
-  kit.block(WIDTH,.102,DEPTH/2,0,.05,DEPTH/4,wood,lid,.035);
-  const leaf=kit.group(0,.02,DEPTH/2,lid);
-  kit.block(WIDTH,.102,DEPTH/2,0,.032,DEPTH/4,wood,leaf,.035);
-  for (const x of [-WIDTH*.38,WIDTH*.38]){
-    kit.block(.27,.033,.22,x,.052,.18,kit.surface(0xae9368,'',.34),lid,.018);
-  }
-  return {base,door,lid,leaf,height,front};
-}
 
 function viewport(host) {
   const rect=host.getBoundingClientRect();
@@ -64,8 +39,8 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   renderer.domElement.setAttribute('aria-hidden','true');
 
   const scene=new Three.Scene();
-  const camera=new Three.OrthographicCamera(-10,10,6,-6,.05,80);
-  camera.position.set(0,0,28);
+  const camera=new Three.PerspectiveCamera(35,1,.05,100);
+  camera.position.set(0,0,CAMERA_DEPTH);
   const sceneFit=new Three.Box3(new Three.Vector3(-4.38,-1.96,-3.80),new Three.Vector3(4.38,2.1,3.80));
   const rotationMatrix=new Three.Matrix4();
   const area=new Three.Vector3();
@@ -95,7 +70,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   target.add(kit.root);
   const closedKit=new Kit({},renderer.capabilities.getMaxAnisotropy(),refresh);
   const startRect=source();
-  const drawer=makeDrawer(closedKit,Math.max(.7,startRect.width/startRect.height),face);
+  const drawer=buildDrawer(closedKit,Math.max(.7,startRect.width/startRect.height),face);
   target.add(closedKit.root);
 
   const props = [...kit.effects.values()].filter(effect=>play.actions[effect.id]);
@@ -110,7 +85,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   const activeEffects=new Map();
   const switches=new Map();
   let handle=0, dead=false, begun=false, close=null;
-  let openSince=performance.now(), playSince=null, playTime=still?play.duration:0;
+  let openSince=null, playSince=null, playTime=still?play.duration:0;
   let closeSince=null, amount=0, selectedCue=-1, hover=null, playing=!still;
   let view, scaleTo, scaleFrom, scaleClosed, turns=0, tilt=0, lookX=0, lookY=0, shownYaw=0, shownPitch=0;
   let press=null, mutedVisually=false, drawNumber=0;
@@ -122,10 +97,8 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   function resize() {
     view=viewport(host);
     renderer.setSize(view.width,view.height,false);
-    camera.left=-view.width/2/SCREEN_UNIT;
-    camera.right=-camera.left;
-    camera.top=view.height/2/SCREEN_UNIT;
-    camera.bottom=-camera.top;
+    camera.aspect=view.width/Math.max(1,view.height);
+    camera.fov=2*Math.atan(view.height/(2*SCREEN_UNIT*CAMERA_DEPTH))*180/Math.PI;
     camera.updateProjectionMatrix();
     const region=stage.getBoundingClientRect();
     const dock=source();
@@ -166,6 +139,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     handle=0;
     if(dead) return;
     if(closeSince===null){
+      openSince??=now;
       amount=still?1:clamp((now-openSince)/OPEN_MS,0,1);
       if(amount===1) begin();
     }else{
@@ -173,32 +147,40 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       if(amount===0){ const done=close.done; destroy(); done(); return; }
     }
 
-    const pull=smooth(0,.69,amount), fold=smooth(.53,.98,amount);
-    const pivot=smooth(.06,.83,amount);
+    const pull=smooth(0,.28,amount);
+    const carry=smooth(.23,.75,amount);
+    const turn=smooth(.11,.73,amount);
+    const fold=smooth(.49,.995,amount);
+    const lift=Math.sin(Math.PI*carry);
     const drift=closeSince===null&&begun&&!still;
     const nextYaw=drift ? clamp(turns+lookX,-.43,.34) : 0;
     const nextPitch=drift ? clamp(tilt+lookY,-.17,.19) : 0;
     shownYaw=lerp(shownYaw,nextYaw,.106);
     shownPitch=lerp(shownPitch,nextPitch,.108);
 
-    target.position.copy(homePose).lerp(openPose,pull);
-    target.position.y += scaleTo*.22*Math.sin(Math.PI*pivot);
-    target.position.z = 2.4*Math.sin(Math.PI*pull);
-    const unfoldedScale=lerp(Math.min(scaleTo,scaleClosed),scaleTo,smooth(.54,.99,amount));
-    target.scale.setScalar(lerp(scaleFrom,unfoldedScale,pull)*(1+.055*Math.sin(Math.PI*pull)));
+    // Anchor the painted front to the selected tile, then pull along the
+    // viewing axis before carrying the case to the centre of the page.
+    const dockDepth=-drawer.hingeDepth*scaleFrom;
+    const reach=pull*(1-carry);
+    const depth=dockDepth*(1-carry)+2.08*reach+1.2*lift;
+    const anchorDepth=depth-dockDepth*(1-carry);
+    target.position.copy(homePose).lerp(openPose,carry);
+    target.position.y+=scaleTo*.47*lift+.18*reach;
+    target.position.multiplyScalar(1-anchorDepth/CAMERA_DEPTH);
+    target.position.z=depth;
+    const intermediateScale=Math.min(scaleTo,scaleClosed);
+    target.scale.setScalar(lerp(scaleFrom,intermediateScale,carry)
+      +(scaleTo-intermediateScale)*smooth(.45,.99,amount));
     target.rotation.set(
-      baseline.x*pivot+shownPitch,
-      baseline.y*pivot+shownYaw,
-      baseline.z*pivot,
+      baseline.x*turn+.14*reach+.055*lift+shownPitch,
+      baseline.y*turn-.32*reach+shownYaw,
+      baseline.z*turn+Math.sign(homePose.x)*.10*lift,
       'XYZ'
     );
-    drawer.base.visible=amount<.88;
-    drawer.lid.rotation.x=-fold*1.13;
-    drawer.leaf.rotation.x=fold*2.46;
-    drawer.door.rotation.x=fold*1.52;
-    drawer.base.position.y=-.21*fold;
-    if(drawer.front) drawer.front.visible=amount<.81;
-    kit.root.visible=amount>.59;
+    const floor=lerp(-drawer.height/2,-1.69,smooth(.05,.94,fold));
+    drawer.fold(fold,floor);
+    kit.root.position.y=floor;
+    kit.root.visible=fold>.32;
 
     let hasEffects=false;
     const effectAmounts={};
@@ -223,9 +205,11 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     if(index!==selectedCue){
       const previous=selectedCue;
       selectedCue=index;
-      onLine(play.lines[index]?.[1]??'');
-      if(index>previous && index>=1 && !still && !mutedVisually && closeSince===null) {
-        onSound(index===2?'spark':'pages',.39);
+      const cue=play.lines[index];
+      onLine(cue?.[1]??'');
+      const foley=cue?.[2]??(index>=1?(index===2?'spark':'pages'):null);
+      if(foley && index>previous && !still && !mutedVisually && closeSince===null) {
+        onSound(foley,.39);
       }
     }
     renderer.shadowMap.needsUpdate=drawNumber++%3===0 || (!playing&&!hasEffects&&!press);

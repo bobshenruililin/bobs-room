@@ -1,6 +1,8 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, table, chair, lamp, shelves, hingedBook } from './scenery.mjs';
 import { cutoutMotion } from './cutout-motion.mjs';
+import { buildFridge } from './fridge.mjs';
+import { museum } from './museum.mjs';
 
 const wood = kit => kit.surface(0xb78a61,'walnut');
 const brass = kit => kit.surface(0xc38e53,'',.37);
@@ -96,16 +98,49 @@ export function gallery(kit) {
   arch.scale.x=1.56;
   for(const x of [-2.12,2.12]) kit.block(.23,1.80,.2,x,1.44,-3.33,limestone,undefined,.023);
   for(let i=0;i<3;i++) kit.block(2.25-i*.24,.23,1.11-i*.12,.10,.35+i*.21,-1.66,cork,undefined,.045);
-  const statue=kit.prop('statue','See the museum photographs',kit.sprite('museum-statue',2.27,.06,.91,-1.72),1.6,'pages',[1.55,2.25,.50],[0,1.12,0]);
-  const bob=kit.sprite('p03b',2.52,-1.28,FLOOR,.86,{flip:true});
+  const statue=kit.sprite('museum-statue',2.27,.06,.91,-1.72);
+  const bob=kit.sprite('p03b',2.32,-1.52,FLOOR,1.37,{flip:true});
+  const taps=kit.prop('statue','Look through the museum prints',kit.group(.22,.94,-1.40),.95,'pages',[1.48,2.02,.54],[.08,1.16,0]);
   railRopes(kit,black,kit.surface(0x8c4c4d));
+  const lamp=new Three.PointLight(0xffdec2,12,7,1.8);
+  lamp.position.set(.86,3.30,.22);
+  kit.root.add(lamp);
+  const framePaper=kit.surface(0xf4ddba,'plywood');
+  const cards=museum.map(([,url],i)=>{
+    const card=kit.group(.16,2,-1.63);
+    const landscape=i===5, w=landscape ? 1.09 : .82, h=landscape ? .84 : 1.12;
+    kit.block(w+.12,h+.17,.043,0,0,0,framePaper,card,.013);
+    const print=new Three.MeshBasicMaterial({map:kit.texture(url),toneMapped:false});
+    kit.surfacePlane(w,h,0,.031,.023,print,card).castShadow=false;
+    return card;
+  });
   return (t,fx)=>{
-    const answer=pulse(.65,1.44,4.9,7.7,t);
-    const exchange=beat(t,2.55,6.05,3.15)+beat(t,.6,2.8,1.4)*.34;
-    bob.rotation.z=-.26*exchange-.13*answer-.18*fx('statue');
-    bob.rotation.y=.26*answer;
-    statue.rotation.z=.23*exchange-.13*smooth(5.95,6.56,t)+.26*fx('statue');
-    statue.rotation.y=.19*answer+.35*fx('statue');
+    // Bob poses, waits, and hears the sculpture answer with the same motion.
+    const invite=pulse(.36,1.29,1.87,2.82,t);
+    const answer=pulse(1.77,2.49,3.03,4.18,t);
+    const surprise=pulse(2.51,2.71,3.02,3.57,t);
+    const agreement=smooth(3.28,4.29,t);
+    bob.position.set(-1.52+.38*invite-.42*surprise,FLOOR+.075*surprise,1.37-.42*invite);
+    bob.rotation.set(-.18*invite+.10*surprise,.41*invite-.20*surprise+.15*agreement,.19*invite-.23*surprise-.053*agreement);
+    statue.rotation.set(-.11*answer,.48*answer+.12*agreement,.26*answer-.055*agreement);
+    statue.position.y=.91+.09*answer;
+    lamp.intensity=11+8*answer+8*agreement;
+
+    const turn=1.19+2.58*smooth(3.72,8.5,t);
+    cards.forEach((card,i)=>{
+      const release=smooth(3.24+i*.17,4.70+i*.14,t);
+      const a=turn+i*Math.PI*2/cards.length;
+      const ripple=Math.sin(release*Math.PI);
+      card.visible=release>.008;
+      card.position.set(
+        .08+Math.cos(a)*2.67*release,
+        1.78+release*(.99-Math.sin(a)*.52)+.39*ripple,
+        -1.63+Math.sin(a)*1.55*release
+      );
+      card.rotation.set(.08+.12*Math.cos(a),.31*Math.cos(a)+.40*ripple,-.095*Math.sin(a)-.21*ripple);
+      card.scale.setScalar(.18+.82*release+.06*fx('statue'));
+    });
+    taps.visible=t>=6.05;
   };
 }
 
@@ -166,7 +201,7 @@ export function darkroom(kit) {
 
 export function kitchen(kit) {
   const timber=wood(kit), tile=kit.surface(0x9aba9e,'glaze');
-  const cream=kit.surface(0xd9d0b4,'plaster'), steel=kit.surface(0x998f79,'',.42);
+  const steel=kit.surface(0x998f79,'',.42);
   shell(kit,{wall:tile,floor:kit.surface(0xbfb098,'travertine'),trim:kit.surface(0x5b7b6f,'cork'),tile:true});
   const counter=kit.group(-1.78,FLOOR,-2.48);
   kit.block(4.72,.89,1.14,0,.44,0,kit.surface(0x539087,'glaze'),counter,.065);
@@ -184,33 +219,32 @@ export function kitchen(kit) {
   }
   kit.block(4.23,.14,.29,-1.8,2.42,-3.21,timber,undefined,.035);
   for(let i=0;i<6;i++) kit.round(.13+(i%2)*.028,.26+i*.021,-3.61+.37*i,2.62,-3.16,kit.surface([0xbd7658,0x738c82,0xd0bda1][i%3]),undefined,.12);
-  const fridge=kit.group(2.56,FLOOR,-1.9);
-  // Separate cavity panels and hinged door leave the shelves visible during the gag.
-  kit.block(1.53,.16,1.28,0,.11,0,cream,fridge,.06);
-  kit.block(1.53,.15,1.29,0,2.63,0,cream,fridge,.045);
-  kit.block(1.48,2.46,.12,0,1.40,-.6,cream,fridge);
-  for(const x of [-.697,.697]) kit.block(.16,2.48,1.24,x,1.39,0,cream,fridge,.037);
-  for(const y of [.58,1.22,1.9]) kit.block(1.25,.062,1.0,0,y,0,steel,fridge,.015);
-  for(let i=0;i<4;i++) kit.round(.10,.21+i*.042,-.46+.25*i,.75,-.24,kit.surface(0xc58b58),fridge,.1);
-  const door=kit.group(.76,.07,.65,fridge);
-  kit.block(1.56,2.65,.13,-.76,1.32,0,cream,door,.062);
-  kit.block(1.44,.014,.15,-.77,1.19,.026,steel,door);
-  kit.block(.058,.46,.09,-1.29,1.58,.10,steel,door,.02);
-  const fridgeSwing=t=>pulse(.9,2.06,4.35,5.95,t);
-  kit.prop('fridge','Open the fridge and see the photo',fridge,.62,'drawer',[1.52,2.56,1.44],[0,1.3,.07],fridgeSwing);
-  const duck=kit.sprite('kitchen-duck',.87,2.47,1.05,-1.73);
-  const bob=kit.sprite('p26b',2.64,-.91,FLOOR,.76);
-  const menu=kit.sign('MENU',.64,.47,-1.44,1.88,.99);
-  return (t,fx)=>{
-    const open=fx('fridge',fridgeSwing(t));
-    const jump=smooth(2.05,5.39,t);
-    door.rotation.y=open*1.49;
-    duck.position.set(2.46-3.36*jump,1.07+(FLOOR+2.32-1.07)*jump+Math.sin(jump*Math.PI)*.91,-1.74+2.57*jump);
-    duck.rotation.z=.28*beat(t,2.12,5.76,3.15);
-    bob.rotation.z=.16*beat(t,2.2,5.96,2);
-    bob.rotation.y=-.22*smooth(2.04,2.61,t);
-    menu.visible=t>=5.12;
-    menu.rotation.z=-.20*smooth(5.12,5.8,t);
+  const {door,light}=buildFridge(kit,{x:2.51,z:-1.79});
+  const tap=kit.prop('fridge','See the original fridge photograph',kit.group(2.52,FLOOR,-1.24),.88,'pages',[1.89,2.71,.94],[0,1.30,.08]);
+  const duck=kit.sprite('kitchen-duck',.78,2.46,1.56,-1.53);
+  const bob=kit.sprite('p26b',2.64,-1.09,FLOOR,.96);
+  return (t)=>{
+    // Three knocks. A light inside answers, then the duck steals Bob's pose.
+    const knock=.05*(pulse(.53,.62,.69,.78,t)+pulse(.86,.96,1.02,1.13,t)+pulse(1.19,1.31,1.38,1.49,t));
+    const crack=smooth(1.28,1.75,t);
+    const open=.13*crack+.87*smooth(2.00,3.10,t);
+    const lean=pulse(1.12,1.82,2.58,3.22,t);
+    const jump=smooth(3.22,4.65,t);
+    const landing=pulse(4.52,4.71,4.82,5.28,t);
+    const shiver=.044*beat(t,4.72,5.35,7);
+    door.rotation.y=open*1.60+knock;
+    light.intensity=crack*9+open*5;
+    duck.visible=t>=1.48;
+    duck.position.set(
+      2.45-3.46*jump+.12*lean,
+      1.59+1.13*jump+Math.sin(jump*Math.PI)*.81-.11*landing,
+      -1.53+2.45*jump+.43*lean
+    );
+    duck.rotation.set(-.13*lean,.53*lean+.18*jump,.22*Math.sin(jump*Math.PI)-.12*landing);
+    duck.scale.set(1+.08*landing,1-.17*landing,1);
+    bob.position.set(-1.09+.49*lean,FLOOR+.064*landing,.96+.21*lean);
+    bob.rotation.set(.09*lean,.36*lean-.24*jump,-.18*lean+.13*landing+shiver);
+    tap.visible=t>=5.33;
   };
 }
 

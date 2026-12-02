@@ -51,6 +51,16 @@ test('a public film hands off to its project note once',()=>{
   v.video.dispatchEvent(new Event('ended'));v.skip.dispatchEvent(new Event('click'));v.timeout();
   assert.equal(v.arrivals(),1);
 });
+test('the roof plays the full native wide and portrait takes',()=>{
+  for (const [shape,screen] of [['wide',[1440,900,1]],['phone',[390,844,3]]]) {
+    const v=visit('roof',screen);
+    assert.equal(v.video.src,'../round4/films/roof/'+shape+'-a.mp4');
+    assert.ok(existsSync(new URL(v.video.src,roomFolder)));
+    assert.equal(v.skip.textContent,'Skip to contacts');
+    v.video.dispatchEvent(new Event('ended'));
+    assert.equal(v.arrivals(),1);
+  }
+});
 test('Darkroom shows the same project note on completion, skip or a stalled download',()=>{
   for (const finish of [v=>v.video.dispatchEvent(new Event('ended')),v=>v.skip.dispatchEvent(new Event('click')),v=>v.timeout()]) {
     const v=visit('darkroom');

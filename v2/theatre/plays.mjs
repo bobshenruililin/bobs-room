@@ -18,8 +18,8 @@ export const plays = {
     }
   },
   gallery: {
-    title:'Answer the Museum', duration:7.4, accent:'#f4d9ae', backdrop:'#292622', make:gallery,
-    lines:[[.3,'Bob copies a statue.'],[2.6,'The statue starts copying back.']],
+    title:'Answer the Museum', duration:8.5, accent:'#f4d9ae', backdrop:'#292622', make:gallery,
+    lines:[[2.45,'','spark'],[3.70,'','pages']],
     actions:{statue:{type:'album'}}
   },
   darkroom: {
@@ -31,18 +31,17 @@ export const plays = {
     }
   },
   kitchen: {
-    title:'Today’s Special', duration:8.4, accent:'#f4d799', backdrop:'#153334', make:kitchen,
-    lines:[[.4,'The kitchen is open.'],[2.3,'Dinner gets out of the fridge.'],[5.5,'The duck takes Bob’s order.']],
+    title:'Today’s Special', duration:5.8, accent:'#f4d799', backdrop:'#153334', make:kitchen,
+    lines:[[.63,'','drawer'],[1.50,'','duck'],[4.66,'','pages']],
     actions:{
       fridge:print('screen/26.jpg','Bob shows off the open museum fridge. There’s a duck on the top shelf.')
     }
   },
   train: {
-    title:'Two Places, One Commute', duration:8.3, accent:'#eed7ae', backdrop:'#1f2a42', make:train,
-    lines:[[.5,'Bob takes a bite.'],[5.9,'The train doors slide open.']],
+    title:'Two Places, One Commute', duration:5.65, accent:'#eed7ae', backdrop:'#1f2a42', make:train,
+    lines:[[3.22,'','spark'],[3.80,'','drawer']],
     actions:{
-      apple:print('screen/63.jpg','Bob eats an apple by the red rail inside a train.'),
-      doors:door('Enter Crossing Lives','https://bobshenruililin.github.io/jamie-crossing-lives-site/#step-manager')
+      doors:{type:'link',href:'https://bobshenruililin.github.io/jamie-crossing-lives-site/#step-manager'}
     }
   },
   stage: {

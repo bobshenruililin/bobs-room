@@ -112,3 +112,87 @@ a.cell, a.roof { color: inherit; text-decoration: none; }
   #full.direct .photo-mount img { max-height:min(36svh,22rem); }
   #full .bar .with-preview img { width:5rem; }
 }
+
+#full.roof-visit {
+  --cinema: #222242;
+  background: var(--cinema);
+}
+#full.roof-visit #fv {
+  object-fit: contain;
+  background: radial-gradient(ellipse at 50% 46%, #3b427c 0, #202038 84%);
+}
+#full.roof-visit .film-controls {
+  inset: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto max(12px, env(safe-area-inset-left));
+  justify-content: space-between;
+  max-width: none;
+}
+#full.roof-visit .film-controls button {
+  background: #f6e7cf;
+  min-height: 44px;
+}
+#full.roof-visit .score-controls { display: none; }
+#full.roof-contact-open #proof { display: none; }
+#full.roof-contact-open #fpaper { filter: blur(7px); }
+#roof-contact:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  align-content: safe center;
+  justify-items: center;
+  padding: max(68px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  overflow: auto;
+  background: #19172d96;
+  color: #3b2c28;
+}
+#roof-contact article {
+  width: min(100%, 32rem);
+  padding: clamp(24px, 5vw, 53px);
+  background: #faecd6;
+  border: 1px solid #e3c8a7;
+  border-radius: 4px;
+  box-shadow: 0 16px 70px #16132381;
+  animation: roof-postcard .28s ease-out both;
+}
+#full #roof-welcome {
+  font-size: clamp(2.7rem, 8vw, 4.6rem);
+  letter-spacing: -.055em;
+}
+#full #roof-welcome:focus { outline: none; }
+#full #roof-contact p {
+  margin: .72rem 0 1.4rem;
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  opacity: 1;
+}
+#roof-channels ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .9rem;
+  padding: 0;
+  list-style: none;
+}
+#roof-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #5b3939;
+  font: 680 .89rem/1.25 Inter, sans-serif;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .27em;
+}
+#roof-channels small { display: none; }
+#roof-contact .roof-cv {
+  margin-top: .6rem;
+  padding: .42rem .83rem;
+  background: #482e33;
+  color: #fff1dd;
+  border-radius: 3px;
+  text-decoration: none;
+}
+#roof-contact a:focus-visible { outline: 2px solid #86515a; outline-offset: 4px; }
+@keyframes roof-postcard { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  #roof-contact article { animation: none; }
+}

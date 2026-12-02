@@ -21,6 +21,13 @@ function screenToWorld(rect, view) {
   );
 }
 
+function visibleInScene(node) {
+  for (let object=node; object; object=object.parent) {
+    if (!object.visible) return false;
+  }
+  return true;
+}
+
 export function makeWorld({id, host, stage, source, face, still, onState, onLine, onSound, onActivate, onMarkers, onLost}) {
   const play=plays[id];
   const renderer = new Three.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
@@ -189,7 +196,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       const age=(now-end)/1000;
       if (age>=effect.duration) { activeEffects.delete(key); continue; }
       hasEffects=true;
-      effectAmounts[key]=still?.73:pulse(0,.19,effect.duration*.32,effect.duration,age);
+      effectAmounts[key]=effect.sample?.(age) ?? (still?.73:pulse(0,.19,effect.duration*.32,effect.duration,age));
     }
     if(begun&&playing){
       playTime=clamp((now-playSince)/1000,0,play.duration);
@@ -217,10 +224,12 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     if(begun && closeSince===null && onMarkers) {
       for(const effect of props){
         const [x,y,z]=effect.offset;
-        marker.set(x+effect.size[0]*.40,y+effect.size[1]*.27,z+.26);
-        effect.node.localToWorld(marker).project(camera);
+        const anchor=effect.anchor ?? effect.node;
+        if (effect.anchor) marker.set(0,0,0);
+        else marker.set(x+effect.size[0]*.40,y+effect.size[1]*.27,z+.26);
+        anchor.localToWorld(marker).project(camera);
         const value=effectAmounts[effect.id]??effect.baseline?.(playTime)??0;
-        onMarkers(effect.id,(marker.x+1)*view.width/2,(1-marker.y)*view.height/2,effect.node.visible,value>=.97);
+        onMarkers(effect.id,(marker.x+1)*view.width/2,(1-marker.y)*view.height/2,visibleInScene(anchor),value>=.97);
       }
     }
 
@@ -233,7 +242,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     const bounds=c.getBoundingClientRect();
     pointer.set((event.clientX-bounds.left)/bounds.width*2-1,1-(event.clientY-bounds.top)/bounds.height*2);
     rays.setFromCamera(pointer,camera);
-    return rays.intersectObjects(hits.filter(mesh=>mesh.parent.visible),false)[0]?.object?.userData?.prop??null;
+    return rays.intersectObjects(hits.filter(mesh=>visibleInScene(mesh.parent)),false)[0]?.object?.userData?.prop??null;
   }
 
   function poke(name) {

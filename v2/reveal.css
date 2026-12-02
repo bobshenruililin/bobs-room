@@ -132,67 +132,102 @@ a.cell, a.roof { color: inherit; text-decoration: none; }
 }
 #full.roof-visit .score-controls { display: none; }
 #full.roof-contact-open #proof { display: none; }
-#full.roof-contact-open #fpaper { filter: blur(7px); }
 #roof-contact:not([hidden]) {
   position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: min(100%, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  transform: translate(-50%, -50%);
+}
+.roof-still, .roof-still img {
+  position: absolute;
   inset: 0;
-  z-index: 5;
-  display: grid;
-  align-content: safe center;
-  justify-items: center;
-  padding: max(68px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-  overflow: auto;
-  background: #19172d96;
-  color: #3b2c28;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-#roof-contact article {
-  width: min(100%, 32rem);
-  padding: clamp(24px, 5vw, 53px);
-  background: #faecd6;
-  border: 1px solid #e3c8a7;
-  border-radius: 4px;
-  box-shadow: 0 16px 70px #16132381;
-  animation: roof-postcard .28s ease-out both;
+#full .roof-intro {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  inset: 33% auto auto 8.8%;
+  width: 27%;
+  height: 27%;
+  color: #fff1d9;
 }
+#full .roof-still.loaded + .roof-intro { color: #292350; }
+#full .roof-still.loaded + .roof-intro p { color: #4a3145; }
 #full #roof-welcome {
-  font-size: clamp(2.7rem, 8vw, 4.6rem);
-  letter-spacing: -.055em;
+  font-size: clamp(1.35rem, 4.25cqw, 4.5rem);
+  letter-spacing: -.045em;
 }
 #full #roof-welcome:focus { outline: none; }
-#full #roof-contact p {
-  margin: .72rem 0 1.4rem;
-  max-width: 34ch;
-  font-size: 1rem;
-  line-height: 1.55;
+#full .roof-intro p {
+  margin: .46em 0 0;
+  max-width: 30ch;
+  color: inherit;
+  font-size: clamp(.75rem, 1.45cqw, 1.42rem);
+  font-weight: 620;
+  line-height: 1.3;
   opacity: 1;
+}
+#roof-channels {
+  position: absolute;
+  top: 65%;
+  left: 7.8%;
+  width: 31%;
 }
 #roof-channels ul {
   display: flex;
   flex-wrap: wrap;
-  gap: .1rem .9rem;
+  gap: 0 clamp(.15rem, .9cqw, .7rem);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-#roof-contact a {
+#roof-channels a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #5b3939;
-  font: 680 .89rem/1.25 Inter, sans-serif;
+  padding: 0 .22em;
+  color: #ffd080;
+  font: 780 clamp(.77rem, 1.26cqw, 1.18rem)/1.15 Inter, sans-serif;
+  text-shadow: 0 1px 2px #190e43, 0 1px 5px #190e43, 0 0 11px #190e43;
+  text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: .27em;
+  text-underline-offset: .24em;
 }
+#roof-channels a[href*="wa.me"] { color: #baf4ff; }
+#roof-channels a[href*="instagram.com"] { color: #ffd4fe; }
+#roof-channels a.roof-cv { color: #fff0a3; }
+#roof-channels a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+#roof-channels a:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
 #roof-channels small { display: none; }
-#roof-contact .roof-cv {
-  margin-top: .6rem;
-  padding: .42rem .83rem;
-  background: #482e33;
-  color: #fff1dd;
-  border-radius: 3px;
-  text-decoration: none;
+@media (orientation: portrait) {
+  #roof-contact:not([hidden]) {
+    width: min(100%, calc(100dvh * 9 / 16));
+    aspect-ratio: 9 / 16;
+  }
+  #full .roof-intro {
+    inset: 10.6% auto auto 11%;
+    width: 44%;
+    height: 14.5%;
+  }
+  #full #roof-welcome { font-size: clamp(1.45rem, 7.6cqw, 3rem); }
+  #full .roof-intro p { font-size: clamp(.72rem, 3.35cqw, 1.05rem); }
+  #roof-channels {
+    top: 3%;
+    right: 5%;
+    left: auto;
+    width: auto;
+  }
+  #roof-channels ul { align-items: flex-end; flex-direction: column; }
+  #roof-channels a { font-size: clamp(.8rem, 3.68cqw, 1rem); }
 }
-#roof-contact a:focus-visible { outline: 2px solid #86515a; outline-offset: 4px; }
-@keyframes roof-postcard { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) {
-  #roof-contact article { animation: none; }
+@media (orientation: portrait) and (max-width: 359px) {
+  #roof-channels { top: 0; right: 4%; }
 }

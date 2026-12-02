@@ -144,7 +144,7 @@
     }
     unlockSound();
     record.game?.poke(name);
-    if (action.type!=='door') reveals.show(action,trigger,record.link);
+    if (action.type!=='door' && action.type!=='performance') reveals.show(action,trigger,record.link);
   }
 
   function unmount() {
@@ -267,7 +267,7 @@
         pin.setAttribute('aria-label',prop.label);
         if(action.type==='link') pin.dataset.enter='true';
         pin.hidden=true;
-        if(action.type!=='door' && action.type!=='link'){
+        if(['print','album','atlas'].includes(action.type)){
           pin.setAttribute('aria-controls','theatre-reveal');
           pin.setAttribute('aria-expanded','false');
         }

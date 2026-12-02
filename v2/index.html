@@ -166,12 +166,17 @@ body.open #hello{right:12px;top:12px;font-size:11px}
   </div>
   <div class="paper" id="fpaper"><img id="fplate" alt="" hidden><img class="fig" id="ff" alt=""><video id="fv" playsinline muted preload="metadata" aria-labelledby="ft"></video><span id="namecard" hidden>BOB · global health · builds things</span></div>
   <div id="roof-contact" hidden>
-    <article>
+    <picture class="roof-still">
+      <source media="(orientation: portrait)" data-srcset="../../../../v2/theatre/art/roof-finale-phone.webp">
+      <img id="roof-final" data-src="../../../../v2/theatre/art/roof-finale-wide.webp" alt="">
+    </picture>
+    <div class="roof-intro">
       <h2 id="roof-welcome" tabindex="-1">Hi, I’m Bob.</h2>
-      <p>I study global health at HKU and build websites, games and tools.</p>
-      <nav id="roof-channels" aria-label="Contact Bob"></nav>
-      <a class="roof-cv" href="../../../../assets/Shen-Ruililin-CV.pdf">Read my CV (PDF) ↗</a>
-    </article>
+      <p>I build websites, games and tools. I study global health at HKU.</p>
+    </div>
+    <nav id="roof-channels" aria-label="Contact Bob">
+      <a class="roof-cv" href="../../../../assets/Shen-Ruililin-CV.pdf" aria-label="Read my CV (PDF)">CV ↗</a>
+    </nav>
   </div>
   <canvas id="flens" aria-hidden="true" hidden></canvas>
   <button id="fcapture" type="button" aria-label="Catch the map" hidden></button>
@@ -401,11 +406,25 @@ function disposeFilm(){
   $('full').classList.remove('roof-visit','roof-contact-open');
   $('full').setAttribute('aria-labelledby','ft');
 }
-function fillRoofContacts(){
+function prepareRoof(){
   const channels=$('roof-channels');
-  if(!channels.hasChildNodes() && window.BobContact) channels.append(BobContact.copyMethods());
+  if(!channels.querySelector('ul') && window.BobContact){
+    const methods=BobContact.copyMethods();
+    const cv=document.createElement('li');
+    cv.append(channels.querySelector('.roof-cv'));
+    methods.append(cv);
+    channels.append(methods);
+  }
+  const still=$('roof-final');
+  if(!still.hasAttribute('src')){
+    const picture=still.parentElement;
+    still.addEventListener('load',()=>picture.classList.add('loaded'));
+    still.addEventListener('error',()=>picture.classList.remove('loaded'));
+    const portrait=still.previousElementSibling;
+    portrait.srcset=portrait.dataset.srcset;
+    still.src=still.dataset.src;
+  }
 }
-document.addEventListener('DOMContentLoaded',fillRoofContacts,{once:true});
 function enableDrag(hero){let ghost=null,dx=0,dy=0,over=null,moved=false;
  hero.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation()}});
  hero.addEventListener('pointercancel',()=>{ghost?.remove();ghost=null;hero.style.opacity=1;over?.classList.remove('drop');over=null;});
@@ -575,8 +594,10 @@ async function open(room,stay,fromURL=false,resume=null){
     F.classList.add('projecting');$('fs').style.opacity=0;
     $('fx').focus({preventScroll:true});
     const rooftop=room===roofRoom;
-    if(rooftop) F.classList.add('roof-visit');
-    else {
+    if(rooftop){
+      F.classList.add('roof-visit');
+      prepareRoof();
+    }else{
       $('fd').hidden=room.ph.length<2;
       $('fp').hidden=true;
       preparePhoto(room,restoredNote?Math.max(0,room.ph.indexOf(history.state?.print)):0);
@@ -584,12 +605,12 @@ async function open(room,stay,fromURL=false,resume=null){
     const arrive=()=>{
       if(version!==generation||active!==room)return;
       if(rooftop){
-        fillRoofContacts();
         history.replaceState({...history.state,roofIntro:true},'');
         F.classList.remove('projecting');
         F.classList.add('roof-contact-open');
         F.setAttribute('aria-labelledby','roof-welcome');
         $('roof-contact').hidden=false;
+        $('fv').style.display='none';
         $('roof-welcome').focus({preventScroll:true});
       }else{
         showProof(room,restoredNote||BobFilms.motion.matches?'photo':null);

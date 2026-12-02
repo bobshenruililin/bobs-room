@@ -3,6 +3,7 @@ import { shell, table, chair, lamp, shelves, hingedBook } from './scenery.mjs';
 import { cutoutMotion } from './cutout-motion.mjs';
 import { buildFridge } from './fridge.mjs';
 import { museum } from './museum.mjs';
+import { buildBrain } from './brain.mjs';
 
 const wood = kit => kit.surface(0xb78a61,'walnut');
 const brass = kit => kit.surface(0xc38e53,'',.37);
@@ -39,7 +40,7 @@ export function interview(kit) {
   const goat=kit.sprite('panel-goat',1.26,1.34,1.05,-1.08);
   const statue=kit.sprite('panel-statue',1.34,2.48,1.08,-1.27);
   const score=kit.group(2.50,2.45,-.57);
-  kit.prop('score','Raise ten and see the award photo',score,1.35,'spark',[.91,.68,.41],[0,0,0]);
+  kit.photo(bob,-1,{target:score,size:[.91,.68,.41],duration:1.35});
   kit.block(.73,.50,.028,0,0,0,kit.surface(0xdbc195),score,.02);
   kit.sign('10',.67,.46,0,0,.017,{ink:'#5b353e',size:96,parent:score});
   const duckScore=kit.sign('10',.58,.42,.12,1.70,-.56,{ink:'#5b353e',size:96});
@@ -60,10 +61,10 @@ export function interview(kit) {
     const showCV=fx('cv',cvMotion(time));
     goat.rotation.z=-.12*showCV;
     goat.position.y=1.04+.08*showCV;
-    const raise=Math.max(smooth(6.13,7.1,time),.82*fx('score'));
+    const raise=Math.max(smooth(6.13,7.1,time),.82*fx('photo'));
     statue.rotation.y=-.19*raise;
-    score.position.y=1.66+1.01*raise+.14*fx('score');
-    score.rotation.z=.15-.20*fx('score');
+    score.position.y=1.66+1.01*raise+.14*fx('photo');
+    score.rotation.z=.15-.20*fx('photo');
     duckScore.position.y=1.47+1.07*raise;
     duckScore.rotation.z=-.09*raise;
     sheet.position.set(1.37,1.46+1.06*showCV,-.42+.26*showCV);
@@ -100,6 +101,7 @@ export function gallery(kit) {
   for(let i=0;i<3;i++) kit.block(2.25-i*.24,.23,1.11-i*.12,.10,.35+i*.21,-1.66,cork,undefined,.045);
   const statue=kit.sprite('museum-statue',2.27,.06,.91,-1.72);
   const bob=kit.sprite('p03b',2.32,-1.52,FLOOR,1.37,{flip:true});
+  kit.photo(bob,-1);
   const taps=kit.prop('statue','Look through the museum prints',kit.group(.22,.94,-1.40),.95,'pages',[1.48,2.02,.54],[.08,1.16,0]);
   railRopes(kit,black,kit.surface(0x8c4c4d));
   const lamp=new Three.PointLight(0xffdec2,12,7,1.8);
@@ -167,7 +169,6 @@ export function darkroom(kit) {
   glow.position.set(-2.37,2.58,-1.24);kit.root.add(glow);
   kit.barrel([[-3.88,3.02,-2.46],[-2.19,2.78,-1.31],[-.39,2.69,-.11],[1.67,2.98,1.46]],.017,steel);
   const paper=kit.group(.88,2.1,-.06);
-  kit.prop('prints','See the original darkroom photo',paper,1.75,'pages',[2.45,1.18,2.0],[-1.20,.28,0]);
   const photos=Array.from({length:6},(_,i)=>{
     const sheet=kit.group(-2.97+i*.72,.39,-2.0+i*.59,paper);
     kit.block(.43,.62,.023,0,0,0,kit.surface(i%2?0xe8baa3:0xd69884),sheet);
@@ -183,6 +184,7 @@ export function darkroom(kit) {
   const openNotebook=t=>smooth(7.34,8.78,t);
   kit.prop('notebook','Open Yan’s notebook',book,.66,'pages',[1.63,.89,.94],[-.30,.25,.08],openNotebook);
   const bob=kit.sprite('p34',2.58,-1.78,FLOOR,.05);
+  kit.photo(bob,-1,{target:paper,size:[2.45,1.18,2.0],offset:[-1.20,.28,0],duration:.95});
   return (t,fx)=>{
     const charge=smooth(5.0,7.96,t);
     glow.intensity=7.6+2.1*Math.sin(t*.7);
@@ -190,7 +192,7 @@ export function darkroom(kit) {
     bob.rotation.z=-.17*pulse(.38,1.22,2.25,3.67,t)+.17*charge;
     photos.forEach((print,i)=>{
       const fly=smooth(5.05+i*.12,8.3+i*.11,t);
-      const flutter=beat(t,2.14+i*.15,5.86,4.1)+Math.sin(fx('prints')*23+i)*fx('prints');
+      const flutter=beat(t,2.14+i*.15,5.86,4.1)+Math.sin(fx('photo')*23+i)*fx('photo');
       print.position.y=.38- i*.023+.48*fly+.093*flutter;
       print.position.z=-2.0+i*.59+fly*(1.22+(i%2)*.32);
       print.position.x=-2.97+i*.72+(i-2.5)*.25*fly;
@@ -220,9 +222,10 @@ export function kitchen(kit) {
   kit.block(4.23,.14,.29,-1.8,2.42,-3.21,timber,undefined,.035);
   for(let i=0;i<6;i++) kit.round(.13+(i%2)*.028,.26+i*.021,-3.61+.37*i,2.62,-3.16,kit.surface([0xbd7658,0x738c82,0xd0bda1][i%3]),undefined,.12);
   const {door,light}=buildFridge(kit,{x:2.51,z:-1.79});
-  const tap=kit.prop('fridge','See the original fridge photograph',kit.group(2.52,FLOOR,-1.24),.88,'pages',[1.89,2.71,.94],[0,1.30,.08]);
+  const cabinetTap=kit.group(2.52,FLOOR,-1.24);
   const duck=kit.sprite('kitchen-duck',.78,2.46,1.56,-1.53);
   const bob=kit.sprite('p26b',2.64,-1.09,FLOOR,.96);
+  kit.photo(bob,-1,{target:cabinetTap,size:[1.89,2.71,.94],offset:[0,1.30,.08]});
   return (t)=>{
     // Three knocks. A light inside answers, then the duck steals Bob's pose.
     const knock=.05*(pulse(.53,.62,.69,.78,t)+pulse(.86,.96,1.02,1.13,t)+pulse(1.19,1.31,1.38,1.49,t));
@@ -244,7 +247,7 @@ export function kitchen(kit) {
     duck.scale.set(1+.08*landing,1-.17*landing,1);
     bob.position.set(-1.09+.49*lean,FLOOR+.064*landing,.96+.21*lean);
     bob.rotation.set(.09*lean,.36*lean-.24*jump,-.18*lean+.13*landing+shiver);
-    tap.visible=t>=5.33;
+    cabinetTap.visible=t>=3.05;
   };
 }
 
@@ -253,34 +256,26 @@ export function reading(kit) {
   shell(kit,{wall:kit.surface(0x785777,'linen'),floor:wood(kit),trim:dark,planks:true});
   shelves(kit,-2.55,-3.02,2.75,3,dark,[kit.surface(0x95845c,'linen'),kit.surface(0x606e64,'linen'),kit.surface(0xa56a5c,'linen')]);
   chair(kit,-.97,-.74,-.38,plush,dark,{width:1.6,depth:1.20});
-  const side=table(kit,{x:2.7,z:-.56,width:1.2,depth:1.07,height:.67,wood:dark});
-  kit.block(.51,.13,.27,0,.77,.12,kit.surface(0xad6755,'linen'),side,.014);
-  const lampNode=kit.prop('lamp','Light the poster',lamp(kit,2.52,FLOOR,-1.76,gold,kit.surface(0xd5a04e),{height:2.42}),2.1,'spark',[.9,1.2,1],[.29,1.96,0]);
+  const side=table(kit,{x:2.66,z:-.34,width:1.75,depth:1.48,height:.80,wood:dark});
+  lamp(kit,3.00,FLOOR,-1.81,gold,kit.surface(0xd5a04e),{height:2.42});
   const bulb=new Three.PointLight(0xf8a05c,9.5,5.2,2);
-  bulb.position.set(2.82,2.42,-1.73);kit.root.add(bulb);
+  bulb.position.set(2.83,2.76,-1.25);kit.root.add(bulb);
   const bob=kit.sprite('p67b',2.58,-1.50,FLOOR,.67);
-  const goat=kit.sprite('reader-goat',1.27,1.02,.45,-.18);
-  const poster=kit.group(1.24,.83,.52);
-  const sample=new URL('../work/synapse-preview.webp',import.meta.url);
-  kit.block(1.93,.77,.039,0,0,0,kit.surface(0xe3caa1),poster,.016);
-  kit.surfacePlane(1.76,.543,0,.045,.024,new Three.MeshBasicMaterial({map:kit.texture(sample),toneMapped:false}),poster);
-  kit.block(1.25,.017,.013,0,-.302,.024,kit.surface(0x9c7868),poster);
-  const liftPoster=t=>smooth(4.4,6.15,t);
-  const goatTap=kit.prop('goat','Lift the goat’s poster',kit.group(),.69,'pages',[1.53,1.0,.66],[0,0,0],liftPoster);
-  const muzzle=new Three.Vector3();
-  return(t,fx)=>{
+  kit.photo(bob,-1);
+  const goat=kit.sprite('reader-goat',1.27,.45,FLOOR+.33,-.05);
+  const {support,brain}=buildBrain(kit,0,.872,0,side);
+  kit.prop('brain','Explore the neurons in Glutamate Atlas',support,.65,'pages',[1.73,1.43,1.45],[0,.68,0]);
+  return t=>{
     const read=pulse(.52,1.13,2.48,3.2,t);
-    const lift=fx('goat',liftPoster(t));
-    const light=Math.max(smooth(3.83,5.35,t),fx('lamp'));
-    bob.rotation.z=-.12*read+.05*lift;
-    goat.rotation.set(-.37*lift,.22*lift,.13*read-.16*lift);
-    goat.position.y=.45+.23*lift;
-    poster.position.set(1.21+.17*lift,.77+.81*lift,.44+.25*lift);
-    poster.rotation.set(-1.26*(1-lift),.13*lift,.08*lift);
-    poster.visible=lift>.10;
-    muzzle.copy(goat.position).y+=.66;
-    goatTap.position.copy(muzzle).lerp(poster.position,smooth(.55,1,lift));
-    lampNode.rotation.y=.27*fx('lamp');
-    bulb.intensity=6+23*light;
+    const notice=smooth(3.3,4.83,t);
+    const reveal=smooth(4.04,6.38,t);
+    bob.rotation.z=-.12*read+.048*notice;
+    goat.rotation.set(-.12*read,.48*notice,.12*read-.09*notice);
+    goat.position.y=FLOOR+.33+.17*pulse(3.56,4.45,4.72,5.81,t);
+    support.visible=reveal>.025;
+    support.scale.setScalar(.70+.30*reveal);
+    support.position.y=.872-.43*(1-reveal);
+    brain.rotation.set(-.10,1.51-1.12*reveal,-.09);
+    bulb.intensity=6+21*notice;
   };
 }

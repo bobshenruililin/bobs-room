@@ -1,13 +1,16 @@
 # Small plays inside Bob’s Room
 
-[Watch the three plays](room-stories.mp4) · [Watch the iPhone roof](roof-iphone.mp4) · [Look through the stage stills](stages.webp)
+[Watch the iPhone roof](roof-iphone.mp4) · [Watch the updated room details](room-details.mp4) · [Watch three earlier rehearsals](room-stories.mp4) · [Look through the stage stills](stages.webp)
 
 Turn a room into a little set before it starts to move. The painted front pulls free first, the drawer travels to centre, and the panels fold down around the floor of the scene.
 
-- **Crossing Lives.** Bob takes a bite, the train brakes, and the Sheung Shui platform comes into view. The open doors lead to Jamie Ko’s account of the store manager who goes across for lunch. The project button is available as soon as the room opens.
+- **Crossing Lives.** Bob lifts his apple, takes a crunchy bite and chews before the train brakes at Sheung Shui. Tap the apple to replay the bite. The open doors lead to Jamie Ko’s account of the store manager who goes across for lunch.
 - **Answer the museum.** Bob poses. The statue waits a beat and copies him back. The existing six prints lift off and travel around it in the same 3D space. One dot lets the visitor linger over the photographs.
 - **The museum fridge.** Three small knocks give way to a crack of light. The duck pokes its head out, then takes the best seat in the room. The cabinet, door liner, handle, shelves and their contents have separate geometry.
-- **Roof.** The full original cut plays in its native aspect ratio. The iPhone view uses the 1080 × 1920 take. Once the colour turns, a postcard with Bob’s intro, his contacts and his CV opens over the last frame. The building button brings the projects back.
+- **Roof.** The full original cut plays in its native aspect ratio. The iPhone view uses the 1080 × 1920 take. Once the colour turns, the last frame holds. Bob’s intro fills the card drawn into the film. Email, WhatsApp, Instagram and the CV sit on the surrounding colour. The building button brings the projects back.
+- **Glutamate Atlas.** A sculpted brain turns into the lamplight beside the goat. Clicking the model takes you to the live synapse comparison.
+- **Travel and Carryistic.** The atlas settles above the tabletop. The cabin log leaves Bob’s hands, comes to rest in the hearth and sparks a paper flame. The point beside Bob still opens the sunset photo after the throw.
+- **Original photographs.** The point beside Bob opens the photograph behind each of the twelve theatre rooms. It travels with his character as the scene plays.
 
 ## Open the model
 

@@ -130,5 +130,4 @@ h1 em { font-weight: inherit; }
 .work-actions button { min-height:44px; padding:.3rem .6rem; background:#fffaf0; border:1px solid var(--rule); font-size:.84rem; font-weight:650; }
 
 .work-actions .score-controls {display:inline-flex;gap:2px;align-items:center}
-.work-actions [data-replay-music] {min-width:44px}
 @media(max-width:380px){.topline {flex-wrap:wrap;gap:.45rem}.work-actions {flex-wrap:wrap}}

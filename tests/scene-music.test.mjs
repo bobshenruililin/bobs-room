@@ -6,8 +6,8 @@ import vm from 'node:vm';
 const score = fs.readFileSync(new URL('../v2/scene-music.js', import.meta.url),'utf8');
 function launch(saved, allowPlayback = true) {
   const button = () => Object.assign(new EventTarget(), {setAttribute(key,value){this[key]=value;}});
-  const toggle = button(), replay = button();
-  const group = {dataset:{musicFor:'scene'}, querySelector:key=>key==='[data-sound]'?toggle:replay};
+  const toggle = button();
+  const group = {dataset:{musicFor:'scene'}, querySelector:()=>toggle};
   const audio = Object.assign(new EventTarget(), {
     paused:true, currentTime:0, starts:0, duration:3,
     async play(){
@@ -23,11 +23,11 @@ function launch(saved, allowPlayback = true) {
     body:{dataset:{}},currentScript:{src:'https://example.com/v2/scene-music.js'},
     querySelectorAll:()=>[group],getElementById:()=>audio,
   });
-  vm.runInNewContext(score,{window,document,URL,setTimeout,clearTimeout,
+  vm.runInNewContext(score,{window,document,URL,Event,setTimeout,clearTimeout,
     localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},
     sessionStorage:{getItem:()=>null},
   });
-  return {score:window.BobScore, toggle,replay,audio,storage,permit:()=>{allowPlayback=true;}};
+  return {score:window.BobScore, document,toggle,audio,storage,permit:()=>{allowPlayback=true;}};
 }
 
 test('fresh visitors hear the room, and can mute during the silence after it ends',()=>{
@@ -41,7 +41,7 @@ test('fresh visitors hear the room, and can mute during the silence after it end
   v.score.select('train');
   assert.equal(v.audio.starts,1);
   assert.equal(v.storage.get('bobs-room-sound'),'off');
-  assert.equal(v.toggle['aria-pressed'],'false');
+  assert.equal(v.toggle.textContent,'Sound on');
 });
 
 test('a saved mute survives reload and a direct room visit',()=>{
@@ -58,9 +58,9 @@ test('blocked autoplay leaves playback available without changing the preference
   const v=launch(null,false);
   v.score.select('reading');
   await new Promise(resolve=>setImmediate(resolve));
-  assert.equal(v.replay.textContent,'Play music');
-  assert.equal(v.toggle['aria-pressed'],'true');
+  assert.equal(v.toggle.textContent,'Sound off');
+  assert.equal(v.storage.has('bobs-room-sound'),false);
   v.permit();
-  v.replay.dispatchEvent(new Event('click'));
+  v.document.dispatchEvent(new Event('click'));
   assert.equal(v.audio.starts,1);
 });

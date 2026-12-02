@@ -25,7 +25,9 @@ let destination = null, route = [], onArrival = null, moving = false;
 let atlas, shiba, shibaFrame, frames = [], raf, lastTime = 0, camera = { x: 0, y: 0 }, cameraReady = false;
 let cleanObject = () => {}, cleanUtility = () => {}, indexView = false;
 let tour;
-let audioContext, audioGain, sound = false, audioTimer;
+const SOUND_KEY = 'bobs-room-sound';
+let audioContext, audioGain, sound = true, audioTimer;
+try { sound = localStorage.getItem(SOUND_KEY) !== 'off'; } catch {}
 let toastTimer, bubbleTimer, footsteps = [], lastFootstep = 0, lastDOMUpdate = 0;
 const keys = new Set();
 const companion = { x: 1003, y: 633, direction: 2 };
@@ -447,18 +449,48 @@ function ambientNotes() {
   [261.63, 329.63, 392, 523.25].forEach((f, i) => playNote(f, now + i * .9, 2.8, .14));
 }
 function chime() { if (sound && audioContext) { playNote(659.25, audioContext.currentTime, .6, .25); playNote(783.99, audioContext.currentTime + .14, .8, .18); } }
-$('#sound-button').addEventListener('click', async () => {
+const soundButton = $('#sound-button');
+function stopSound() {
+  clearInterval(audioTimer);
+  audioTimer = undefined;
+  audioContext?.suspend().catch(()=>{});
+}
+function startSound() {
+  if (!sound || audioTimer || document.hidden) return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
   try {
     if (!audioContext) {
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      audioGain = audioContext.createGain(); audioGain.gain.value = .07; audioGain.connect(audioContext.destination);
+      audioContext = new Audio();
+      audioGain = audioContext.createGain();
+      audioGain.gain.value = .07;
+      audioGain.connect(audioContext.destination);
     }
-    sound = !sound;
-    if (sound) { await audioContext.resume(); ambientNotes(); audioTimer = setInterval(ambientNotes, 12500); }
-    else { clearInterval(audioTimer); await audioContext.suspend(); }
-    $('#sound-button').setAttribute('aria-pressed', sound); $('#sound-button span').textContent = sound ? 'Sound on' : 'Sound off';
-  } catch { sound = false; toast('Sound isn’t available in this browser. The room is still yours to explore.'); }
+    audioContext.resume().then(() => {
+      if (!sound || audioTimer || document.hidden) return;
+      ambientNotes();
+      audioTimer = setInterval(ambientNotes, 12500);
+    }).catch(()=>{});
+  } catch { /* Sound can be unavailable on this device. */ }
+}
+function setSound(enabled) {
+  sound = enabled;
+  soundButton.querySelector('span').textContent = sound ? 'Sound off' : 'Sound on';
+  if (sound) startSound();
+  else stopSound();
+}
+soundButton.addEventListener('click', () => {
+  setSound(!sound);
+  try { localStorage.setItem(SOUND_KEY, sound ? 'on' : 'off'); } catch {}
 });
+document.addEventListener('click', startSound);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') startSound();
+});
+window.addEventListener('storage', event => {
+  if (event.key === SOUND_KEY) setSound(event.newValue !== 'off');
+});
+setSound(sound);
 
 async function loadVisitors() {
   const [image, dogImage, response] = await Promise.all([
@@ -492,5 +524,11 @@ selectVisitor(visitor, false); setStill(still); updateMemories(); resize();
 setView(location.hash === '#room-index', false);
 bubble('Oh, hello! Make yourself at home.', 10000);
 raf = requestAnimationFrame(render);
-window.addEventListener('pagehide', () => { cancelAnimationFrame(raf); clearInterval(audioTimer); audioContext?.suspend(); });
-window.addEventListener('pageshow', e => { if (e.persisted) { lastTime = 0; raf = requestAnimationFrame(render); if (sound) { audioContext?.resume(); audioTimer = setInterval(ambientNotes, 12500); } } });
+window.addEventListener('pagehide', () => { cancelAnimationFrame(raf); stopSound(); });
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  lastTime = 0;
+  raf = requestAnimationFrame(render);
+  try { sound = localStorage.getItem(SOUND_KEY) !== 'off'; } catch {}
+  setSound(sound);
+});

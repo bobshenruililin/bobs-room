@@ -111,15 +111,19 @@
     }).catch(()=>null);
   }
 
+  function stopVoices(record) {
+    for(const voice of record.voices) {
+      try{voice.stop();}catch{}
+    }
+  }
+
   function clear(record) {
     if(!record) return;
     clearTimeout(record.linkTimer);
     pending.textContent='';
     record.game?.destroy();
     record.ghost?.remove();
-    for(const voice of record.voices) {
-      try{voice.stop();}catch{}
-    }
+    stopVoices(record);
     document.querySelectorAll('#b .drawer-source').forEach(node=>node.classList.remove('drawer-source'));
   }
 
@@ -286,9 +290,7 @@
     record.closing=true;
     reveals?.hide(false);
     view.dataset.phase='closing';
-    for(const voice of record.voices) {
-      try{voice.stop();}catch{}
-    }
+    stopVoices(record);
     const end=()=>{
       if(visit!==record) return;
       unmount();
@@ -300,8 +302,6 @@
   function firstGesture() {
     if(!visit || !visit.fromURL || visit.started) return;
     visit.started=true;
-    const score=document.getElementById('room-waltz');
-    if(score.paused && score.currentTime < .01) window.BobScore.select(visit.id);
     unlockSound();
   }
   close.onclick=()=>visit?.requestClose();
@@ -316,7 +316,12 @@
     }
     else if(event.key==='Enter'||event.key===' ') firstGesture();
   });
-  view.addEventListener('pointerdown',event=>{if(event.target!==close) firstGesture();});
+  view.addEventListener('click',event=>{if(event.target!==close) firstGesture();},true);
+  window.addEventListener('bob-sound-change',()=>{
+    if (!visit) return;
+    if (window.BobScore.isEnabled()) unlockSound();
+    else stopVoices(visit);
+  });
   workLink.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
     followingLink(visit);

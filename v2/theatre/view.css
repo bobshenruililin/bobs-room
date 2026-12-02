@@ -55,6 +55,21 @@
   font-weight: 700;
   padding: 0 7px;
 }
+#theatre-view .theatre-sound {
+  position: absolute;
+  z-index: 4;
+  right: max(25px, env(safe-area-inset-right));
+  top: max(14px, env(safe-area-inset-top));
+}
+#theatre-view .theatre-sound button {
+  min-height: 44px;
+  padding: 0 .7rem;
+  border: 0;
+  border-radius: 3px;
+  color: #332325;
+  background: #f6e7cf;
+  font: 700 .83rem/1.15 Inter, sans-serif;
+}
 #theatre-view button:focus-visible, #theatre-view a:focus-visible {
   outline: 2px solid var(--room-accent, #ffdcab);
   outline-offset: 4px;
@@ -148,6 +163,10 @@
   #theatre-view .theatre-close {
     top: max(5px, env(safe-area-inset-top));
     left: max(11px, env(safe-area-inset-left));
+  }
+  #theatre-view .theatre-sound {
+    top: max(5px, env(safe-area-inset-top));
+    right: max(11px, env(safe-area-inset-right));
   }
   #theatre-view .theatre-world { height: 100%; }
   #theatre-view .theatre-centre {

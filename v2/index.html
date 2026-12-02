@@ -55,7 +55,6 @@ body.fit{overflow:hidden}
 .building-sound [data-music-for]{background:#fff1cf;transform:rotate(1deg);box-shadow:2px 2px 0 #382e277a}
 .building-sound button{min-height:44px;min-width:44px;padding:0 .6rem;border:0;background:transparent;color:#282221;font:700 .83rem/1.15 Inter,sans-serif}
 .building-sound button:focus-visible{outline:2px solid #38568c;outline-offset:-3px}
-.building-sound [data-replay-music]{border-left:1px solid #7e72544f}
 body.open .building-sound,.clean .building-sound{display:none}
 .cell img.fig{position:absolute;pointer-events:none;transform-origin:50% 100%;
  filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
@@ -147,7 +146,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </head>
 <body>
 <div class="building-sound">
-<span data-music-for="building" hidden><button type="button" data-sound aria-label="Music" aria-pressed="true">Sound on</button><button type="button" data-replay-music aria-label="Replay entrance">↻</button></span>
+<span data-music-for="building" hidden><button type="button" data-sound>Sound off</button></span>
 </div>
 <audio id="room-waltz" preload="none"></audio>
 <main id="b" aria-label="Bob’s Room"></main>
@@ -186,7 +185,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     <button type="button" id="fplay" hidden>Play film</button>
     <button type="button" id="freplay" hidden>Replay</button>
     <button type="button" id="fskip" hidden>See photo</button>
-    <span class="score-controls" data-music-for="scene" hidden><button type="button" data-sound aria-label="Music" aria-pressed="true">Sound on</button><button type="button" data-replay-music aria-label="Replay scene music">↻</button></span>
+    <span class="score-controls" data-music-for="scene" hidden><button type="button" data-sound>Sound off</button></span>
     <button type="button" class="snd" id="fsnd" aria-pressed="false" hidden>Sound off</button>
   </div>
   <div class="hint" id="fh" role="status" hidden></div><div class="say" id="fs"></div>
@@ -194,6 +193,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </div>
 <dialog id="theatre-view" aria-labelledby="theatre-title">
   <button type="button" class="theatre-close">← Building</button>
+  <span class="theatre-sound" data-music-for="scene" hidden><button type="button" data-sound>Sound off</button></span>
   <div class="theatre-world"></div>
   <div class="theatre-centre"><img class="theatre-still" alt="" hidden></div>
   <article class="theatre-info">
@@ -691,7 +691,8 @@ function settleOnArrival(){
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)$('fx').click();});
 window.addEventListener('popstate',readLocation);
 window.addEventListener('pageshow',event=>{if(event.persisted)readLocation();});
-render(settleOnArrival());
+const animateArrival=settleOnArrival();
+render(animateArrival);
 let viewportShape=BobFilms.format();
 window.addEventListener('resize',()=>{
   const shape=BobFilms.format(),rotated=shape!==viewportShape;
@@ -713,5 +714,6 @@ window.addEventListener('resize',()=>{
   }
 });
 readLocation();
+if(!active && !animateArrival && new URLSearchParams(location.search).get('arrival')==='still' && !document.body.classList.contains('clean')) BobScore.playEntrance();
 </script>
 </body></html>

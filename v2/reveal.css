@@ -130,7 +130,6 @@ a.cell, a.roof { color: inherit; text-decoration: none; }
   background: #f6e7cf;
   min-height: 44px;
 }
-#full.roof-visit .score-controls { display: none; }
 #full.roof-contact-open #proof { display: none; }
 #roof-contact:not([hidden]) {
   position: absolute;

@@ -13,7 +13,6 @@ window.BobArrival = (() => {
   function drop() {
     settle();
     if (reduced.matches || building.inert || document.hidden) return;
-    // Restart from the first note when a visitor plays the score.
     void building.offsetWidth;
     building.classList.add('assembling');
   }
@@ -57,5 +56,5 @@ window.BobArrival = (() => {
     if (document.hidden) settle();
   });
 
-  return { firstVisit, settle, drop };
+  return { firstVisit, settle };
 })();

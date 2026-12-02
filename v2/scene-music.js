@@ -19,21 +19,13 @@ window.BobScore = (() => {
       const building = group.dataset.musicFor === 'building';
       group.hidden = !room || building !== (room === 'building');
       const toggle = group.querySelector('[data-sound]');
-      toggle.textContent = enabled ? 'Sound on' : 'Sound off';
-      toggle.setAttribute('aria-pressed', String(enabled));
-      const replay = group.querySelector('[data-replay-music]');
-      const prompt = enabled && blocked;
-      replay.textContent = prompt ? 'Play music' : '↻';
-      const action = prompt ? 'Play music' : building ? 'Replay entrance' : 'Replay scene music';
-      replay.setAttribute('aria-label', action);
-      replay.title = action;
-      replay.hidden = !building && (!enabled || pending || !audio.paused);
+      toggle.textContent = enabled ? 'Sound off' : 'Sound on';
     }
   }
   function stop() {
     generation++;
     clearTimeout(tail);
-    pending = false;
+    pending = blocked = false;
     audio.pause();
     update();
   }
@@ -51,23 +43,31 @@ window.BobScore = (() => {
     audio.play().then(() => {
       if (ticket === generation) played = true;
     }).catch(error => {
-      if (ticket === generation && error.name !== 'AbortError') blocked = true;
+      if (ticket === generation && error.name === 'NotAllowedError') blocked = true;
     }).finally(() => {
       if (ticket === generation) { pending = false; update(); }
     });
   }
-  function replay() {
-    if (room === 'building') window.BobArrival?.drop();
-    play();
+  function setEnabled(value) {
+    if (enabled === value) return;
+    enabled = value;
+    if (!enabled) stop();
+    else update();
+    window.dispatchEvent(new Event('bob-sound-change'));
   }
+  function retry() {
+    if (blocked) play(audio.currentTime);
+  }
+  document.addEventListener('click', retry);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') retry();
+  });
   for (const group of controls) {
     group.querySelector('[data-sound]').addEventListener('click', () => {
-      enabled = !enabled;
+      setEnabled(!enabled);
       try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
-      if (enabled) replay();
-      else stop();
+      if (enabled) play();
     });
-    group.querySelector('[data-replay-music]').addEventListener('click', replay);
   }
   function select(id, resume) {
     stop();
@@ -79,7 +79,7 @@ window.BobScore = (() => {
   function leave() { select('', {playing:false}); }
 
   // If audio arrived much later than the film, give it only a short tail over
-  // the photo. A manual replay on the photo starts a fresh, complete cue.
+  // the photo. The preference stays available after the cue ends.
   function finishFilm() {
     if (pending) stop();
     else if (!audio.paused && audio.duration - audio.currentTime > .55) tail = setTimeout(stop, 480);
@@ -99,17 +99,14 @@ window.BobScore = (() => {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   window.addEventListener('storage', event => {
     if (event.key !== key) return;
-    enabled = event.newValue !== 'off';
-    if (!enabled) stop();
-    else update();
+    setEnabled(event.newValue !== 'off');
   });
   window.addEventListener('pageshow', () => {
     try {
       const saved = localStorage.getItem(key);
-      if (saved !== null) enabled = saved === 'on';
+      if (saved !== null) setEnabled(saved === 'on');
     } catch {}
-    if (!enabled) stop();
-    else update();
+    update();
   });
 
   if (document.body.dataset.scene) {

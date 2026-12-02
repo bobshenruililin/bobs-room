@@ -170,6 +170,10 @@ export class Kit {
     return node;
   }
 
+  photo(node, label, size, offset, duration = .65, baseline) {
+    return this.prop('photo',label,node,duration,'pages',size,offset,baseline);
+  }
+
   // Bake nearby solid scenery by material. Moving props keep their own meshes.
   join(meshes) {
     const groups = new Map();

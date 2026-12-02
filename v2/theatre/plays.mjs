@@ -18,38 +18,42 @@ export const plays = {
     }
   },
   gallery: {
-    title:'Answer the Museum', duration:7.4, accent:'#f4d9ae', backdrop:'#292622', make:gallery,
-    lines:[[.3,'Bob copies a statue.'],[2.6,'The statue starts copying back.']],
-    actions:{statue:{type:'album'}}
+    title:'Answer the Museum', duration:8.5, accent:'#f4d9ae', backdrop:'#292622', make:gallery,
+    lines:[[2.45,'','spark'],[3.70,'','pages']],
+    actions:{
+      statue:{type:'album'},
+      photo:print('03.jpg','Bob opens his palms beneath the marble figure’s outstretched hands.')
+    }
   },
   darkroom: {
     title:'Developing', duration:9.4, accent:'#ffb18d', backdrop:'#3b1722', make:darkroom,
     lines:[[.45,'Six prints hang out to dry.'],[2.75,'The prints start to move.'],[6.2,'All six take flight.']],
     actions:{
-      prints:print('screen/34.jpg','Bob is caught midair beside a red-lit developing bench.'),
+      photo:print('screen/34.jpg','Bob is caught midair beside a red-lit developing bench.'),
       notebook:door('Enter Six Flights')
     }
   },
   kitchen: {
-    title:'Today’s Special', duration:8.4, accent:'#f4d799', backdrop:'#153334', make:kitchen,
-    lines:[[.4,'The kitchen is open.'],[2.3,'Dinner gets out of the fridge.'],[5.5,'The duck takes Bob’s order.']],
+    title:'Today’s Special', duration:5.8, accent:'#f4d799', backdrop:'#153334', make:kitchen,
+    lines:[[.63,'','drawer'],[1.50,'','duck'],[4.66,'','pages']],
     actions:{
-      fridge:print('screen/26.jpg','Bob shows off the open museum fridge. There’s a duck on the top shelf.')
+      photo:print('screen/26.jpg','Bob shows off the open museum fridge. There’s a duck on the top shelf.')
     }
   },
   train: {
-    title:'Two Places, One Commute', duration:8.3, accent:'#eed7ae', backdrop:'#1f2a42', make:train,
-    lines:[[.5,'Bob takes a bite.'],[5.9,'The train doors slide open.']],
+    title:'Two Places, One Commute', duration:5.65, accent:'#eed7ae', backdrop:'#1f2a42', make:train,
+    lines:[[0,'','bite'],[3.22,'','spark'],[3.80,'','drawer']],
     actions:{
-      apple:print('screen/63.jpg','Bob eats an apple by the red rail inside a train.'),
-      doors:door('Enter Crossing Lives','https://bobshenruililin.github.io/jamie-crossing-lives-site/#step-manager')
+      doors:{type:'link',href:'https://bobshenruililin.github.io/jamie-crossing-lives-site/#step-manager'},
+      photo:print('screen/63.jpg','Bob takes a bite of fruit beside the red rail of a train.'),
+      apple:{type:'performance'}
     }
   },
   stage: {
     title:'The Interview', duration:10.6, accent:'#ffd19e', backdrop:'#38202a', make:interview,
     lines:[[.4,'The duck asks for a writing sample.'],[3.2,'Bob answers with a tap dance.'],[7.1,'Two tens. The goat has the CV.']],
     actions:{
-      score:print('09.jpg','Bob with his award at the 2026 City Literary Awards.'),
+      photo:print('09.jpg','Bob with his award at the 2026 City Literary Awards.'),
       cv:door('Open the CV (PDF)')
     }
   },
@@ -57,7 +61,7 @@ export const plays = {
     title:'Training Montage', duration:8.7, accent:'#f7cb8b', backdrop:'#273042', make:gym,
     lines:[[.4,'Bob takes the chains.'],[2.5,'The crane cheers him on.'],[6.3,'The chains lift the curtain.']],
     actions:{
-      crane:print('54.jpg','Bob holds two chains with his arms stretched out.',{caption:'The photo that started the tug.'}),
+      photo:print('54.jpg','Bob holds two chains with his arms stretched out.',{caption:'The photo that started the tug.'}),
       chain:door('Enter Asterwind')
     }
   },
@@ -65,22 +69,17 @@ export const plays = {
     title:'It’s Getting Hot In Here', duration:8.9, accent:'#f7d39d', backdrop:'#383022', make:library,
     lines:[[.3,'Sunlight moves across the library.'],[2.4,'The thermometer climbs.'],[5.45,'Bob fans himself with a book.']],
     actions:{
-      book:print('screen/52.jpg','Bob beside his Heat & Health research poster.',{
+      photo:print('screen/52.jpg','Bob stands next to his Heat & Health research poster.',{
         caption:'Heat & Health in Hong Kong, 2013–2023', linkLabel:'Read the study design'
-      }),
-      thermometer:link
+      })
     }
   },
   reading: {
     title:'Storytime', duration:8.4, accent:'#fed1a0', backdrop:'#30213b', make:reading,
-    lines:[[.5,'The goat leans in.'],[4.7,'The lamp lights a page from the poster.']],
+    lines:[[.5,'The goat leans in.'],[4.7,'A closer look.']],
     actions:{
-      lamp:{
-        type:'print', src:new URL('../work/synapse-preview.webp', import.meta.url).href, wide:true,
-        alt:'Two illustrated synapses from the Glutamate Atlas comparison.',
-        caption:'What happens after the same pulse?', linkLabel:'Try the comparison'
-      },
-      goat:door('Open Glutamate Atlas')
+      magnifier:link,
+      photo:print('67.jpg','A goat peers back over Bob’s shoulder beside the sea.')
     }
   },
   balcony: {
@@ -88,7 +87,7 @@ export const plays = {
     lines:[[.4,'Bob falls asleep under a map.'],[2.1,'The wind makes off with it.'],[5.5,'The map lands on the table.']],
     actions:{
       map:{type:'atlas'},
-      chair:print('15.jpg','Bob shades himself with a folded map on a sunny deck.')
+      photo:print('15.jpg','Bob shades himself with a folded map on a sunny deck.')
     }
   },
   finish: {
@@ -96,22 +95,22 @@ export const plays = {
     lines:[[.3,'Bob runs for the tape.'],[2.9,'The tape bursts into a shower.'],[5.5,'One drop wears a knitted smile.']],
     actions:{
       pip:link,
-      cloud:print('21.jpg','Bob holds a medal and a bright cardboard heart after the race.')
+      photo:print('21.jpg','Bob holds a medal and a bright cardboard heart after the race.')
     }
   },
   cabin: {
     title:'Carry That Weight', duration:8.4, accent:'#ffd79d', backdrop:'#3a261f', make:cabin,
     lines:[[.4,'Bob brings a log to the hearth.'],[2.6,'The little fire catches.'],[4.7,'One flame opens into fifteen coloured rays.']],
     actions:{
-      log:print('76.jpg','At sunset, Bob lifts a log over his head.'),
+      photo:print('76.jpg','At sunset, Bob lifts a log over his head.'),
       fire:door('Enter Carryistic')
     }
   },
   meditation: {
     title:'Enlightenment, Briefly', duration:9, accent:'#ffddab', backdrop:'#2b2244', make:meditation,
-    lines:[[.45,'Bob sits under the banners.'],[2.4,'The room fills with light.'],[5.5,'Duoji comes out of my first room.']],
+    lines:[[.45,'Bob sits under the banners.'],[2.4,'The room fills with light.'],[5.5,'Duoji comes out of my first room.'],[6.36,'','bark']],
     actions:{
-      bob:print('85.jpg','Bob sits cross-legged inside the illuminated exhibit.'),
+      photo:print('85.jpg','Bob sits cross-legged inside the illuminated exhibit.'),
       doorway:door('Enter the original Bob’s Room')
     }
   }

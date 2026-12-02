@@ -112,3 +112,122 @@ a.cell, a.roof { color: inherit; text-decoration: none; }
   #full.direct .photo-mount img { max-height:min(36svh,22rem); }
   #full .bar .with-preview img { width:5rem; }
 }
+
+#full.roof-visit {
+  --cinema: #222242;
+  background: var(--cinema);
+}
+#full.roof-visit #fv {
+  object-fit: contain;
+  background: radial-gradient(ellipse at 50% 46%, #3b427c 0, #202038 84%);
+}
+#full.roof-visit .film-controls {
+  inset: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto max(12px, env(safe-area-inset-left));
+  justify-content: space-between;
+  max-width: none;
+}
+#full.roof-visit .film-controls button {
+  background: #f6e7cf;
+  min-height: 44px;
+}
+#full.roof-visit .score-controls { display: none; }
+#full.roof-contact-open #proof { display: none; }
+#roof-contact:not([hidden]) {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: min(100%, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  transform: translate(-50%, -50%);
+}
+.roof-still, .roof-still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#full .roof-intro {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  inset: 33% auto auto 8.8%;
+  width: 27%;
+  height: 27%;
+  color: #fff1d9;
+}
+#full .roof-still.loaded + .roof-intro { color: #292350; }
+#full .roof-still.loaded + .roof-intro p { color: #4a3145; }
+#full #roof-welcome {
+  font-size: clamp(1.35rem, 4.25cqw, 4.5rem);
+  letter-spacing: -.045em;
+}
+#full #roof-welcome:focus { outline: none; }
+#full .roof-intro p {
+  margin: .46em 0 0;
+  max-width: 30ch;
+  color: inherit;
+  font-size: clamp(.75rem, 1.45cqw, 1.42rem);
+  font-weight: 620;
+  line-height: 1.3;
+  opacity: 1;
+}
+#roof-channels {
+  position: absolute;
+  top: 65%;
+  left: 7.8%;
+  width: 31%;
+}
+#roof-channels ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.15rem, .9cqw, .7rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#roof-channels a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .22em;
+  color: #ffd080;
+  font: 780 clamp(.77rem, 1.26cqw, 1.18rem)/1.15 Inter, sans-serif;
+  text-shadow: 0 1px 2px #190e43, 0 1px 5px #190e43, 0 0 11px #190e43;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+#roof-channels a[href*="wa.me"] { color: #baf4ff; }
+#roof-channels a[href*="instagram.com"] { color: #ffd4fe; }
+#roof-channels a.roof-cv { color: #fff0a3; }
+#roof-channels a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+#roof-channels a:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+#roof-channels small { display: none; }
+@media (orientation: portrait) {
+  #roof-contact:not([hidden]) {
+    width: min(100%, calc(100dvh * 9 / 16));
+    aspect-ratio: 9 / 16;
+  }
+  #full .roof-intro {
+    inset: 10.6% auto auto 11%;
+    width: 44%;
+    height: 14.5%;
+  }
+  #full #roof-welcome { font-size: clamp(1.45rem, 7.6cqw, 3rem); }
+  #full .roof-intro p { font-size: clamp(.72rem, 3.35cqw, 1.05rem); }
+  #roof-channels {
+    top: 3%;
+    right: 5%;
+    left: auto;
+    width: auto;
+  }
+  #roof-channels ul { align-items: flex-end; flex-direction: column; }
+  #roof-channels a { font-size: clamp(.8rem, 3.68cqw, 1rem); }
+}
+@media (orientation: portrait) and (max-width: 359px) {
+  #roof-channels { top: 0; right: 4%; }
+}

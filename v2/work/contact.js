@@ -41,7 +41,14 @@
       video.pause();
     }
   }
-  window.BobContact = { open };
+  window.BobContact = {
+    open,
+    copyMethods() {
+      const methods = sheet.querySelector('ul').cloneNode(true);
+      methods.querySelector('[data-email]').href = trigger.href;
+      return methods;
+    }
+  };
   trigger.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

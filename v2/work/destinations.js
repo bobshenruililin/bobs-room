@@ -28,7 +28,7 @@
       title: 'The museum fridge',
       bridge: 'I opened a fridge in a museum and found a duck on the top shelf. Naturally, I posed like I was about to serve dinner.',
       action: 'See the fridge photo',
-      reveal: 'fridge',
+      reveal: 'photo',
       href: '../?room=kitchen',
     },
     Train: {

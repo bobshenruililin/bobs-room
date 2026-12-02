@@ -1,7 +1,7 @@
 import { WIDTH, DEPTH, FLOOR } from './kit.mjs';
 
 export function shell(kit, {
-  wall, floor, trim, sky, open = false, window = false, planks = false, tile = false
+  wall, floor, trim, sky, open = false, window = false, planks = false, tile = false, movingWalls = false
 }) {
   const first = kit.root.children.length;
   kit.block(WIDTH,.48,DEPTH,0,0,0,trim,undefined,.085);
@@ -13,29 +13,32 @@ export function shell(kit, {
   }
 
   const rear = -DEPTH/2 + .12, left = -WIDTH/2 + .13, right = WIDTH/2 - .13;
+  const walls = movingWalls ? {rear:kit.group(),left:kit.group(),right:kit.group()} : null;
   if (sky) {
-    kit.block(WIDTH-.12,2.9,.055,0,1.8,rear-.22,sky);
+    kit.block(WIDTH-.12,2.9,.055,0,1.8,rear-.22,sky,walls?.rear);
   }
   if (!open) {
     if (window) {
-      kit.block(2.65,3.43,.21,-2.94,1.97,rear,wall);
-      kit.block(2.65,3.43,.21,2.94,1.97,rear,wall);
-      kit.block(3.37,.83,.21,0,.68,rear,wall);
-      kit.block(3.37,.63,.21,0,3.38,rear,wall);
-      kit.block(3.38,.11,.32,0,1.14,rear+.07,trim);
-      kit.block(.12,1.94,.16,0,2.1,rear+.05,trim);
+      kit.block(2.65,3.43,.21,-2.94,1.97,rear,wall,walls?.rear);
+      kit.block(2.65,3.43,.21,2.94,1.97,rear,wall,walls?.rear);
+      kit.block(3.37,.83,.21,0,.68,rear,wall,walls?.rear);
+      kit.block(3.37,.63,.21,0,3.38,rear,wall,walls?.rear);
+      kit.block(3.38,.11,.32,0,1.14,rear+.07,trim,walls?.rear);
+      kit.block(.12,1.94,.16,0,2.1,rear+.05,trim,walls?.rear);
     } else {
-      kit.block(WIDTH-.11,3.43,.24,0,1.97,rear,wall,undefined,.025);
+      kit.block(WIDTH-.11,3.43,.24,0,1.97,rear,wall,walls?.rear,.025);
     }
-    kit.block(.20,2.95,4.55,left,1.73,-1.28,wall,undefined,.035);
-    kit.block(.21,2.38,1.92,right,1.45,-2.63,wall,undefined,.035);
-    kit.block(.21,.27,2.10,right,.39,-.42,trim,undefined,.031);
-    kit.block(.19,.16,3.8,left+.09,.39,-1.36,trim);
-    kit.block(WIDTH-.26,.16,.16,0,.38,rear+.12,trim);
+    kit.block(.20,2.95,4.55,left,1.73,-1.28,wall,walls?.left,.035);
+    kit.block(.21,2.38,1.92,right,1.45,-2.63,wall,walls?.right,.035);
+    kit.block(.21,.27,2.10,right,.39,-.42,trim,walls?.right,.031);
+    kit.block(.19,.16,3.8,left+.09,.39,-1.36,trim,walls?.left);
+    kit.block(WIDTH-.26,.16,.16,0,.38,rear+.12,trim,walls?.rear);
   }
   kit.block(1.00,.033,.036,0,.070,DEPTH/2+.026,kit.surface(0xceb08b));
   kit.barrel([[-.47,.094,DEPTH/2+.04],[-.36,-.005,DEPTH/2+.17],[0,-.055,DEPTH/2+.21],[.36,-.005,DEPTH/2+.17],[.47,.094,DEPTH/2+.04]],.043,kit.surface(0xc69555,'',.48));
   kit.join(kit.root.children.slice(first));
+  if (walls) Object.values(walls).forEach(wall=>kit.join(wall.children));
+  return walls;
 }
 
 export function rail(kit, {x=0, z=-2.6, width=7.4, angle=0, material=kit.surface(0xb58855,'',.25)} = {}) {

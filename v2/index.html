@@ -165,6 +165,19 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     <div class="bar"><p id="room-title"></p><h2 id="ft" tabindex="-1"></h2><p id="fbridge" hidden></p><p id="fc"></p><a class="go" id="fgo"></a></div>
   </div>
   <div class="paper" id="fpaper"><img id="fplate" alt="" hidden><img class="fig" id="ff" alt=""><video id="fv" playsinline muted preload="metadata" aria-labelledby="ft"></video><span id="namecard" hidden>BOB · global health · builds things</span></div>
+  <div id="roof-contact" hidden>
+    <picture class="roof-still">
+      <source media="(orientation: portrait)" data-srcset="../../../../v2/theatre/art/roof-finale-phone.webp">
+      <img id="roof-final" data-src="../../../../v2/theatre/art/roof-finale-wide.webp" alt="">
+    </picture>
+    <div class="roof-intro">
+      <h2 id="roof-welcome" tabindex="-1">Hi, I’m Bob.</h2>
+      <p>I build websites, games and tools. I study global health at HKU.</p>
+    </div>
+    <nav id="roof-channels" aria-label="Contact Bob">
+      <a class="roof-cv" href="../../../../assets/Shen-Ruililin-CV.pdf" aria-label="Read my CV (PDF)">CV ↗</a>
+    </nav>
+  </div>
   <canvas id="flens" aria-hidden="true" hidden></canvas>
   <button id="fcapture" type="button" aria-label="Catch the map" hidden></button>
   <div class="film-controls">
@@ -189,6 +202,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     <p class="theatre-credit"></p>
     <a class="theatre-destination"></a>
     <button type="button" class="theatre-destination" data-open-reveal hidden></button>
+    <p class="theatre-pending" role="status"></p>
   </article>
   <p class="theatre-caption" aria-live="polite"></p>
   <div class="theatre-markers"></div>
@@ -388,6 +402,28 @@ function disposeFilm(){
   if(film)film.stop();
   film=null;
   $('namecard').hidden=true;
+  $('roof-contact').hidden=true;
+  $('full').classList.remove('roof-visit','roof-contact-open');
+  $('full').setAttribute('aria-labelledby','ft');
+}
+function prepareRoof(){
+  const channels=$('roof-channels');
+  if(!channels.querySelector('ul') && window.BobContact){
+    const methods=BobContact.copyMethods();
+    const cv=document.createElement('li');
+    cv.append(channels.querySelector('.roof-cv'));
+    methods.append(cv);
+    channels.append(methods);
+  }
+  const still=$('roof-final');
+  if(!still.hasAttribute('src')){
+    const picture=still.parentElement;
+    still.addEventListener('load',()=>picture.classList.add('loaded'));
+    still.addEventListener('error',()=>picture.classList.remove('loaded'));
+    const portrait=still.previousElementSibling;
+    portrait.srcset=portrait.dataset.srcset;
+    still.src=still.dataset.src;
+  }
 }
 function enableDrag(hero){let ghost=null,dx=0,dy=0,over=null,moved=false;
  hero.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation()}});
@@ -497,7 +533,7 @@ $('fgo').addEventListener('click',event=>{
 async function open(room,stay,fromURL=false,resume=null){
   if(!room)return;
   const work=window.BobDestinations?.rooms[room.n];
-  if(window.BobTheatre && work && !stay && !reviewing && !document.body.classList.contains('clean') && screeningQuery.get('view') !== 'film'){
+  if(room!==roofRoom && window.BobTheatre && work && !stay && !reviewing && !document.body.classList.contains('clean') && screeningQuery.get('view') !== 'film'){
     const previous=active;
     BobArrival.settle();BobHovers.stop();disposeFilm();
     $('full').classList.remove('on');document.body.classList.remove('open');$('b').inert=false;
@@ -557,22 +593,30 @@ async function open(room,stay,fromURL=false,resume=null){
     BobScore.select(slug(room),restoredNote?{playing:false}:undefined);
     F.classList.add('projecting');$('fs').style.opacity=0;
     $('fx').focus({preventScroll:true});
-    const localPage=room===roofRoom;
-    if(!localPage){
+    const rooftop=room===roofRoom;
+    if(rooftop){
+      F.classList.add('roof-visit');
+      prepareRoof();
+    }else{
       $('fd').hidden=room.ph.length<2;
       $('fp').hidden=true;
       preparePhoto(room,restoredNote?Math.max(0,room.ph.indexOf(history.state?.print)):0);
     }
     const arrive=()=>{
       if(version!==generation||active!==room)return;
-      if(localPage){
-        BobScore.handoff();
-        location.replace(BobDestinations.destinationFor(room.n));
+      if(rooftop){
+        history.replaceState({...history.state,roofIntro:true},'');
+        F.classList.remove('projecting');
+        F.classList.add('roof-contact-open');
+        F.setAttribute('aria-labelledby','roof-welcome');
+        $('roof-contact').hidden=false;
+        $('fv').style.display='none';
+        $('roof-welcome').focus({preventScroll:true});
       }else{
         showProof(room,restoredNote||BobFilms.motion.matches?'photo':null);
       }
     };
-    if(restoredNote||BobFilms.motion.matches||navigator.connection?.saveData){arrive();return;}
+    if(restoredNote||(rooftop && fromURL && history.state?.roofIntro)||BobFilms.motion.matches||navigator.connection?.saveData){arrive();return;}
     film=BobDoor.play(slug(room),()=>{BobScore.finishFilm();arrive();});
     return;
   }

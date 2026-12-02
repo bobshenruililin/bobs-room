@@ -1,39 +1,14 @@
 import { Three, Kit, WIDTH, DEPTH, smooth, pulse } from './kit.mjs';
 import { plays } from './plays.mjs';
 import { castArt } from './art/cast.mjs';
+import { buildDrawer } from './drawer-shell.mjs';
 
 const SCREEN_UNIT = 86;
-const OPEN_MS = 1120;
-const CLOSE_MS = 580;
+const CAMERA_DEPTH = 36;
+const OPEN_MS = 1160;
+const CLOSE_MS = 680;
 const clamp = Three.MathUtils.clamp;
 const lerp = Three.MathUtils.lerp;
-
-function makeDrawer(kit, aspect, image) {
-  const height=WIDTH/aspect;
-  const wood=kit.surface(0xa68869,'walnut');
-  const base=kit.group(0,0,0);
-  const door=kit.group(0,-height/2,DEPTH/2+.022,base);
-  kit.block(WIDTH,.13,DEPTH,0,-height/2+.065,0,wood,base,.034);
-  kit.block(WIDTH,height,.095,0,height/2,-.052,wood,door,.031);
-  let front;
-  if(image){
-    const map=new Three.CanvasTexture(image);
-    map.colorSpace=Three.SRGBColorSpace;
-    front=kit.surfacePlane(WIDTH,height,0,height/2,.005,new Three.MeshBasicMaterial({map,toneMapped:false}),door);
-  }
-  for (const edge of [-WIDTH/2+.05,WIDTH/2-.05]) {
-    kit.block(.10,height-.06,DEPTH-.13,edge,0,0,wood,base,.031);
-  }
-  kit.block(WIDTH-.08,height-.06,.12,0,0,-DEPTH/2,wood,base,.035);
-  const lid=kit.group(0,height/2,-DEPTH/2,base);
-  kit.block(WIDTH,.102,DEPTH/2,0,.05,DEPTH/4,wood,lid,.035);
-  const leaf=kit.group(0,.02,DEPTH/2,lid);
-  kit.block(WIDTH,.102,DEPTH/2,0,.032,DEPTH/4,wood,leaf,.035);
-  for (const x of [-WIDTH*.38,WIDTH*.38]){
-    kit.block(.27,.033,.22,x,.052,.18,kit.surface(0xae9368,'',.34),lid,.018);
-  }
-  return {base,door,lid,leaf,height,front};
-}
 
 function viewport(host) {
   const rect=host.getBoundingClientRect();
@@ -44,6 +19,13 @@ function screenToWorld(rect, view) {
     (rect.left+rect.width/2-view.x-view.width/2)/SCREEN_UNIT,
     (view.y+view.height/2-rect.top-rect.height/2)/SCREEN_UNIT,0
   );
+}
+
+function visibleInScene(node) {
+  for (let object=node; object; object=object.parent) {
+    if (!object.visible) return false;
+  }
+  return true;
 }
 
 export function makeWorld({id, host, stage, source, face, still, onState, onLine, onSound, onActivate, onMarkers, onLost}) {
@@ -64,8 +46,8 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   renderer.domElement.setAttribute('aria-hidden','true');
 
   const scene=new Three.Scene();
-  const camera=new Three.OrthographicCamera(-10,10,6,-6,.05,80);
-  camera.position.set(0,0,28);
+  const camera=new Three.PerspectiveCamera(35,1,.05,100);
+  camera.position.set(0,0,CAMERA_DEPTH);
   const sceneFit=new Three.Box3(new Three.Vector3(-4.38,-1.96,-3.80),new Three.Vector3(4.38,2.1,3.80));
   const rotationMatrix=new Three.Matrix4();
   const area=new Three.Vector3();
@@ -90,12 +72,16 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   rim.position.set(4,5,-6); scene.add(rim);
   const kit=new Kit(castArt,renderer.capabilities.getMaxAnisotropy(),refresh);
   kit.still=still;
+  kit.roomEntrances=!still && !navigator.connection?.saveData
+    && matchMedia('(min-width: 900px) and (min-aspect-ratio: 6/5)').matches;
   const animate=play.make(kit);
+  const entrance=kit.entrance;
+  const openDuration=entrance?.duration ?? OPEN_MS;
   kit.root.position.y=-1.69;
   target.add(kit.root);
   const closedKit=new Kit({},renderer.capabilities.getMaxAnisotropy(),refresh);
   const startRect=source();
-  const drawer=makeDrawer(closedKit,Math.max(.7,startRect.width/startRect.height),face);
+  const drawer=buildDrawer(closedKit,Math.max(.7,startRect.width/startRect.height),face);
   target.add(closedKit.root);
 
   const props = [...kit.effects.values()].filter(effect=>play.actions[effect.id]);
@@ -110,10 +96,10 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   const activeEffects=new Map();
   const switches=new Map();
   let handle=0, dead=false, begun=false, close=null;
-  let openSince=performance.now(), playSince=null, playTime=still?play.duration:0;
+  let openSince=null, playSince=null, playTime=still?play.duration:0;
   let closeSince=null, amount=0, selectedCue=-1, hover=null, playing=!still;
   let view, scaleTo, scaleFrom, scaleClosed, turns=0, tilt=0, lookX=0, lookY=0, shownYaw=0, shownPitch=0;
-  let press=null, mutedVisually=false, drawNumber=0;
+  let press=null, mutedVisually=false, drawNumber=0, entranceCue=false, entranceSettled=false;
   host.append(renderer.domElement);
   const c=renderer.domElement;
   const listeners=new AbortController();
@@ -122,10 +108,8 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   function resize() {
     view=viewport(host);
     renderer.setSize(view.width,view.height,false);
-    camera.left=-view.width/2/SCREEN_UNIT;
-    camera.right=-camera.left;
-    camera.top=view.height/2/SCREEN_UNIT;
-    camera.bottom=-camera.top;
+    camera.aspect=view.width/Math.max(1,view.height);
+    camera.fov=2*Math.atan(view.height/(2*SCREEN_UNIT*CAMERA_DEPTH))*180/Math.PI;
     camera.updateProjectionMatrix();
     const region=stage.getBoundingClientRect();
     const dock=source();
@@ -166,39 +150,49 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     handle=0;
     if(dead) return;
     if(closeSince===null){
-      amount=still?1:clamp((now-openSince)/OPEN_MS,0,1);
+      openSince??=now;
+      amount=still?1:clamp((now-openSince)/openDuration,0,1);
       if(amount===1) begin();
     }else{
       amount=still?0:close.start*(1-clamp((now-closeSince)/CLOSE_MS,0,1));
       if(amount===0){ const done=close.done; destroy(); done(); return; }
     }
 
-    const pull=smooth(0,.69,amount), fold=smooth(.53,.98,amount);
-    const pivot=smooth(.06,.83,amount);
+    const entranceInView=entrance && (!close || close.start<1) ? entrance : null;
+    const pull=smooth(0,.28,amount);
+    const carry=entranceInView ? smooth(...entranceInView.carry,amount) : smooth(.23,.75,amount);
+    const turn=entranceInView ? smooth(.08,.60,amount) : smooth(.11,.73,amount);
+    const fold=entranceInView ? smooth(...entranceInView.fold,amount) : smooth(.49,.995,amount);
+    const lift=Math.sin(Math.PI*carry);
     const drift=closeSince===null&&begun&&!still;
     const nextYaw=drift ? clamp(turns+lookX,-.43,.34) : 0;
     const nextPitch=drift ? clamp(tilt+lookY,-.17,.19) : 0;
     shownYaw=lerp(shownYaw,nextYaw,.106);
     shownPitch=lerp(shownPitch,nextPitch,.108);
 
-    target.position.copy(homePose).lerp(openPose,pull);
-    target.position.y += scaleTo*.22*Math.sin(Math.PI*pivot);
-    target.position.z = 2.4*Math.sin(Math.PI*pull);
-    const unfoldedScale=lerp(Math.min(scaleTo,scaleClosed),scaleTo,smooth(.54,.99,amount));
-    target.scale.setScalar(lerp(scaleFrom,unfoldedScale,pull)*(1+.055*Math.sin(Math.PI*pull)));
+    // Anchor the painted front to the selected tile, then pull along the
+    // viewing axis before carrying the case to the centre of the page.
+    const dockDepth=-drawer.hingeDepth*scaleFrom;
+    const reach=pull*(1-carry);
+    const depth=dockDepth*(1-carry)+2.08*reach+1.2*lift;
+    const anchorDepth=depth-dockDepth*(1-carry);
+    target.position.copy(homePose).lerp(openPose,carry);
+    target.position.y+=scaleTo*.47*lift+.18*reach;
+    target.position.multiplyScalar(1-anchorDepth/CAMERA_DEPTH);
+    target.position.z=depth;
+    const intermediateScale=Math.min(scaleTo,scaleClosed);
+    target.scale.setScalar(lerp(scaleFrom,intermediateScale,carry)
+      +(scaleTo-intermediateScale)*smooth(.45,.99,amount));
     target.rotation.set(
-      baseline.x*pivot+shownPitch,
-      baseline.y*pivot+shownYaw,
-      baseline.z*pivot,
+      baseline.x*turn+.14*reach+.055*lift+shownPitch,
+      baseline.y*turn-.32*reach+shownYaw,
+      baseline.z*turn+Math.sign(homePose.x)*.10*lift,
       'XYZ'
     );
-    drawer.base.visible=amount<.88;
-    drawer.lid.rotation.x=-fold*1.13;
-    drawer.leaf.rotation.x=fold*2.46;
-    drawer.door.rotation.x=fold*1.52;
-    drawer.base.position.y=-.21*fold;
-    if(drawer.front) drawer.front.visible=amount<.81;
-    kit.root.visible=amount>.59;
+    const floor=lerp(-drawer.height/2,-1.69,smooth(.05,.94,fold));
+    drawer.fold(fold,floor);
+    kit.root.position.y=floor;
+    kit.root.visible=fold>(entranceInView ? .18 : .32);
 
     let hasEffects=false;
     const effectAmounts={};
@@ -207,7 +201,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       const age=(now-end)/1000;
       if (age>=effect.duration) { activeEffects.delete(key); continue; }
       hasEffects=true;
-      effectAmounts[key]=still?.73:pulse(0,.19,effect.duration*.32,effect.duration,age);
+      effectAmounts[key]=effect.sample?.(age) ?? (still?.73:pulse(0,.19,effect.duration*.32,effect.duration,age));
     }
     if(begun&&playing){
       playTime=clamp((now-playSince)/1000,0,play.duration);
@@ -219,13 +213,24 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       hasEffects ||= value<1;
     }
     animate(playTime,(key,fallback=0)=>effectAmounts[key]??fallback,mutedVisually || closeSince!==null);
-    const index=play.lines.findLastIndex(([time])=>time<=playTime);
+    if(entranceInView && !begun) entranceInView.pose(amount);
+    if(entrance && begun && !entranceSettled){
+      entranceSettled=true;
+      entrance.pose(1);
+    }
+    if(!entranceCue && entranceInView?.cue && closeSince===null && amount>=entranceInView.cue[0]){
+      entranceCue=true;
+      if (!mutedVisually) onSound(entranceInView.cue[1],.46);
+    }
+    const index=begun ? play.lines.findLastIndex(([time])=>time<=playTime) : -1;
     if(index!==selectedCue){
       const previous=selectedCue;
       selectedCue=index;
-      onLine(play.lines[index]?.[1]??'');
-      if(index>previous && index>=1 && !still && !mutedVisually && closeSince===null) {
-        onSound(index===2?'spark':'pages',.39);
+      const cue=play.lines[index];
+      onLine(cue?.[1]??'');
+      const foley=cue?.[2]??(index>=1?(index===2?'spark':'pages'):null);
+      if(foley && index>previous && !still && !mutedVisually && closeSince===null) {
+        onSound(foley,.39);
       }
     }
     renderer.shadowMap.needsUpdate=drawNumber++%3===0 || (!playing&&!hasEffects&&!press);
@@ -233,10 +238,12 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     if(begun && closeSince===null && onMarkers) {
       for(const effect of props){
         const [x,y,z]=effect.offset;
-        marker.set(x+effect.size[0]*.40,y+effect.size[1]*.27,z+.26);
-        effect.node.localToWorld(marker).project(camera);
+        const anchor=effect.anchor ?? effect.node;
+        if (effect.anchor) marker.set(0,0,0);
+        else marker.set(x+effect.size[0]*.40,y+effect.size[1]*.27,z+.26);
+        anchor.localToWorld(marker).project(camera);
         const value=effectAmounts[effect.id]??effect.baseline?.(playTime)??0;
-        onMarkers(effect.id,(marker.x+1)*view.width/2,(1-marker.y)*view.height/2,effect.node.visible,value>=.97);
+        onMarkers(effect.id,(marker.x+1)*view.width/2,(1-marker.y)*view.height/2,visibleInScene(anchor),value>=.97);
       }
     }
 
@@ -249,7 +256,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     const bounds=c.getBoundingClientRect();
     pointer.set((event.clientX-bounds.left)/bounds.width*2-1,1-(event.clientY-bounds.top)/bounds.height*2);
     rays.setFromCamera(pointer,camera);
-    return rays.intersectObjects(hits.filter(mesh=>mesh.parent.visible),false)[0]?.object?.userData?.prop??null;
+    return rays.intersectObjects(hits.filter(mesh=>visibleInScene(mesh.parent)),false)[0]?.object?.userData?.prop??null;
   }
 
   function poke(name) {

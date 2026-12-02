@@ -9,6 +9,7 @@
   const caption = view.querySelector('.theatre-caption');
   const workLink = view.querySelector('a.theatre-destination');
   const workReveal = view.querySelector('[data-open-reveal]');
+  const pending = view.querySelector('.theatre-pending');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let engine, reveals, visit, audio;
   const soundFiles = new Map();
@@ -112,6 +113,8 @@
 
   function clear(record) {
     if(!record) return;
+    clearTimeout(record.linkTimer);
+    pending.textContent='';
     record.game?.destroy();
     record.ghost?.remove();
     for(const voice of record.voices) {
@@ -120,18 +123,28 @@
     document.querySelectorAll('#b .drawer-source').forEach(node=>node.classList.remove('drawer-source'));
   }
 
+  function followingLink(record) {
+    window.BobScore.stop();
+    if(!record) return;
+    clearTimeout(record.linkTimer);
+    pending.textContent='Opening project…';
+    record.linkTimer=setTimeout(()=>{
+      if(visit===record) pending.textContent='';
+    },5000);
+  }
+
   function activate(record, name, trigger) {
     const action = record.description?.actions[name];
     if (visit!==record || record.closing || !action) return;
     view.dataset.playedProp=name;
     if (action.type==='link' || (action.type==='door' && trigger.dataset.enter==='true')) {
-      window.BobScore.stop();
+      followingLink(record);
       location.assign(action.href || record.link);
       return;
     }
     unlockSound();
     record.game?.poke(name);
-    if (action.type!=='door') reveals.show(action,trigger,record.link);
+    if (action.type!=='door' && action.type!=='performance') reveals.show(action,trigger,record.link);
   }
 
   function unmount() {
@@ -252,8 +265,9 @@
         pin.dataset.label=prop.label;
         pin.title=prop.label;
         pin.setAttribute('aria-label',prop.label);
+        if(action.type==='link') pin.dataset.enter='true';
         pin.hidden=true;
-        if(action.type!=='door' && action.type!=='link'){
+        if(['print','album','atlas'].includes(action.type)){
           pin.setAttribute('aria-controls','theatre-reveal');
           pin.setAttribute('aria-expanded','false');
         }
@@ -305,7 +319,11 @@
   view.addEventListener('pointerdown',event=>{if(event.target!==close) firstGesture();});
   workLink.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
-    window.BobScore.stop();
+    followingLink(visit);
+  });
+  addEventListener('pageshow',()=>{
+    if(visit) clearTimeout(visit.linkTimer);
+    pending.textContent='';
   });
 
   addEventListener('resize',()=>{

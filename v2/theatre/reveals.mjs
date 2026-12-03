@@ -92,7 +92,7 @@ function album(body, initial) {
     button.style.setProperty('--y', y+'%');
     button.style.setProperty('--angle', angle+'deg');
     const image = new Image();
-    image.src = src;
+    image.src = String(src).replace(/\.webp$/, '-thumb.webp');
     image.alt = '';
     button.append(image);
     button.onclick = () => choose(index);
@@ -118,11 +118,11 @@ function album(body, initial) {
   }
   const observations=[
     'Look at the open hands. Bob holds his palms below the figure’s.',
-    'Follow the raised hands. The space between them makes the exchange.',
     'Bob’s hand comes up toward the dish the angel is holding.',
-    'The lifted hands follow the downward arc of the discus thrower.',
-    'Compare the height of the shape with the height of Bob’s hands.',
-    'Three chairs line up across the picture and the room.',
+    'Bob’s lower hand hovers just above the figure’s bowed head.',
+    'Both hands reach for the apple, the way the child beside her does.',
+    'Bob leans away as if the warrior had just looked down.',
+    'Bob kneels and looks up at the same angle as the veiled figure.',
   ];
   const observation=element('p','reveal-observation');
   observation.hidden=true;

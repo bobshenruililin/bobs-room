@@ -122,8 +122,8 @@
         choices:[
           // Three poses fit one row on a phone; the album still holds all six.
           {id:'palms',label:'Open palms',advances:true,photo:0},
-          {id:'angel',label:'Offer a hand',advances:true,photo:2},
-          {id:'seat',label:'Take a seat',advances:true,photo:5},
+          {id:'angel',label:'Offer a hand',advances:true,photo:1},
+          {id:'apple',label:'Reach up',advances:true,photo:3},
         ],
       },
     },

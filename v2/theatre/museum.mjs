@@ -1,9 +1,10 @@
-const frames = new URL('../../docs/redesign/ideation/round3/frames/', import.meta.url);
+// Six photographs from Bob’s museum visit, answered pose by pose.
+const photos = new URL('../work/museum/', import.meta.url);
 export const museum = [
-  ['Open palms', new URL('03.jpg', frames), 'Bob opens his palms beneath a marble figure’s outstretched hands.'],
-  ['The offering', new URL('64.jpg', frames), 'Bob reaches toward the raised hand of a marble group.'],
-  ['A hand for the angel', new URL('69.jpg', frames), 'Bob extends a hand toward a dish held by a sculpted angel.'],
-  ['Ready for the catch', new URL('65.jpg', frames), 'Bob’s lifted hands meet the downward arc of the discus thrower.'],
-  ['A question of scale', new URL('../lab/media/81.webp', import.meta.url), 'Bob lines up his hands with a towering black form.'],
-  ['One seat left', new URL('../lab/media/70.webp', import.meta.url), 'Three chairs line up across a photograph and the room.']
+  ['Open palms', new URL('open-palms.webp', photos), 'Bob opens his palms beneath a marble figure’s outstretched hands.'],
+  ['A hand for the angel', new URL('angel.webp', photos), 'Bob reaches toward the shell dish a marble angel is holding.'],
+  ['In sorrow', new URL('in-sorrow.webp', photos), 'Behind Lundberg’s marble figure In Sorrow, Bob holds one hand over her bowed head and raises the other.'],
+  ['Reaching for the apple', new URL('apple.webp', photos), 'Bob reaches up toward the apple a marble Venus holds out, beside a carved child.'],
+  ['Bracing for the giant', new URL('the-giant.webp', photos), 'Bob lunges back beneath a towering marble warrior with a spear and shield.'],
+  ['Looking up together', new URL('kneeling.webp', photos), 'Bob kneels beside a kneeling veiled figure and looks up the way she does.']
 ];

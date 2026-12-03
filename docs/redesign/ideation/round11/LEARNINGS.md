@@ -12,3 +12,9 @@ Add an entry after each room: what you tried, what Bob said, what the test showe
   - write captions first;
   - every rest state links to the exact place in the real work.
 - **Fix next time:** don’t build structural materials from flat boxes; use the CRAFT-3D recipes (instanced, jittered, with real silhouettes) from the start.
+
+## Cabin · Round 11
+- **Tried:** interlocked, tapered round logs with crayon end grain. The 51 individually shaped hearth stones, curled scroll, mantel photograph, crate, rug and rocker make the cabin read at several scales.
+- **Phone check:** the note, throw, all 15 work links, sunset lens, muted visit and return to the building worked at 390 × 844.
+- **Reuse:** batch the stationary shapes and keep the objects that tell the story independently movable. Carryistic publishes a cue for every work, so each ray plays its corresponding cue when sound is enabled.
+- **Audience review:** pending.

@@ -14,6 +14,7 @@ export const carryisticTurn = {
   lines:[[0,'Carry’s first portfolio was one long scroll.','pages'],[1.84,'Carry’s first portfolio was one long scroll.','tally'],[3.86,'Carry’s first portfolio was one long scroll.','tally'],[6,'A note slides under the door.','pages'],[8,'Carry wanted a way to choose.','cabin-note'],[10,'The scroll rolls up into a log.','pages'],[11.36,'Bob throws the log into the hearth.','throw'],[12.44,'One ray for each of Carry’s fifteen works.','turn']],
   actions:{
     photo:{...print('76.jpg','At sunset, Bob lifts a log over his head.'), type:'lens'},
+    'mantel-photo':{type:'lens'},
     note:{type:'read-note'},
     log:{type:'throw-log'},
     handle:{type:'close-room'},

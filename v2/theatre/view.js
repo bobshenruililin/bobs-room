@@ -11,7 +11,7 @@
   const workReveal = view.querySelector('[data-open-reveal]');
   const pending = view.querySelector('.theatre-pending');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let engine, turnModule, reveals, visit, audio;
+  let engine, turnModule, reveals, visit, audio, rayTrack;
   const soundFiles = new Map();
 
   function prepare() {
@@ -82,6 +82,27 @@
     voice.stop(now+.49);
   }
 
+  function stopRay() {
+    if (!rayTrack) return;
+    clearTimeout(rayTrack.timer);
+    rayTrack.player.pause();
+    rayTrack = null;
+  }
+
+  function previewRay(record, id, index) {
+    stopRay();
+    if (!id || !window.BobScore.isEnabled() || document.hidden) return;
+    const player = new Audio('https://carryistic.vercel.app/sound/track-'+id+'.mp3');
+    player.volume = .18;
+    const track = {player, timer:setTimeout(stopRay,1900)};
+    rayTrack = track;
+    player.play().catch(()=>{
+      if (rayTrack !== track) return;
+      stopRay();
+      raySound(record,index);
+    });
+  }
+
   function imageOfTile(tile, rect) {
     if (!tile) return Promise.resolve(null);
     const art=tile.querySelector('.room-art') || tile;
@@ -132,6 +153,7 @@
   }
 
   function stopVoices(record) {
+    stopRay();
     for(const voice of record.voices) {
       try{voice.stop();}catch{}
     }
@@ -263,7 +285,8 @@
         tip.textContent=title || '';
         record.turn.highlight(name?.slice(4),true);
         if(fromStage) record.game?.hover(name);
-        raySound(record,module.turnNoteIndex(name?.slice(4)));
+        const id=name?.startsWith('ray-')?name.slice(4):null;
+        previewRay(record,id,module.turnNoteIndex(id));
       };
       record.openPhoto=trigger=>import(new URL('reveals.mjs',base)).then(panel=>{
         if(visit!==record || record.closing) return;

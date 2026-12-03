@@ -1,5 +1,7 @@
-import { Three, FLOOR, WIDTH, DEPTH, smooth, pulse } from './kit.mjs';
+import { Three, FLOOR, DEPTH, smooth, pulse } from './kit.mjs';
 import { works } from './carryistic.mjs';
+import { cabinSet } from './cabin-set.mjs';
+import { cardCutout, cardStand, practical, timber } from './miniature-craft.mjs';
 
 function printTexture(width, height, draw) {
   const canvas = Object.assign(document.createElement('canvas'), {width, height});
@@ -77,98 +79,26 @@ function ribbon(kit, material, knots, height, parent) {
   return growth=>geometry.setDrawRange(0,Math.ceil(growth*segments)*6);
 }
 
-function foldedStand(kit, width, material, parent) {
-  const shape=new Three.Shape();
-  shape.moveTo(0,0);shape.lineTo(.39,0);shape.lineTo(.06,.61);shape.closePath();
-  const geometry=new Three.ExtrudeGeometry(shape,{depth:width,bevelEnabled:false});
-  const stand=kit.mesh(geometry,material,width/2,0,-.024,parent);
-  stand.rotation.y=-Math.PI/2;
-}
-
-function cutout(kit, texture, width, height, parent) {
-  const face=new Three.MeshStandardMaterial({
-    map:texture, alphaTest:.47, side:Three.DoubleSide, roughness:.94,
-    emissive:0xeee1cf, emissiveMap:texture, emissiveIntensity:.13
-  });
-  const back=face.clone();
-  back.emissiveIntensity=0;
-  back.onBeforeCompile=shader=>{
-    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=vec3(0.92,0.82,0.68);');
-  };
-  kit.surfacePlane(width,height,0,height/2,-.021,back,parent);
-  return kit.surfacePlane(width,height,0,height/2,.007,face,parent);
-}
-
 export function cabinTurn(kit) {
   const grain=cardGrain();
   const stock=(color,extra={})=>new Three.MeshStandardMaterial({color,map:grain,roughness:.92,...extra});
-  const kraft=stock(0xc68c5a), dark=stock(0x713d2c), seam=stock(0xffe3b6);
-  const barks=[0x9b5134,0x88452e,0xa45c3c,0x925032].map(color=>stock(color));
-  const floor=[0xe5b87f,0xd9a670,0xe8bea2,0xcf9a68].map(color=>stock(color));
-  const stones=[0x9d8790,0xac9794,0x877680].map(color=>stock(color));
-  const charcoal=stock(0x4c2d30);
+  const seam=stock(0xffe3b6);
   const brassy=kit.surface(0xd0a560,'',.23);
-  const edges=kit.group();
-  const board=(w,h,d,x,y,z,surface,group=edges)=> {
-    kit.block(w,h,d,x,y,z,seam,group,.025);
-    kit.block(w-.055,h-.047,d+.008,x,y,z,surface,group,.02);
+  const {bark,rings,random}=cabinSet(kit);
+  const board=(w,h,d,x,y,z,surface,parent)=> {
+    kit.block(w,h,d,x,y,z,seam,parent,.025);
+    kit.block(w-.055,h-.047,d+.008,x,y,z,surface,parent,.02);
   };
-  kit.block(WIDTH,.46,DEPTH,0,0,0,dark,edges,.06);
-  kit.block(WIDTH+.015,.034,DEPTH+.015,0,.182,0,seam,edges,.008);
-  for(const at of [-.166,-.092,-.019,.056,.119]){
-    kit.block(WIDTH-.033,.011,.016,0,at,DEPTH/2,at>0?kraft:barks[1],edges,.004);
-  }
-  for(let i=0;i<14;i++){
-    kit.block(8.42,.079,.479,0,FLOOR-.032,-3.25+i*.50,floor[i%4],edges,.018);
-  }
-  const rear=kit.group(0,0,-3.45);
-  const left=kit.group(-4.07,0,1.93,rear);
-  left.rotation.y=Math.PI/2;
-  for(let i=0;i<8;i++){
-    board(8.42,.445,.22,0,.482+i*.433,0,barks[i%4],rear);
-    board(4.75,.402,.24,0,.45+i*.39,0,barks[(i+1)%4],left);
-  }
-  // The folded strips have white exposed ends where the side wall is cut away.
-  for(let i=0;i<8;i++) {
-    kit.round(.137,.025,-4.07,.45+i*.39,4.323,seam,rear,.137,10).rotation.x=Math.PI/2;
-    kit.ring(.083,.007,-4.07,.45+i*.39,4.343,kraft,rear);
-  }
-  const windowFrame=kit.group(-.89,2.83,-3.25);
-  board(2.8,1.30,.095,0,0,0,seam,windowFrame);
-  const sky=kit.texture(new URL('art/cabin-sky.webp',import.meta.url));
-  kit.surfacePlane(2.60,1.10,0,0,.064,new Three.MeshStandardMaterial({map:sky,emissiveMap:sky,emissive:0xffa783,emissiveIntensity:.34,roughness:1}),windowFrame);
-  kit.block(.048,1.14,.055,0,0,.113,kraft,windowFrame);
-  kit.block(2.66,.044,.056,0,-.067,.113,kraft,windowFrame);
-
   const handle=kit.prop('handle','Close the drawer',kit.group(0,.06,DEPTH/2+.073),.20,'drawer',[1.2,.32,.28],[0,0,.10]);
   kit.barrel([[-.43,.047,.06],[-.32,-.082,.144],[0,-.129,.18],[.32,-.082,.144],[.43,.047,.06]],.041,brassy,handle);
   for(const side of [-1,1])kit.ball(.083,.082,.061,side*.43,.047,.007,brassy,handle);
-  const hearth=kit.group(.78,FLOOR,-1.51);
-  kit.block(3.43,.155,2.13,0,.08,.11,seam,hearth,.041);
-  kit.block(3.34,.064,2.07,0,.18,.11,stones[0],hearth,.026);
-  board(2.72,2.70,.36,0,1.39,-.62,stones[1],hearth);
-  kit.block(1.68,1.54,.16,0,.99,-.40,charcoal,hearth,.048);
-  for(const side of [-1,1])for(let row=0;row<5;row++) {
-    board(.52,.361,.82,side*1.11,.371+row*.352,-.097+(row%2)*.045,stones[(row+side+4)%3],hearth);
-  }
-  board(2.96,.207,1.12,0,2.05,-.08,dark,hearth);
-  kit.block(3.04,.052,1.18,0,2.175,-.08,kraft,hearth,.023);
-  const door=kit.group(3.12,FLOOR,-2.77);
-  kit.block(1.24,2.48,.26,0,1.25,0,charcoal,door,.028);
-  board(1.02,2.25,.13,0,1.237,.190,barks[0],door);
-  for(const y of [.68,1.74]){
-    kit.block(.75,.78,.047,0,y,.281,dark,door,.013);
-    kit.block(.63,.66,.050,0,y,.309,barks[1],door,.011);
-  }
-  kit.ball(.071,.073,.072,-.34,1.19,.37,brassy,door);
-  kit.block(1.31,.071,.46,0,.054,.24,seam,door,.016);
 
   const actor=kit.group(-1.63,FLOOR+.008,1.75);
-  foldedStand(kit,.61,seam,actor);
+  cardStand(kit,actor,.58);
   const quiet=kit.group(0,0,0,actor);
-  cutout(kit,kit.texture(new URL('art/turn-bob-scroll.webp',import.meta.url)),1.96,2.94,quiet);
+  cardCutout(kit,kit.texture(new URL('art/turn-bob-scroll.webp',import.meta.url)),1.96,2.94,quiet);
   const throwBob=kit.group(0,0,0,actor);
-  cutout(kit,kit.texture(new URL('art/cabin-bob.webp',import.meta.url)),1.38,2.88,throwBob);
+  cardCutout(kit,kit.texture(new URL('art/cabin-bob.webp',import.meta.url)),1.38,2.88,throwBob);
   kit.photo(kit.group(-.58,2.38,.18,actor),'Reveal the sunset photograph',[.35,.42,.30],[0,0,0]);
 
   const tally=printTexture(256,256,()=>{});
@@ -212,15 +142,32 @@ export function cabinTurn(kit) {
   kit.ball(.082,.042,.079,0,.046,.13,stock(0xa3413b),envelope);
 
   const log=kit.group();
-  kit.round(.219,1.57,0,0,0,tapeMat,log,.219,28).rotation.z=Math.PI/2;
-  for(const side of [-1,1]){
-    const cap=kit.round(.218,.048,side*.795,0,0,seam,log,.218,24);
-    cap.rotation.z=Math.PI/2;
-    for(const radius of [.051,.102,.152,.191])kit.ring(radius,.009,side*.824,0,0,barks[0],log).rotation.y=Math.PI/2;
+  timber({length:1.56,radius:.221,random,bark,rings,parent:log,bend:.14});
+  const wrap=new Three.BufferGeometry();
+  const wrapPositions=[], wrapUV=[], wrapIndices=[];
+  const turns=3.48, wrapLength=116;
+  for(let i=0;i<=wrapLength;i++){
+    const u=i/wrapLength, angle=u*Math.PI*2*turns;
+    const x=-.65+u*1.27, radius=.233+.023*Math.sin(Math.PI*u);
+    const y=Math.cos(angle)*radius+.034*Math.sin(u*Math.PI), z=Math.sin(angle)*radius;
+    wrapPositions.push(x-.099,y,z,x+.099,y,z);
+    wrapUV.push(u,0,u,1);
+    if(i<wrapLength){const n=i*2;wrapIndices.push(n,n+2,n+1,n+1,n+2,n+3);}
   }
+  wrap.setIndex(wrapIndices);
+  wrap.setAttribute('position',new Three.Float32BufferAttribute(wrapPositions,3));
+  wrap.setAttribute('uv',new Three.Float32BufferAttribute(wrapUV,2));
+  wrap.computeVertexNormals();
+  kit.mesh(wrap,tapeMat,0,0,0,log);
+  const loose=kit.group(.62,-.235,-.027,log);
+  const tail=new Three.PlaneGeometry(.21,.59,1,10);
+  tail.translate(0,-.295,0);
+  const tailPoints=tail.attributes.position;
+  kit.mesh(tail,tapeMat,0,0,0,loose);
+
   const fire=kit.group(.70,.46,-1.39);
-  const amber=new Three.PointLight(0xff984a,0,5,2);
-  amber.position.set(.05,.70,.28);fire.add(amber);
+  const firelight=practical(fire,0xff9c52,6,.62);
+  const raylight=practical(kit.group(.84,1.33,-.63),0xe68f86,5,.14);
   const tongues=[0xffbf69,0xff994a,0xf57444,0xffd981,0xfcb25c].map((color,i)=>{
     const height=1.12+(i%3)*.26, width=.40+(i%2)*.12;
     const shape=new Three.Shape();
@@ -249,15 +196,18 @@ export function cabinTurn(kit) {
     shape.lineTo(.23,length+.029);shape.lineTo(.018,0);shape.closePath();
     const material=stock(color,{emissive:color,emissiveIntensity:.23,side:Three.DoubleSide});
     const sheet=kit.mesh(new Three.ExtrudeGeometry(shape,{depth:.024,bevelEnabled:false}),material,0,0,0,strip);
+    const swatch=kit.group(0,length-.37,.033,strip);
+    swatch.rotation.z=(i%3-1)*.041;
+    kit.block(.27,.234,.009,0,0,0,seam,swatch);
+    kit.block(.229,.195,.012,0,0,.009,stock(new Three.Color(color).lerp(new Three.Color(0xf1c287),.30)),swatch);
+    kit.block(.193,.050,.012,0,-.048,.015,stock(color),swatch).rotation.z=.064;
+    kit.block(.050,.056,.012,-.066,.036,.017,stock(new Three.Color(color).lerp(new Three.Color(0xffffff),.54)),swatch);
+
     sheet.castShadow=false;
     kit.prop('ray-'+id,title,strip,.1,'spark',[.36,.77,.11],[0,length-.25,.05]);
     kit.effects.get('ray-'+id).surface=sheet;
     return strip;
   });
-  kit.join(edges.children);
-  kit.join(rear.children);
-  kit.join(left.children);
-  kit.join(hearth.children);
   const start=new Three.Vector3(-1.63,3.13,1.82), finish=new Three.Vector3(.70,.51,-1.14);
   const clamp=Three.MathUtils.clamp;
 
@@ -285,10 +235,17 @@ export function cabinTurn(kit) {
     log.position.copy(start).lerp(finish,flight);
     log.position.y-=1.62*(1-raise);
     log.position.y+=.69*4*flight*(1-flight);
-    log.rotation.set(.24*Math.sin(flight*Math.PI),-.14+.76*flight,-.35*(1-raise)+.34*Math.sin(flight*Math.PI));
+    log.rotation.set(flight*2.5*Math.PI,.76*flight-.14,-.35*(1-raise)+.34*Math.sin(flight*Math.PI));
+    log.scale.y*=1-.08*pulse(12.12,12.16,12.21,12.43,t);
+    for(let i=0;i<tailPoints.count;i++){
+      const y=tailPoints.getY(i);
+      tailPoints.setZ(i,Math.sin(y*5+(still?0:t*18))*(-y)*.25);
+    }
+    tailPoints.needsUpdate=true;
     fire.visible=t>=12.0;
     const ignition=smooth(12.04,12.59,t);
-    amber.intensity=ignition*(8.1+(!still ? .35*Math.sin(t*18) : 0));
+    firelight(ignition*16,t,still);
+    raylight(fanOut*4.5,t,still);
     for(const [i,leaf] of tongues.entries()){
       leaf.scale.y=Math.max(.02,ignition*(.93+.14*pulse(12.04,12.49,12.75,13.50,t)));
       leaf.rotation.z=(i-2)*.13;

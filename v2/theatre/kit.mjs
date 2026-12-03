@@ -178,7 +178,7 @@ export class Kit {
   join(meshes) {
     const groups = new Map();
     for (const mesh of meshes) {
-      if (!mesh.isMesh || Array.isArray(mesh.material) || mesh.material.transparent) continue;
+      if (!mesh.isMesh || mesh.isInstancedMesh || Array.isArray(mesh.material) || mesh.material.transparent) continue;
       const group = groups.get(mesh.material) ?? [];
       group.push(mesh);
       groups.set(mesh.material, group);

@@ -2,6 +2,10 @@
 
 Bob makes the visual decisions. Opus directs the storyboard and architecture with him. Codex in ChatGPT Work Mode is the implementation and asset-production partner, including access to Higgsfield. The shared branch is the handoff between sessions. Opus can leave a direction here, and Bob can send Codex the branch and commit or paste the brief. There is no automatic agent-to-agent dispatch.
 
+## Current review and implementation
+
+Bob asked Opus to review and implement the follow-up to Round 11 in draft PR #17. Start with the [Opus handoff](docs/redesign/ideation/round11/OPUS-HANDOFF.md) on `proto/the-turn`. It has the live reference, the protected review and the observed regressions.
+
 ## Start the session
 
 Read this file, README.md, docs/art-direction.md and docs/frontend-design.md. Walk through the current room once. Pick an object and follow it all the way back to the room. Notice where you land, how you know what to touch, and what happens on a phone. Then discuss the visual storyboard with Bob. The first review should show frames and transitions. Production artwork and implementation follow the direction he picks.
@@ -60,7 +64,7 @@ Prior proposed URL map for eventual release: / for the cover, /room for the enha
 
 Open [the photo sourcebook](docs/redesign/photo-sourcebook/README.md) before the first visual review. It includes a ranked shortlist, four illustrated storyboard strips, the climbing-frame cover experiment, the lakeside alternate and a numbered catalog of all 90 photos. Start by comparing the cover invitation in frame 40 with the quiet entrance in frame 57.
 
-## Latest · the Turn in every room (4 December 2026)
+## Original Round 11 plan · the Turn in every room
 
 Bob played GPT’s Carryistic Turn and wants that level everywhere, with better 3D craft. **Read [round 11](docs/redesign/ideation/round11/README.md):** WORKFLOW (the method), CRAFT-3D (the cabin rebuild and miniature rules), SCENES (all thirteen rooms), CONNECTIONS (rooms that talk to each other), LEARNINGS (keep it updated).
 

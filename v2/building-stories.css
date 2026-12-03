@@ -97,8 +97,10 @@
   box-shadow:4px 5px 0 #46292a5c;
   pointer-events:none;
 }
-#b[data-night="true"] .window-print,#b[data-night="true"] .roof {filter:brightness(.72) saturate(.94);}
-#b[data-night="true"] [data-lit] .window-print {filter:brightness(.96) saturate(1.11);}
+/* Night keeps the building's colour: unlit rooms only dip a little and the
+   lit rooms glow warmer than by day, like lamps left on. */
+#b[data-night="true"] .window-print,#b[data-night="true"] .roof {filter:brightness(.9) saturate(1.02);}
+#b[data-night="true"] [data-lit] .window-print {filter:brightness(1.05) saturate(1.14);box-shadow:0 0 0 2px #ffd48a66,0 0 26px 4px #ffb85f59;}
 #b[data-night="true"] [data-room-id="cabin"] .window-print::after{background:radial-gradient(ellipse at 75% 69%,#ffd174c9,transparent 63%);}
 #b[data-night="true"] [data-room-id="kitchen"] .window-print::after{
   content:'';

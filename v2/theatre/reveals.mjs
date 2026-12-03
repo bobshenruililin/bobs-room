@@ -77,9 +77,7 @@ function atlas(body) {
   source.href = 'https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/';
   source.target = '_blank';
   source.rel = 'noopener';
-  const notes = element('a', 'reveal-link', 'Read my travel notes ↗');
-  notes.href = new URL('../work/travel.html', import.meta.url).href;
-  body.append(map, status, key, places, notes, source);
+  body.append(map, status, key, places, source);
   loadMap().then(data => {
     if (!map.isConnected) return;
     drawTravelMap(map, data);

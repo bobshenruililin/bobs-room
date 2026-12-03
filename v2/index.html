@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bob’s Room · Shen Ruililin</title>
-<meta name="description" content="Bob Shen studies global health and builds interactive explanations, games and websites. Explore his work in twelve paper rooms.">
+<meta name="description" content="Meet Bob on the roof. Downstairs, twelve paper rooms open onto his games, research, photographs and poems.">
 <link rel="canonical" href="https://bobshen.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bobshen.dev/">
@@ -36,8 +36,6 @@ body.fit{overflow:hidden}
 .cell{position:absolute;cursor:pointer;border:0;padding:0;transition:filter .2s}
 .window-print{position:absolute;inset:0;display:block;overflow:hidden;background:#c9b998}
 .cell:hover,.cell:focus-visible{filter:brightness(1.06) saturate(1.08);outline:3px solid #fbf6ea;outline-offset:-3px;z-index:2}
-.cell.featured .window-print::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 2px #ffe2a0;pointer-events:none}
-.cell.featured .nm{background:#ffe2a0}
 .room-art{position:absolute;inset:0;display:block;background-repeat:no-repeat;pointer-events:none}
 #b{overflow:hidden;isolation:isolate}
 #b .roof,#b .side{z-index:3}
@@ -58,8 +56,6 @@ body.fit{overflow:hidden}
 .building-sound button{min-height:44px;min-width:44px;padding:0 .6rem;border:0;background:transparent;color:#282221;font:700 .83rem/1.15 Inter,sans-serif}
 .building-sound button:focus-visible{outline:2px solid #38568c;outline-offset:-3px}
 body.open .building-sound,.clean .building-sound{display:none}
-.featured-work{position:absolute;z-index:5;inset:max(8px,env(safe-area-inset-top)) auto auto max(10px,env(safe-area-inset-left));display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:0 .7em;background:#ffe2a0;color:#2e241d;box-shadow:2px 2px 0 #382e277a;transform:rotate(-1deg);font:700 .83rem/1.15 Inter,sans-serif;text-decoration:none}
-body.open .featured-work,.clean .featured-work{display:none}
 .cell img.fig{position:absolute;pointer-events:none;transform-origin:50% 100%;
  filter:drop-shadow(1px 0 0 #f6efe0) drop-shadow(-1px 0 0 #f6efe0) drop-shadow(0 1px 0 #f6efe0) drop-shadow(0 -1px 0 #f6efe0) drop-shadow(3px 4px 0 rgba(30,20,10,.28))}
 .cell .nm{position:absolute;left:5px;bottom:4px;max-width:calc(100% - 10px);padding:2px 6px;color:#352a23;background:#fff4daed;font:650 clamp(10px,.82vw,13px)/1.16 Inter,sans-serif;box-shadow:1px 1px 0 #37261f40;text-align:left;pointer-events:none}
@@ -147,10 +143,8 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </style>
 <link rel="stylesheet" href="../../../../v2/reveal.css">
 <link rel="stylesheet" href="../../../../v2/theatre/view.css">
-<link rel="stylesheet" href="../../../../v2/work/room-notes.css">
 </head>
 <body>
-<a class="featured-work" href="../../../../v2/?room=reading"><span>Glutamate Atlas</span><span aria-hidden="true">↗</span></a>
 <div class="building-sound">
 <span data-music-for="building" hidden><button type="button" data-sound>Sound off</button></span>
 </div>
@@ -177,7 +171,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     </picture>
     <div class="roof-intro">
       <h2 id="roof-welcome" tabindex="-1">Hi, I’m Bob.</h2>
-      <p>I study global health at HKU and build websites, games and tools that let people explore an idea.</p>
+      <p>I build websites, games and tools. I study global health at HKU.</p>
     </div>
     <nav id="roof-channels" aria-label="Contact Bob">
       <a class="roof-cv" href="../../../../assets/Shen-Ruililin-CV.pdf" aria-label="Read my CV (PDF)">CV ↗</a>
@@ -210,7 +204,6 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     <button type="button" class="theatre-destination" data-open-reveal hidden></button>
     <p class="theatre-pending" role="status"></p>
   </article>
-  <aside class="theatre-note" aria-label="A closer look at the work" hidden></aside>
   <p class="theatre-caption" aria-live="polite"></p>
   <div class="theatre-markers"></div>
   <dialog id="theatre-reveal" class="theatre-reveal">
@@ -220,86 +213,13 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     </div>
   </dialog>
 </dialog>
-<template id="note-reading">
-  <h3>One pulse, two outcomes</h3>
-  <div class="note-choices" role="group" aria-label="Moment in the pulse">
-    <button type="button" data-note-choice="release" aria-pressed="true">At release</button>
-    <button type="button" data-note-choice="after" aria-pressed="false">After the pulse</button>
-  </div>
-  <div aria-live="polite">
-    <figure data-note-panel="release">
-      <div class="note-conditions"><span>Healthy</span><span>Severe ischaemia</span></div>
-      <img class="note-pulse" src="../../../../v2/work/atlas-release.webp" width="1014" height="413" alt="Orange glutamate is visible in the gap on both sides.">
-      <figcaption>The same pulse starts both views.</figcaption>
-    </figure>
-    <figure data-note-panel="after" hidden>
-      <div class="note-conditions"><span>Healthy</span><span>Severe ischaemia</span></div>
-      <img class="note-pulse" src="../../../../v2/work/atlas-after.webp" width="1014" height="413" alt="The healthy gap is clear. Orange glutamate remains on the right, under severe ischaemia.">
-      <figcaption>At the same instant, glutamate still lingers on the right.</figcaption>
-    </figure>
-  </div>
-  <p class="note-source">Two frames from our poster’s illustrated model.</p>
-</template>
-<template id="note-library">
-  <h3>Which month was hotter?</h3>
-  <div class="note-choices" role="group" aria-label="Weather measure">
-    <button type="button" data-note-choice="mean" aria-pressed="true">Average</button>
-    <button type="button" data-note-choice="nights" aria-pressed="false">Hot nights</button>
-  </div>
-  <div aria-live="polite">
-    <figure data-note-panel="mean">
-      <div class="note-weather">
-        <div><span>Sep 2014</span><strong>28.99 °C</strong><i style="--measure:96.63%" aria-hidden="true"></i></div>
-        <div><span>May 2021</span><strong>28.99 °C</strong><i style="--measure:96.63%" aria-hidden="true"></i></div>
-      </div>
-      <figcaption>Both months have the same average to two decimal places.</figcaption>
-    </figure>
-    <figure data-note-panel="nights" hidden>
-      <div class="note-weather">
-        <div><span>Sep 2014</span><strong>4 nights</strong><i style="--measure:28.57%" aria-hidden="true"></i></div>
-        <div><span>May 2021</span><strong>14 nights</strong><i style="--measure:100%" aria-hidden="true"></i></div>
-      </div>
-      <figcaption>May had ten more hot nights. A hot night has a minimum temperature of at least 28 °C.</figcaption>
-    </figure>
-  </div>
-  <p class="note-source"><a href="https://github.com/bobshenruililin/Laidlaw-Heat-Project/blob/main/docs/lsn/climate_embed.json">Hong Kong Observatory weather data ↗</a></p>
-</template>
-<template id="note-train">
-  <h3>What crosses?</h3>
-  <div class="note-choices" role="group" aria-label="Field account">
-    <button type="button" data-note-choice="meal" aria-pressed="true">A meal</button>
-    <button type="button" data-note-choice="home" aria-pressed="false">A home</button>
-  </div>
-  <div aria-live="polite">
-    <figure data-note-panel="meal">
-      <dl class="note-border">
-        <div><dt>Hong Kong</dt><dd>Home and work</dd></div>
-        <div><dt>Shenzhen</dt><dd>A meal</dd></div>
-      </dl>
-      <figcaption>A shop manager crosses for meals about once a month. She works and lives in Hong Kong.</figcaption>
-    </figure>
-    <figure data-note-panel="home" hidden>
-      <dl class="note-border">
-        <div><dt>Hong Kong</dt><dd>Family visits</dd></div>
-        <div><dt>Shenzhen</dt><dd>Home</dd></div>
-      </dl>
-      <figcaption>A guide moves home to Shenzhen and keeps visiting family in Hong Kong.</figcaption>
-    </figure>
-  </div>
-  <p class="note-source">Two accounts from Jamie Ko’s fieldwork.</p>
-</template>
-<template id="note-balcony">
-  <h3>Travel notes</h3>
-  <p>Hong Kong and Singapore are both in my atlas. Why don’t they have a patch of gold?</p>
-  <a class="note-link" href="../../../../v2/work/travel.html">Read the first note ↗</a>
-</template>
-<script src="../../../../v2/work/destinations.js?v=notes"></script>
+<script src="../../../../v2/work/destinations.js"></script>
 <script src="room-films.js"></script>
 <script src="../../../../v2/door.js"></script>
 <script src="../../../../v2/room-hovers.js"></script>
 <script src="../../../../v2/scene-music.js?v=arrival"></script>
 <script src="../../../../v2/arrival.js?v=arrival"></script>
-<script src="../../../../v2/theatre/view.js?v=notes"></script>
+<script src="../../../../v2/theatre/view.js"></script>
 <script>
 const WORLD='world-building.webp';
 // Rooms decomposed from the building (production: each room is generated as its own image with bleed)
@@ -393,14 +313,12 @@ function buildRoof(roof,width,height){
 function buildingTitle(size){
  return `<div class="building-title" style="--title-size:${size}px"><h1>Bob’s<br>Room</h1></div>`;
 }
-function wireDoor(link,room,shortcut=false){
-  if(!shortcut){
-    link.dataset.room=room.n;
-    link.setAttribute('aria-label',room.n+' · '+room.to);
-  }
+function wireDoor(link,room){
+  link.dataset.room=room.n;
   const address=new URL(location.pathname,location.origin);
   address.searchParams.set('room',BobFilms.idFor(room.n));
   link.href=address.href;
+  link.setAttribute('aria-label',room.n+' · '+room.to);
   link.addEventListener('pointerenter',()=>window.BobTheatre?.warm(),{once:true});
   link.addEventListener('click',event=>{
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
@@ -423,7 +341,7 @@ function render(animateArrival=false){
  roof.insertAdjacentHTML('beforeend',L.side?invite:`<div class="roof-caption">${buildingTitle(Math.min(L.roofH*.29,BW*.109,104))}${invite}</div>`);
  R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
   const x=X0+GAP+col*(L.cw+GAP),y=L.roofH+GAP+row*(L.ch+GAP);
-  const btn=document.createElement('a');btn.className='cell';btn.classList.toggle('featured',Boolean(BobDestinations.rooms[room.n]?.featured));btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;
+  const btn=document.createElement('a');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;
   const print=document.createElement('span');print.className='window-print';
   const art=document.createElement('span');art.className='room-art';print.append(art);btn.append(print);b.append(btn);
   const beat=(L.r-row-1)*L.c+col;
@@ -774,8 +692,6 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)$('fx').click(
 window.addEventListener('popstate',readLocation);
 window.addEventListener('pageshow',event=>{if(event.persisted)readLocation();});
 const animateArrival=settleOnArrival();
-const featuredRoom=R.find(room=>BobDestinations.rooms[room.n]?.featured);
-if(featuredRoom)wireDoor(document.querySelector('.featured-work'),featuredRoom,true);
 render(animateArrival);
 let viewportShape=BobFilms.format();
 window.addEventListener('resize',()=>{

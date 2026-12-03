@@ -10,7 +10,6 @@
   const workLink = view.querySelector('a.theatre-destination');
   const workReveal = view.querySelector('[data-open-reveal]');
   const pending = view.querySelector('.theatre-pending');
-  const note = view.querySelector('.theatre-note');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let engine, reveals, visit, audio;
   const soundFiles = new Map();
@@ -158,9 +157,6 @@
     visit=null;
     if(view.open) view.close();
     view.removeAttribute('data-phase');
-    view.removeAttribute('data-has-note');
-    note.hidden=true;
-    note.replaceChildren();
     field.replaceChildren();
     markers.replaceChildren();
   }
@@ -183,10 +179,6 @@
     view.querySelector('h2').textContent=work.title;
     view.querySelector('.theatre-bridge').textContent=work.bridge;
     view.querySelector('.theatre-credit').textContent=work.credit || '';
-    const template=work.note && document.getElementById('note-'+work.note);
-    note.replaceChildren(...(template ? [template.content.cloneNode(true)] : []));
-    note.hidden=!template;
-    view.toggleAttribute('data-has-note',Boolean(template));
     workLink.textContent=work.action+' ↗';
     workLink.href=link;
     workLink.hidden=Boolean(work.reveal);
@@ -333,17 +325,6 @@
   workLink.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
     followingLink(visit);
-  });
-  note.addEventListener('click',event=>{
-    const button=event.target.closest('[data-note-choice]');
-    if(!button) return;
-    const choice=button.dataset.noteChoice;
-    for(const option of note.querySelectorAll('[data-note-choice]')) {
-      option.setAttribute('aria-pressed',String(option===button));
-    }
-    for(const panel of note.querySelectorAll('[data-note-panel]')) {
-      panel.hidden=panel.dataset.notePanel!==choice;
-    }
   });
   addEventListener('pageshow',()=>{
     if(visit) clearTimeout(visit.linkTimer);

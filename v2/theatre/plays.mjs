@@ -44,7 +44,7 @@ export const plays = {
     title:'Two Places, One Commute', duration:5.65, accent:'#eed7ae', backdrop:'#1f2a42', make:train,
     lines:[[0,'','bite'],[3.22,'','spark'],[3.80,'','drawer']],
     actions:{
-      doors:link,
+      doors:{type:'link',href:'https://bobshenruililin.github.io/jamie-crossing-lives-site/#step-manager'},
       photo:print('screen/63.jpg','Bob takes a bite of fruit beside the red rail of a train.'),
       apple:{type:'performance'}
     }
@@ -70,7 +70,7 @@ export const plays = {
     lines:[[.3,'Sunlight moves across the library.'],[2.4,'The thermometer climbs.'],[5.45,'Bob fans himself with a book.']],
     actions:{
       photo:print('screen/52.jpg','Bob stands next to his Heat & Health research poster.',{
-        caption:'Heat & Health in Hong Kong, 2013–2023', linkLabel:'Read the research poster'
+        caption:'Heat & Health in Hong Kong, 2013–2023', linkLabel:'Read the study design'
       })
     }
   },

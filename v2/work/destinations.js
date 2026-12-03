@@ -33,11 +33,10 @@
     },
     Train: {
       title: 'Crossing Lives',
-      bridge: 'I built an interactive miniature for Jamie Ko’s fieldwork. It lets you follow the parts of a life that cross the border, like a meal or a family visit.',
-      action: 'Read Crossing Lives',
+      bridge: 'A border crossing can be as ordinary as going for lunch. I built an interactive map of Jamie Ko’s field accounts so you can follow those everyday trips.',
+      action: 'Follow a border crossing',
       credit: 'Research by Jamie Ko, AsiaGlobal Fellows · Interactive visualisation by Bob',
       href: 'https://bobshenruililin.github.io/jamie-crossing-lives-site/',
-      note: 'train',
     },
     Stage: {
       title: 'Shen Ruililin’s CV',
@@ -55,21 +54,18 @@
     },
     Library: {
       title: 'Heat & Health',
-      bridge: 'What counts as a hot month? I compared eleven years of Hong Kong weather with monthly counts of first hospital stays after a cardiovascular diagnosis.',
-      action: 'Read the research poster',
+      bridge: 'The cartoon fits a hot day into three seconds. My study looks across eleven years. I lined up monthly temperatures with counts of first hospital stays in Hong Kong to ask how the two vary together.',
+      action: 'Read the study design',
       credit: 'Research by Shen Ruililin · Supervised by Professor David Bishai, HKU',
-      href: 'https://laidlawscholars.network/documents/heat-cold-and-first-hospitalisation-after-cardiovascular-diagnosis-in-hong-kong-7ebff123-246d-4fe8-a630-c4c1e6ec7b4e',
-      note: 'library',
+      href: 'https://github.com/bobshenruililin/Laidlaw-Heat-Project#what-this-project-is-now',
     },
     'Reading room': {
       title: 'Glutamate Atlas',
-      bridge: 'Our biochemistry poster asked what ends a signal. We gave two drawings a shared clock so readers could see how the same pulse plays out under different conditions.',
-      action: 'Open the full comparison',
+      bridge: 'In our interactive poster, send a pulse through two views of a synapse. Slide between them to see when glutamate clears and when it lingers.',
+      action: 'Compare the two synapses',
       preview: 'synapse-preview.webp',
       credit: 'Poster by Boya Zhuang, Chen Yan Yiu, Lai Wei and Shen Ruililin',
       href: 'https://glutamate-atlas.vercel.app/#compare',
-      note: 'reading',
-      featured: true,
     },
     Balcony: {
       title: 'Travel',
@@ -77,7 +73,6 @@
       action: 'Open my atlas',
       reveal: 'map',
       href: '../?room=balcony',
-      note: 'balcony',
     },
     'Finish line': {
       title: 'Pocket Rain',

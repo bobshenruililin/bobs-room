@@ -31,6 +31,7 @@ export function mountTurn(view, work, {
   const rayName = rays.querySelector('.turn-ray-name');
   const receipts = evidence.querySelector('.turn-receipts');
   const more = view.querySelector('.turn-more');
+  const phone = matchMedia('(max-width: 790px), (max-aspect-ratio: 1/1)');
   const listeners = new AbortController();
   const listen = (node,type,handler)=>node.addEventListener(type,handler,{signal:listeners.signal});
   const config = work.turn;
@@ -60,7 +61,7 @@ export function mountTurn(view, work, {
     const labels = {
       note:config.openLabel || 'Open Carry’s note',
       read:config.turnLabel || 'Throw the log',
-      use:config.useLabel || (cabin ? 'Pick a ray' : ''),
+      use:config.useLabel || (cabin && !phone.matches ? 'Pick a ray' : ''),
     };
     action.hidden = !playable || !labels[phase] || Boolean(chosen);
     if (!action.hidden) action.textContent = labels[phase];
@@ -80,7 +81,7 @@ export function mountTurn(view, work, {
     evidence.hidden = !showEvidence;
     receipts.hidden = !finished || !receipts.childElementCount;
     rays.hidden = !finished || !cabin;
-    setCaption(playable ? captions[phase] || '' : '');
+    setCaption(playable ? (cabin && phase==='use' && phone.matches ? 'Fifteen rays. Tap one to hear it, again to open it.' : captions[phase] || '') : '');
     if (phase !== previous) {
       if (phase === 'read') trackTurn('act_evidence_open',id);
       if (phase === 'throw') trackTurn('act_turn',id);

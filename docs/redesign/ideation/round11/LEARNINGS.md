@@ -91,3 +91,16 @@ The three rooms have browser checks. First-time audience review is pending.
 - **Review material:** thirty seconds of phone footage per room and three desktop angles of the cabin are in the protected review linked from draft pull request #17.
 - **Score:** the 120 BPM timings and program choices are preserved in the rearranged MIDI. The pitched tracks share the entrance’s F-major collection. Visiting rooms adds their motifs to the building’s return cue.
 - **Review still open:** the five-person phone study, performance on physical devices, Bob’s Heat & Health wording and preferred paper link. The second thread remains scheduled after launch.
+
+## Opus review of Round 11 (3 December 2026)
+
+**Bob's rule, now the layout contract:** on a phone, one screen with no scrolling. It shows the scene, one sentence on what Bob did and one way into the work. Notes, receipts and the Noticed/Changed/Whose call lines are extensions behind a single “How it changed” button. Nothing ever lies over the 3D set, on any screen.
+
+What regressed, and what fixed it:
+- **Carryistic's rays went silent.** Hover started a remote track from its first second, which is usually quiet. Fix: the note sounds at once on every hover, focus, key or tap, and the real track fades in only after a 0.7 s rest. Phones tap once to play and again to open. Keys 1–0 and Q–T play the fifteen rays.
+- **One template in every room.** A heavy panel with a note card, two buttons, a skip link and three decision lines turned each room into homework. Fix: the CV interview and Asterwind's chain tug went back to their accepted performances. The other rooms keep the Turn and drop to one primary action.
+- **The clock jumped.** The evidence pause held at second 8, and the turn restarted at 10. Fix: non-cabin turns continue from 8.
+- **Too many choices.** Six pose buttons covered the museum title on a phone. Fix: three poses in one row.
+- **Too many receipts.** Crossing Lives keeps one real field photo, and the Library keeps one diary link.
+
+Reuse: before adding a control, count what a phone shows in one screen. If something new needs room, it goes behind “How it changed”.

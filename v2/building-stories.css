@@ -100,15 +100,7 @@
 /* Night keeps the building's colour: unlit rooms only dip a little and the
    lit rooms glow warmer than by day, like lamps left on. */
 #b[data-night="true"] .window-print,#b[data-night="true"] .roof {filter:brightness(.9) saturate(1.02);}
-#b[data-night="true"] [data-lit] .window-print {filter:brightness(1.05) saturate(1.14);box-shadow:0 0 0 2px #ffd48a66,0 0 26px 4px #ffb85f59;}
-#b[data-night="true"] [data-room-id="cabin"] .window-print::after{background:radial-gradient(ellipse at 75% 69%,#ffd174c9,transparent 63%);}
-#b[data-night="true"] [data-room-id="kitchen"] .window-print::after{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:radial-gradient(ellipse at 68% 55%,#fff4b7a8,transparent 45%);
-  pointer-events:none;
-}
+#b[data-night="true"] [data-lit] .window-print {filter:brightness(1.05) saturate(1.14);}
 .night-moon{position:absolute;z-index:1;right:6%;top:36%;width:28px;height:28px;border-radius:50%;background:#f9e6ad;box-shadow:0 0 24px #fff0b9a1;pointer-events:none;}
 #b [data-reaction] .window-print::before {content:'';position:absolute;z-index:3;inset:0;pointer-events:none;animation:room-reaction 1.1s ease-out forwards}
 #b [data-reaction="cabin"] .window-print::before,#b [data-reaction="lamp"] .window-print::before{background:#ffb66cb8}

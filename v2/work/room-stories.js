@@ -116,7 +116,7 @@
       reveal:'album',
       turn:{
         openLabel:'Look through the prints',turnLabel:'Pick a pose',
-        captions:captions('Bob answers the statue.','Six prints fly in.','Pick a pose to borrow.','The visitor was the exhibit.','Spot the exchange in the photograph.'),
+        captions:captions('Bob answers the statue.','Six prints fly in.','Pick a pose to borrow.','The visitor was the exhibit.','Swipe through the six poses.'),
         note:'Six photographs of Bob borrowing a pose, answering a gesture or lining himself up with something in the room.',
         useLabel:'See the six photographs',
         choices:[

@@ -75,47 +75,9 @@ function lens({src, alt, paper}) {
   return figure;
 }
 
+// Choose your pose: six polaroids float on a paper carousel. Swipe, drag,
+// use the arrows or tap a side print to bring it to the front.
 function album(body, initial) {
-  body.append(element('h3', 'reveal-heading', 'Answer the museum'));
-  const orbit = element('div', 'reveal-orbit');
-  const selected = print({src:museum[0][1], alt:museum[0][2], caption:museum[0][0]});
-  selected.classList.add('reveal-selected');
-  selected.querySelector('figcaption').setAttribute('aria-live', 'polite');
-  orbit.append(selected);
-  const spots = [[24,15,-10],[76,15,8],[88,49,11],[76,83,-7],[24,83,8],[12,49,-9]];
-  const buttons = museum.map(([title, src], index) => {
-    const button = element('button', 'reveal-thumbnail');
-    button.type = 'button';
-    button.setAttribute('aria-label', title);
-    const [x,y,angle] = spots[index];
-    button.style.setProperty('--x', x+'%');
-    button.style.setProperty('--y', y+'%');
-    button.style.setProperty('--angle', angle+'deg');
-    const image = new Image();
-    image.src = String(src).replace(/\.webp$/, '-thumb.webp');
-    image.alt = '';
-    button.append(image);
-    button.onclick = () => choose(index);
-    button.onkeydown = event => {
-      const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const next = (index + step + museum.length) % museum.length;
-      choose(next);
-      buttons[next].focus();
-    };
-    orbit.append(button);
-    return button;
-  });
-  function choose(index) {
-    const [title, src, alt] = museum[index];
-    const image = selected.querySelector('img');
-    image.src = src;
-    image.alt = alt;
-    selected.querySelector('figcaption').textContent = title;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i===index)));
-    observation.textContent=observations[index];
-  }
   const observations=[
     'Look at the open hands. Bob holds his palms below the figure’s.',
     'Bob’s hand comes up toward the dish the angel is holding.',
@@ -124,17 +86,114 @@ function album(body, initial) {
     'Bob leans away as if the warrior had just looked down.',
     'Bob kneels and looks up at the same angle as the veiled figure.',
   ];
-  const observation=element('p','reveal-observation');
-  observation.hidden=true;
-  const spot=element('button','reveal-observe-button','Spot the exchange');
-  spot.type='button';
-  spot.setAttribute('aria-expanded','false');
-  spot.onclick=()=>{
-    observation.hidden=!observation.hidden;
-    spot.setAttribute('aria-expanded',String(!observation.hidden));
+  const count=museum.length, step=360/count;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  body.append(element('h3', 'reveal-heading', 'Answer the museum'));
+  const stage=element('div','carousel-stage');
+  stage.tabIndex=0;
+  stage.setAttribute('role','group');
+  stage.setAttribute('aria-roledescription','carousel');
+  stage.setAttribute('aria-label','Six museum photographs. Use the arrow keys to turn.');
+  const ring=element('div','carousel-ring');
+  const cards=museum.map(([title,src,alt],index)=>{
+    const card=element('figure','carousel-card');
+    const float=element('div','carousel-float');
+    float.style.setProperty('--delay',(index*-.7)+'s');
+    const image=new Image();
+    image.decoding='async';
+    image.src=src;
+    image.alt=alt;
+    image.draggable=false;
+    float.append(image,element('figcaption','',title));
+    card.append(float);
+    card.onclick=()=>{if(!moved)go(index);};
+    ring.append(card);
+    return card;
+  });
+  stage.append(ring);
+  const caption=element('div','carousel-caption');
+  caption.setAttribute('aria-live','polite');
+  const title=element('p','carousel-title');
+  const note=element('p','carousel-note');
+  caption.append(title,note);
+  const controls=element('div','carousel-controls');
+  const previous=element('button','carousel-arrow','←');
+  const next=element('button','carousel-arrow','→');
+  const count_=element('span','carousel-count');
+  previous.type=next.type='button';
+  previous.setAttribute('aria-label','Previous photograph');
+  next.setAttribute('aria-label','Next photograph');
+  controls.append(previous,count_,next);
+
+  let angle=0, current=0, moved=false, frame;
+  function render(){
+    ring.style.transform='translateZ(calc(var(--radius) * -1)) rotateY('+(-angle)+'deg)';
+    cards.forEach((card,i)=>{
+      let offset=((i*step-angle)%360+540)%360-180;
+      const facing=Math.cos(offset*Math.PI/180);
+      card.style.transform='rotateY('+(i*step)+'deg) translateZ(calc(var(--radius) + '+(Math.pow(Math.max(0,facing),4)*44).toFixed(1)+'px)) rotateY('+(-offset*.35)+'deg)';
+      card.style.opacity=String(Math.min(1,Math.max(0,(facing+.6)/1.1)));
+      card.style.setProperty('--dim',(.45*(1-Math.max(0,facing))).toFixed(3));
+      card.style.zIndex=String(Math.round(facing*10)+10);
+      card.toggleAttribute('data-front',Math.abs(offset)<step/2);
+    });
+  }
+  function settle(index){
+    current=(index%count+count)%count;
+    const [name]=museum[current];
+    title.textContent=name;
+    note.textContent=observations[current];
+    count_.textContent=(current+1)+' / '+count;
+    cards.forEach((card,i)=>card.querySelector('img').setAttribute('aria-hidden',String(i!==current)));
+  }
+  function go(index){
+    // Turn the shortest way round to the chosen print.
+    let target=index*step, delta=((target-angle)%360+540)%360-180;
+    const from=angle, to=angle+delta, start=performance.now(), span=still?0:520;
+    cancelAnimationFrame(frame);
+    settle(index);
+    const tick=now=>{
+      const t=span?Math.min(1,(now-start)/span):1;
+      angle=from+(to-from)*(1-Math.pow(1-t,3));
+      render();
+      if(t<1)frame=requestAnimationFrame(tick);
+    };
+    frame=requestAnimationFrame(tick);
+  }
+  previous.onclick=()=>go(current-1);
+  next.onclick=()=>go(current+1);
+  stage.onkeydown=event=>{
+    const delta={ArrowLeft:-1,ArrowRight:1}[event.key];
+    if(!delta)return;
+    event.preventDefault();
+    go(current+delta);
   };
-  choose(Number.isInteger(initial) && museum[initial]?initial:0);
-  body.append(orbit,spot,observation);
+  let dragX=null, dragAngle=0;
+  stage.addEventListener('pointerdown',event=>{
+    dragX=event.clientX; dragAngle=angle; moved=false;
+    cancelAnimationFrame(frame);
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove',event=>{
+    if(dragX===null)return;
+    const dx=event.clientX-dragX;
+    if(Math.abs(dx)>6)moved=true;
+    angle=dragAngle-dx*(step/Math.max(150,stage.clientWidth*.42));
+    render();
+  });
+  const release=()=>{
+    if(dragX===null)return;
+    dragX=null;
+    if(moved)go(Math.round(angle/step));
+    setTimeout(()=>{moved=false;},0);
+  };
+  stage.addEventListener('pointerup',release);
+  stage.addEventListener('pointercancel',release);
+  const start=Number.isInteger(initial)&&museum[initial]?initial:0;
+  angle=start*step;
+  settle(start);
+  render();
+  body.append(stage,caption,controls);
 }
 
 function atlas(body) {

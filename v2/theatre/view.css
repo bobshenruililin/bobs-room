@@ -275,6 +275,7 @@
   width: min(76vw, 445px);
 }
 #theatre-reveal::backdrop { background: #19151bd6; }
+#theatre-reveal[data-kind="album"]::backdrop { background: #150f17f5; backdrop-filter: blur(6px); }
 #theatre-reveal .reveal-paper {
   position: relative;
   background: var(--paper);
@@ -379,54 +380,89 @@
 }
 #theatre-reveal[data-kind="album"] .reveal-close { right: 0; top: 0; }
 #theatre-reveal[data-kind="album"] .reveal-heading { padding-inline: 44px; }
-#theatre-reveal .reveal-orbit {
-  position: relative;
-  height: min(66dvh, 520px);
-  margin-top: 8px;
-}
-#theatre-reveal .reveal-selected {
-  position: absolute;
-  left: 50%;
-  top: 49%;
-  width: min(39%, 272px);
-  padding: 7px 7px 12px;
-  transform: translate(-50%, -50%);
-  color: #352822;
-  background: var(--paper);
-  box-shadow: 0 8px 25px #140f1873;
-}
-#theatre-reveal .reveal-selected img {
-  aspect-ratio: 3 / 4;
-  max-height: 36dvh;
-}
-#theatre-reveal .reveal-thumbnail {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: clamp(45px, 13%, 99px);
-  padding: 4px 4px 7px;
-  border: 0;
-  background: var(--paper);
-  transform: translate(-50%, -50%) rotate(var(--angle));
-  transition: transform .17s ease, box-shadow .17s ease;
-  box-shadow: 0 5px 14px #100b1478;
-}
-#theatre-reveal .reveal-thumbnail img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-}
-#theatre-reveal .reveal-thumbnail[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px #f5bf72, 0 5px 14px #100b1478;
-}
-#theatre-reveal .reveal-thumbnail:hover {
-  transform: translate(-50%, -50%) rotate(0) scale(1.06);
-}
 @keyframes reveal-in {
   from { opacity: 0; transform: translateY(9px) scale(.97); }
 }
 @media (prefers-reduced-motion: reduce) {
   #theatre-reveal .reveal-paper { animation: none; }
-  #theatre-reveal .reveal-thumbnail { transition: none; }
+}
+
+/* Museum carousel: six polaroids floating on a ring. */
+#theatre-reveal[data-kind="album"] .reveal-heading { text-align: center; }
+#theatre-reveal .carousel-stage {
+  --card: clamp(170px, 24vw, 250px);
+  --radius: calc(var(--card) * 1.02);
+  position: relative;
+  height: min(58dvh, calc(var(--card) * 1.62));
+  margin-top: 6px;
+  perspective: 1150px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  outline-offset: 6px;
+}
+#theatre-reveal .carousel-stage:active { cursor: grabbing; }
+#theatre-reveal .carousel-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+#theatre-reveal .carousel-card {
+  position: absolute;
+  left: calc(50% - var(--card) / 2);
+  top: 2%;
+  width: var(--card);
+  margin: 0;
+  backface-visibility: hidden;
+  cursor: pointer;
+}
+#theatre-reveal .carousel-float {
+  padding: 9px 9px 12px;
+  background: #fbf3e3;
+  color: #3a2b24;
+  box-shadow: 0 16px 30px #0d0a1270, 0 2px 0 #d9c8a8;
+  animation: carousel-float 4.2s ease-in-out var(--delay) infinite;
+}
+#theatre-reveal .carousel-float { position: relative; }
+#theatre-reveal .carousel-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #140f17;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+#theatre-reveal .carousel-card[data-front] .carousel-float { box-shadow: 0 22px 40px #0d0a1288, 0 0 0 2px #f5c77d; }
+#theatre-reveal .carousel-float img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  pointer-events: none;
+}
+#theatre-reveal .carousel-float figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font: italic 600 clamp(13px, 1.15vw, 16px)/1.2 Georgia, serif;
+}
+@keyframes carousel-float {
+  0%, 100% { transform: translateY(0) rotate(-.6deg); }
+  50% { transform: translateY(-9px) rotate(.6deg); }
+}
+#theatre-reveal .carousel-caption { text-align: center; min-height: 3.6em; margin-top: 2px; }
+#theatre-reveal .carousel-title { margin: 0; font: 600 clamp(19px, 1.7vw, 24px)/1.2 'Abril Fatface', Georgia, serif; color: #fff0da; }
+#theatre-reveal .carousel-note { margin: 4px auto 0; max-width: 44ch; font-size: .88rem; color: #f2dcbd; }
+#theatre-reveal .carousel-controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px; }
+#theatre-reveal .carousel-arrow {
+  width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: #f5e2c0; color: #3a2927; font-size: 1.2rem; cursor: pointer;
+}
+#theatre-reveal .carousel-arrow:hover { background: #fff0d6; }
+#theatre-reveal .carousel-count { min-width: 3.5em; text-align: center; color: #f2dcbd; font-size: .85rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 790px), (max-aspect-ratio: 1/1) {
+  #theatre-reveal .carousel-stage { --card: min(52vw, 230px); --radius: calc(var(--card) * .9); height: min(52dvh, calc(var(--card) * 1.6)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #theatre-reveal .carousel-float { animation: none; }
 }

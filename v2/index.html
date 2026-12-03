@@ -64,14 +64,18 @@ body.open .building-sound,.clean .building-sound{display:none}
 .roof{position:absolute;left:0;right:0;top:0;overflow:hidden;background:#2747b8 no-repeat}
 .building-title{position:absolute;z-index:3;pointer-events:none}
 .building-title h1{font:400 var(--title-size)/.88 'Abril Fatface',Georgia,serif}
+.building-title p{max-width:24ch;margin-top:clamp(8px,1.5vh,17px);font:650 clamp(12px,1.14vw,17px)/1.34 Inter,sans-serif;text-wrap:pretty}
 .side .building-title{left:12%;right:5%;bottom:9%}
-.roof:before{content:'';position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(90deg,#121a3f63,transparent);pointer-events:none}
-.roof-caption{position:absolute;z-index:4;inset:0 auto 0 3vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(8px,1.8vh,16px);pointer-events:none}
+.roof:before{content:'';position:absolute;inset:0 auto 0 0;width:61%;background:linear-gradient(90deg,#121a3fa0,transparent);pointer-events:none}
+.roof-caption{position:absolute;z-index:4;inset:0 auto 0 max(13px,3vw);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(6px,1.2vh,13px);max-width:min(46vw,315px);pointer-events:none}
 .roof .building-title{position:static;color:#fff6dd;text-shadow:0 1px 3px #251924,1px 1px 2px #251924}
 .roof-invite{position:absolute;bottom:8px;right:10px;z-index:3;pointer-events:none;background:#fff1cf;color:#261e19;padding:.35em .62em;box-shadow:2px 2px 0 #382e277a;font:700 clamp(11px,1.05vw,15px)/1.2 Inter,sans-serif;transform:rotate(-2deg)}
 .roof-caption .roof-invite{position:static}
 .roof:focus-visible{outline:3px solid #fff3c4;outline-offset:-4px;z-index:4}
 .roof-invite [aria-hidden]{margin-left:.25em}
+.roof-invite{display:inline-flex;align-items:center;min-height:36px}
+.side-title-link{display:inline-flex;align-items:center;gap:.24em;min-height:44px;margin-top:9px;color:inherit;font-size:.92rem;font-weight:700;text-underline-offset:4px;pointer-events:auto}
+@media (max-width:600px){.roof-caption .building-title h1{font-size:min(var(--title-size),9vw)}.roof-caption .building-title p{max-width:20ch}.roof-caption .roof-invite{min-height:31px}}
 .roof-link-detail{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .filler{background:var(--paper);display:grid;place-items:center}
 .filler svg{width:62%;height:62%;opacity:.85}
@@ -143,6 +147,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </style>
 <link rel="stylesheet" href="../../../../v2/reveal.css">
 <link rel="stylesheet" href="../../../../v2/theatre/view.css">
+<link rel="stylesheet" href="../../../../v2/theatre/turn.css">
 </head>
 <body>
 <div class="building-sound">
@@ -150,7 +155,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </div>
 <audio id="room-waltz" preload="none"></audio>
 <main id="b" aria-label="Bob’s Room"></main>
-<noscript><h1>Bob’s Room</h1><nav aria-label="Portfolio"><a href="../../../../v2/work/about.html">Meet Bob</a> · <a href="../../../../v2/work/gallery.html">Photographs</a> · <a href="../../../../assets/Shen-Ruililin-CV.pdf">Read my CV</a></nav></noscript><nav aria-label="Contact"><a id="hello" data-contact href="mailto:bobshenruililin@gmail.com">SAY HELLO</a></nav>
+<noscript><h1>Bob’s Room</h1><p>I turn research and ideas into things people can explore.</p><nav aria-label="Portfolio"><a href="../../../../v2/work/about.html">Hi, I’m Bob</a> · <a href="https://carryistic.vercel.app/">Carryistic</a> · <a href="../../../../v2/work/gallery.html">Photographs</a> · <a href="../../../../assets/Shen-Ruililin-CV.pdf">Read my CV</a></nav></noscript><nav aria-label="Contact"><a id="hello" data-contact href="mailto:bobshenruililin@gmail.com">SAY HELLO</a></nav>
 <div id="full" role="dialog" aria-labelledby="ft">
   <div id="proof" class="print-layout" inert>
     <figure id="fp" class="room-print">
@@ -196,15 +201,45 @@ body.open #hello{right:12px;top:12px;font-size:11px}
   <span class="theatre-sound" data-music-for="scene" hidden><button type="button" data-sound>Sound off</button></span>
   <div class="theatre-world"></div>
   <div class="theatre-centre"><img class="theatre-still" alt="" hidden></div>
+  <div class="turn-stage-copy" tabindex="-1" hidden>
+    <p class="theatre-caption" aria-live="polite"></p>
+    <button class="turn-play" type="button" hidden></button>
+    <button class="turn-replay turn-text-link" type="button" hidden>Replay the scene</button>
+    <a class="turn-skip" href="#turn-rays">Skip to the rays</a>
+  </div>
   <article class="theatre-info">
     <h2 id="theatre-title"></h2>
     <p class="theatre-bridge"></p>
-    <p class="theatre-credit"></p>
     <a class="theatre-destination"></a>
     <button type="button" class="theatre-destination" data-open-reveal hidden></button>
     <p class="theatre-pending" role="status"></p>
+    <dl class="turn-decisions" hidden>
+      <div><dt>Noticed</dt><dd data-turn-copy="noticed"></dd></div>
+      <div><dt>Changed</dt><dd data-turn-copy="changed"></dd></div>
+      <div><dt>Whose call</dt><dd data-turn-copy="whoseCall"></dd></div>
+    </dl>
+    <p class="theatre-credit"></p>
   </article>
-  <p class="theatre-caption" aria-live="polite"></p>
+  <p class="theatre-caption theatre-room-caption" aria-live="polite"></p>
+  <aside class="turn-evidence" aria-label="Carryistic evidence and works" hidden>
+    <div class="turn-note" hidden tabindex="-1">
+      <blockquote></blockquote>
+      <p>Carry · Shared with permission</p>
+    </div>
+    <nav id="turn-rays" class="turn-rays" aria-labelledby="turn-rays-title" hidden>
+      <h3 id="turn-rays-title" tabindex="-1">Pick a ray</h3>
+      <div class="turn-ray-choices"></div>
+      <p class="turn-ray-name" aria-hidden="true">Choose a colour to open a work.</p>
+    </nav>
+    <div class="turn-receipts" hidden>
+      <div class="turn-comparison">
+        <a data-turn-receipt="before"><img alt="" width="216" height="136"><span>Before · Scroll ↗</span></a>
+        <a data-turn-receipt="after"><img alt="" width="216" height="136"><span>After · Rays ↗</span></a>
+      </div>
+      <a class="turn-text-link" data-turn-alternatives>See the alternatives ↗</a>
+      <button class="turn-text-link" type="button" data-turn-photo>Reveal the sunset photo</button>
+    </div>
+  </aside>
   <div class="theatre-markers"></div>
   <dialog id="theatre-reveal" class="theatre-reveal">
     <div class="reveal-paper">
@@ -217,7 +252,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 <script src="room-films.js"></script>
 <script src="../../../../v2/door.js"></script>
 <script src="../../../../v2/room-hovers.js"></script>
-<script src="../../../../v2/scene-music.js?v=arrival"></script>
+<script src="../../../../v2/scene-music.js?v=turn"></script>
 <script src="../../../../v2/arrival.js?v=arrival"></script>
 <script src="../../../../v2/theatre/view.js"></script>
 <script>
@@ -310,19 +345,20 @@ function buildRoof(roof,width,height){
  actor('p19','runner',runHeight,.504,shoeX-runWidth*.18,height*.98-runHeight);
  enableDrag(hero);
 }
-function buildingTitle(size){
- return `<div class="building-title" style="--title-size:${size}px"><h1>Bob’s<br>Room</h1></div>`;
+function buildingTitle(size, withAbout=false){
+ return `<div class="building-title" style="--title-size:${size}px"><h1>Bob’s<br>Room</h1><p>I turn research and ideas into things people can explore.</p>${withAbout?'<a class="side-title-link">Hi, I’m Bob <span aria-hidden="true">↗</span></a>':''}</div>`;
 }
-function wireDoor(link,room){
-  link.dataset.room=room.n;
+function wireDoor(link,room,shortcut=false){
+  if(!shortcut)link.dataset.room=room.n;
   const address=new URL(location.pathname,location.origin);
   address.searchParams.set('room',BobFilms.idFor(room.n));
   link.href=address.href;
-  link.setAttribute('aria-label',room.n+' · '+room.to);
+  link.setAttribute('aria-label',room===roofRoom?'Hi, I’m Bob':room.n+' · '+room.to);
   link.addEventListener('pointerenter',()=>window.BobTheatre?.warm(),{once:true});
   link.addEventListener('click',event=>{
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
     event.preventDefault();
+    if(event.isTrusted) BobScore.gesture();
     open(room);
   });
 }
@@ -332,13 +368,13 @@ function render(animateArrival=false){
  document.body.classList.add('fit');b.style.height=H+'px';
  // optional side margin: paper, title in black
  if(L.side){const sd=document.createElement('div');sd.className='side';sd.style.cssText=`position:absolute;left:0;top:0;bottom:0;width:${L.sideW}px;background:var(--paper)`;
-  sd.innerHTML=buildingTitle(Math.min(L.sideW*.26,110));b.append(sd);}
+  sd.innerHTML=buildingTitle(Math.min(L.sideW*.26,110),true);wireDoor(sd.querySelector('a'),roofRoom,true);b.append(sd);}
  const X0=L.sideW, BW=W-L.sideW;
  const roof=document.createElement('a');roof.className='roof';roof.style.cssText=`left:${X0}px;width:${BW}px;height:${L.roofH}px`;b.append(roof);
  buildRoof(roof,BW,L.roofH);
  wireDoor(roof,roofRoom);
- const invite='<span class="roof-invite">Meet Bob<span aria-hidden="true">↗</span></span>';
- roof.insertAdjacentHTML('beforeend',L.side?invite:`<div class="roof-caption">${buildingTitle(Math.min(L.roofH*.29,BW*.109,104))}${invite}</div>`);
+ const invite='<span class="roof-invite">Hi, I’m Bob<span aria-hidden="true">↗</span></span>';
+ if(!L.side)roof.insertAdjacentHTML('beforeend',`<div class="roof-caption">${buildingTitle(Math.min(L.roofH*.29,BW*.109,104))}${invite}</div>`);
  R.forEach((room,s)=>{const col=s%L.c,row=Math.floor(s/L.c);
   const x=X0+GAP+col*(L.cw+GAP),y=L.roofH+GAP+row*(L.ch+GAP);
   const btn=document.createElement('a');btn.className='cell';btn.style.cssText+=`left:${x}px;top:${y}px;width:${L.cw}px;height:${L.ch}px`;

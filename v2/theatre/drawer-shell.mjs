@@ -1,9 +1,9 @@
 import { DEPTH, Three, WIDTH, smooth } from './kit.mjs';
 
-export function buildDrawer(kit, aspect, image) {
+export function buildDrawer(kit, aspect, image, paper = false) {
   const height=WIDTH/aspect;
-  const wood=kit.surface(0xa4886a,'walnut');
-  const edge=kit.surface(0xc7a47d,'plywood');
+  const wood=paper?kit.surface(0xa26247):kit.surface(0xa4886a,'walnut');
+  const edge=paper?kit.surface(0xf1ddba):kit.surface(0xc7a47d,'plywood');
   const brass=kit.surface(0xbfa479,'',.36);
   const runner=kit.surface(0x746d61,'',.45);
   const base=kit.group();

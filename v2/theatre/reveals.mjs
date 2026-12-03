@@ -20,6 +20,61 @@ function print({src, alt, caption}) {
   return figure;
 }
 
+function lens({src, alt, paper}) {
+  const figure=element('figure','turn-lens');
+  const screen=element('div','turn-lens-screen');
+  const illustration=new Image();
+  illustration.src=paper;
+  illustration.alt='Cut-paper Bob lifting a log.';
+  illustration.className='turn-lens-paper';
+  const photograph=new Image();
+  photograph.src=src;
+  photograph.alt=alt;
+  photograph.className='turn-lens-source';
+  const caption=element('figcaption');
+  caption.append(element('p','', 'Move the lens to reveal the original photograph.'));
+  const toggle=element('button','turn-text-link','Show the entire photo');
+  toggle.type='button';
+  toggle.setAttribute('aria-pressed','false');
+  caption.append(toggle);
+  screen.tabIndex=0;
+  screen.setAttribute('aria-label','Photo lens. Use the arrow keys to look around.');
+  screen.append(illustration,photograph);
+  let x=.51, y=.47;
+  function move(nextX,nextY) {
+    x=Math.max(0,Math.min(1,nextX));
+    y=Math.max(0,Math.min(1,nextY));
+    screen.style.setProperty('--lens-x',`${x*100}%`);
+    screen.style.setProperty('--lens-y',`${y*100}%`);
+  }
+  function follow(event) {
+    const bounds=screen.getBoundingClientRect();
+    screen.setAttribute('data-looking','');
+    move((event.clientX-bounds.left)/bounds.width,(event.clientY-bounds.top)/bounds.height);
+  }
+  screen.onpointerdown=event=>{
+    screen.setPointerCapture(event.pointerId);
+    follow(event);
+  };
+  screen.onpointermove=follow;
+  screen.onpointerleave=()=>screen.removeAttribute('data-looking');
+  screen.onkeydown=event=>{
+    const step={ArrowLeft:[-.10,0],ArrowRight:[.10,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]}[event.key];
+    if(!step)return;
+    event.preventDefault();
+    screen.setAttribute('data-looking','');
+    move(x+step[0],y+step[1]);
+  };
+  toggle.onclick=()=>{
+    const full=screen.toggleAttribute('data-full');
+    toggle.setAttribute('aria-pressed',String(full));
+    toggle.textContent=full?'Return to the lens':'Show the entire photo';
+  };
+  move(x,y);
+  figure.append(screen,caption);
+  return figure;
+}
+
 function album(body) {
   body.append(element('h3', 'reveal-heading', 'Answer the museum'));
   const orbit = element('div', 'reveal-orbit');
@@ -113,9 +168,10 @@ export function mountReveals(view) {
     }
     const type = action.wide ? 'wide' : action.type;
     panel.dataset.kind = type;
-    panel.setAttribute('aria-label', {album:'Museum photographs',atlas:'Travel atlas'}[type] || action.caption || 'Photograph');
+    panel.setAttribute('aria-label', {album:'Museum photographs',atlas:'Travel atlas',lens:'Sunset photograph'}[type] || action.caption || 'Photograph');
     if (type==='album') album(body);
     else if (type==='atlas') atlas(body);
+    else if (type==='lens') body.append(lens(action));
     else {
       body.append(print(action));
       if (action.linkLabel) {

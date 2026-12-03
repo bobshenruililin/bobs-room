@@ -6,12 +6,12 @@
   const space = view.querySelector('.theatre-centre');
   const markers = view.querySelector('.theatre-markers');
   const close = view.querySelector('.theatre-close');
-  const caption = view.querySelector('.theatre-caption');
+  const caption = view.querySelector('.theatre-room-caption');
   const workLink = view.querySelector('a.theatre-destination');
   const workReveal = view.querySelector('[data-open-reveal]');
   const pending = view.querySelector('.theatre-pending');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let engine, reveals, visit, audio;
+  let engine, turnModule, reveals, visit, audio;
   const soundFiles = new Map();
 
   function prepare() {
@@ -44,6 +44,7 @@
       if(audio.state!=='running') audio.resume().catch(()=>{});
     } catch { return; }
     for(const name of ['drawer','pages','spark']) getSound(name);
+    if(visit?.id==='cabin') for(const name of ['tally','cabin-note','throw','turn']) getSound(name);
   }
 
   function sound(record, name, level=.65) {
@@ -60,6 +61,25 @@
       voice.onended=()=>{record.voices.delete(voice);voice.disconnect();gain.disconnect();};
       voice.start();
     });
+  }
+
+  function raySound(record, index) {
+    if (index < 0 || !audio || audio.state !== 'running' || !window.BobScore.isEnabled() || document.hidden) return;
+    const voice=audio.createOscillator();
+    const gain=audio.createGain();
+    const pitch=[0,2,3,5,7,8,10][index%7]+Math.floor(index/7)*12;
+    const now=audio.currentTime;
+    voice.type='sine';
+    voice.frequency.value=261.63*2**(pitch/12);
+    voice.connect(gain);
+    gain.connect(audio.destination);
+    gain.gain.setValueAtTime(.0001,now);
+    gain.gain.exponentialRampToValueAtTime(.055,now+.028);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+.48);
+    record.voices.add(voice);
+    voice.onended=()=>{record.voices.delete(voice);voice.disconnect();gain.disconnect();};
+    voice.start(now);
+    voice.stop(now+.49);
   }
 
   function imageOfTile(tile, rect) {
@@ -121,6 +141,7 @@
     if(!record) return;
     clearTimeout(record.linkTimer);
     pending.textContent='';
+    record.turn?.destroy();
     record.game?.destroy();
     record.ghost?.remove();
     stopVoices(record);
@@ -130,6 +151,7 @@
   function followingLink(record) {
     window.BobScore.stop();
     if(!record) return;
+    record.trackTurn?.('work_open');
     clearTimeout(record.linkTimer);
     pending.textContent='Opening project…';
     record.linkTimer=setTimeout(()=>{
@@ -141,6 +163,10 @@
     const action = record.description?.actions[name];
     if (visit!==record || record.closing || !action) return;
     view.dataset.playedProp=name;
+    if (action.type==='close-room') { record.requestClose(); return; }
+    if (action.type==='read-note') { record.turn?.read(); return; }
+    if (action.type==='throw-log') { record.turn?.throwLog(); return; }
+    if (action.type==='lens' && record.openPhoto) { record.openPhoto(trigger); return; }
     if (action.type==='link' || (action.type==='door' && trigger.dataset.enter==='true')) {
       followingLink(record);
       location.assign(action.href || record.link);
@@ -176,8 +202,9 @@
     markers.replaceChildren();
     delete view.dataset.playedProp;
     caption.textContent='';
-    view.querySelector('h2').textContent=work.title;
-    view.querySelector('.theatre-bridge').textContent=work.bridge;
+    const title=view.querySelector('h2');
+    title.textContent=work.title;
+    view.querySelector('.theatre-bridge').textContent=work.why || work.bridge;
     view.querySelector('.theatre-credit').textContent=work.credit || '';
     workLink.textContent=work.action+' ↗';
     workLink.href=link;
@@ -195,7 +222,10 @@
     field.replaceChildren();
     if(!view.open) view.showModal();
     view.scrollTop=0;
-    close.focus({preventScroll:true});
+    if(work.turn){
+      title.tabIndex=-1;
+      title.focus({preventScroll:true});
+    }else close.focus({preventScroll:true});
 
     if(tile && !reduced.matches && !fromURL) {
       const rider = document.createElement('div');
@@ -208,12 +238,58 @@
       view.append(rider);
       record.ghost=rider;
     }
-    const face = imageOfTile(tile,previousRect);
+    const face = !reduced.matches && imageOfTile(tile,previousRect);
     tile?.classList.add('drawer-source');
     if(!fromURL){
       unlockSound();
       if(!reduced.matches) sound(record,'drawer',.63);
     }
+
+    const turnReady = work.turn ? (turnModule ||= import(new URL('turn-view.mjs',base))).then(module=>{
+      if(visit!==record || record.closing) return;
+      record.trackTurn=module.trackTurn;
+      const tip=document.createElement('span');
+      tip.className='turn-tip';
+      tip.hidden=true;
+      tip.setAttribute('aria-hidden','true');
+      markers.append(tip);
+      record.tip=tip;
+      record.inspect=(name,title,fromStage=false)=>{
+        if (record.inspected===name) return;
+        record.hotspots.get(record.inspected)?.removeAttribute('data-inspecting');
+        record.inspected=name;
+        record.hotspots.get(name)?.setAttribute('data-inspecting','');
+        tip.hidden=!name || !fromStage;
+        tip.textContent=title || '';
+        record.turn.highlight(name?.slice(4),true);
+        if(fromStage) record.game?.hover(name);
+        raySound(record,module.turnNoteIndex(name?.slice(4)));
+      };
+      record.openPhoto=trigger=>import(new URL('reveals.mjs',base)).then(panel=>{
+        if(visit!==record || record.closing) return;
+        reveals ||= panel.mountReveals(view);
+        reveals.show({
+          type:'lens',
+          src:new URL('../../docs/redesign/ideation/round3/frames/76.jpg', base).href,
+          paper:new URL('../../docs/redesign/ideation/round3/figures/p76.webp', base).href,
+          alt:'At sunset, Bob lifts a log over his head.',
+        },trigger);
+      }).catch(()=>{});
+      record.turn=module.mountTurn(view,work,{
+        still:reduced.matches,
+        atEnd:reduced.matches || new URLSearchParams(location.search).get('act')==='use',
+        onChange:()=>record.game?.refresh(),
+        onPhoto:record.openPhoto,
+        onRay(id){
+          record.inspect(id?'ray-'+id:null);
+          record.game?.hover(id?'ray-'+id:null);
+        },
+        onLink(event){
+          if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey) return;
+          followingLink(record);
+        },
+      });
+    }).catch(()=>{turnModule=null;}) : Promise.resolve();
 
     function fallback() {
       if(visit!==record || record.closing) return;
@@ -223,14 +299,16 @@
       view.dataset.phase='still';
       markers.replaceChildren();
       const slide = space.querySelector('img');
-      slide.src=new URL('../../docs/redesign/ideation/round7/'+(id==='gallery'?'gallery':'doors/'+id)+'/wide.jpg',base);
+      const plate=record.turn?'round10/board/proposed-paper-cabin.webp':'round7/'+(id==='gallery'?'gallery':'doors/'+id)+'/wide.jpg';
+      slide.src=new URL('../../docs/redesign/ideation/'+plate,base);
       slide.alt='Illustration from the '+work.title+' room';
       slide.hidden=false;
+      record.turn?.start();
     }
 
-    Promise.all([prepare(),face]).then(([module,front])=>{
+    Promise.all([prepare(),face,turnReady]).then(([module,front])=>{
       if(visit!==record || record.closing) return;
-      const description=module.plays[id];
+      const description=record.turn?module.carryisticTurn:module.plays[id];
       if(!description){fallback();return;}
       view.style.setProperty('--room-accent',description.accent);
       view.style.setProperty('--room-backdrop',description.backdrop);
@@ -239,18 +317,32 @@
       record.game = module.makeWorld({
         id,host:field,stage:space,source:()=>normalized(source()?.getBoundingClientRect()),face:front,
         still:reduced.matches,
+        turn:record.turn?.story,
         onState(phase){
           if (visit!==record) return;
           view.dataset.phase=phase;
+          if (phase==='open') record.turn?.start();
         },
-        onLine(text){ if (visit===record) caption.textContent=text; },
+        onLine(text){
+          if (visit!==record) return;
+          if (record.turn) record.turn.line(text);
+          else if(caption.textContent!==text) caption.textContent=text;
+        },
         onSound(name,amount){sound(record,name,amount);},
         onActivate(name){activate(record,name,record.hotspots.get(name));},
+        onHover(name){
+          const action=description.actions[name];
+          record.inspect?.(action?.ray?name:null,action?.ray?record.hotspots.get(name)?.title:null,true);
+        },
         onMarkers(name,x,y,visible,ready){
           const pin=record.hotspots.get(name);
           if(!pin) return;
           pin.hidden=!visible;
           pin.style.transform='translate('+x+'px,'+y+'px) translate(-50%, -50%)';
+          if(record.inspected===name && !record.tip.hidden){
+            record.tip.style.left=Math.min(Math.max(7,x-48),field.clientWidth-record.tip.offsetWidth-12)+'px';
+            record.tip.style.top=Math.max(46,y-44)+'px';
+          }
           const action=description.actions[name];
           if(action.type!=='door' || pin.dataset.enter===String(ready)) return;
           pin.dataset.enter=String(ready);
@@ -270,8 +362,14 @@
         pin.title=prop.label;
         pin.setAttribute('aria-label',prop.label);
         if(action.type==='link') pin.dataset.enter='true';
+        if(action.ray){
+          pin.dataset.ray='';
+          pin.tabIndex=-1;
+          pin.onpointerenter=()=>record.inspect(prop.id,prop.label,true);
+          pin.onpointerleave=()=>record.inspect(null,null,true);
+        }
         pin.hidden=true;
-        if(['print','album','atlas'].includes(action.type)){
+        if(['print','album','atlas','lens'].includes(action.type)){
           pin.setAttribute('aria-controls','theatre-reveal');
           pin.setAttribute('aria-expanded','false');
         }
@@ -280,7 +378,7 @@
         markers.append(pin);
       }
       requestAnimationFrame(()=>record.ghost?.remove());
-    }).catch(fallback);
+    }).catch(()=>turnReady.then(fallback));
   }
 
   function hide(done) {
@@ -302,6 +400,7 @@
   function firstGesture() {
     if(!visit || !visit.fromURL || visit.started) return;
     visit.started=true;
+    if(BobScore.gesture()) BobScore.select(visit.id);
     unlockSound();
   }
   close.onclick=()=>visit?.requestClose();
@@ -314,9 +413,10 @@
         reveals.hide();
       }
     }
-    else if(event.key==='Enter'||event.key===' ') firstGesture();
   });
-  view.addEventListener('click',event=>{if(event.target!==close) firstGesture();},true);
+  view.addEventListener('click',event=>{
+    if(event.isTrusted && event.target.closest('button,a') && !event.target.closest('.theatre-close,[data-sound]')) firstGesture();
+  },true);
   window.addEventListener('bob-sound-change',()=>{
     if (!visit) return;
     if (window.BobScore.isEnabled()) unlockSound();

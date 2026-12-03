@@ -30,8 +30,12 @@ function launch(saved, allowPlayback = true) {
   return {score:window.BobScore, document,toggle,audio,storage,permit:()=>{allowPlayback=true;}};
 }
 
-test('fresh visitors hear the room, and can mute during the silence after it ends',()=>{
+test('fresh visitors are muted until a deliberate room gesture, and can mute after a cue ends',()=>{
   const v=launch();
+  v.score.select('kitchen');
+  assert.equal(v.audio.starts,0);
+  assert.equal(v.toggle.textContent,'Sound on');
+  assert.equal(v.score.gesture(),true);
   v.score.select('kitchen');
   assert.equal(v.audio.starts,1);
   assert.match(v.audio.src,/kitchen\.mp3$/);
@@ -42,6 +46,7 @@ test('fresh visitors hear the room, and can mute during the silence after it end
   assert.equal(v.audio.starts,1);
   assert.equal(v.storage.get('bobs-room-sound'),'off');
   assert.equal(v.toggle.textContent,'Sound on');
+  assert.equal(v.score.gesture(),false);
 });
 
 test('a saved mute survives reload and a direct room visit',()=>{
@@ -56,6 +61,7 @@ test('a saved mute survives reload and a direct room visit',()=>{
 
 test('blocked autoplay leaves playback available without changing the preference',async()=>{
   const v=launch(null,false);
+  v.score.gesture();
   v.score.select('reading');
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(v.toggle.textContent,'Sound on');
@@ -68,7 +74,7 @@ test('blocked autoplay leaves playback available without changing the preference
 });
 
 test('an entrance queued while hidden starts its synchronized drop when shown',async()=>{
-  const v=launch();
+  const v=launch('on');
   let drops=0;
   v.document.hidden=true;
   assert.equal(await v.score.playEntrance(()=>drops++),false);

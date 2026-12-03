@@ -7,11 +7,11 @@ window.BobScore = (() => {
   const key = 'bobs-room-sound';
   audio.preload = 'none';
   let room = document.body.dataset.scene || 'building';
-  let enabled = true, pending = false, blocked = false, played = false, generation = 0;
+  let preference = null, enabled = false, pending = false, blocked = false, played = false, generation = 0;
   let tail, startDrops;
   try {
-    const saved = localStorage.getItem(key);
-    enabled = saved === null ? sessionStorage.getItem('room-score-enabled') !== 'no' : saved === 'on';
+    preference = localStorage.getItem(key);
+    enabled = preference === 'on';
   } catch { /* The switch still works for this page when storage is unavailable. */ }
 
   function update() {
@@ -68,7 +68,17 @@ window.BobScore = (() => {
   function retry() {
     if (blocked) play(room === 'building' && startDrops ? 0 : audio.currentTime);
   }
-  document.addEventListener('click', retry);
+  function gesture() {
+    if (enabled || preference !== null) return false;
+    setEnabled(true);
+    return true;
+  }
+  document.addEventListener('click', event => {
+    if (event.isTrusted && event.target.closest?.('a,button') && !event.target.closest('[data-sound]')) {
+      if (gesture()) play();
+    }
+    retry();
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') retry();
   });
@@ -76,7 +86,8 @@ window.BobScore = (() => {
     group.querySelector('[data-sound]').addEventListener('click', () => {
       if (enabled && blocked) { retry(); return; }
       setEnabled(!enabled);
-      try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
+      preference = enabled ? 'on' : 'off';
+      try { localStorage.setItem(key, preference); } catch {}
       if (enabled) play();
     });
   }
@@ -120,12 +131,16 @@ window.BobScore = (() => {
   });
   window.addEventListener('storage', event => {
     if (event.key !== key) return;
-    setEnabled(event.newValue !== 'off');
+    preference = event.newValue;
+    setEnabled(preference === 'on');
   });
   window.addEventListener('pageshow', event => {
     try {
       const saved = localStorage.getItem(key);
-      if (saved !== null) setEnabled(saved === 'on');
+      if (saved !== preference) {
+        preference = saved;
+        setEnabled(preference === 'on');
+      }
     } catch {}
     if (event.persisted) retry();
     update();
@@ -142,10 +157,10 @@ window.BobScore = (() => {
   } else update();
 
   function playEntrance(onStart) {
-    if (room !== 'building') return Promise.resolve(false);
+    if (room !== 'building' || !enabled) return Promise.resolve(false);
     startDrops = onStart;
     return play();
   }
 
-  return { select, leave, stop, handoff, finishFilm, isEnabled: () => enabled, playEntrance };
+  return { select, leave, stop, handoff, finishFilm, gesture, isEnabled: () => enabled, playEntrance };
 })();

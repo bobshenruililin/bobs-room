@@ -1,11 +1,25 @@
 import {interview, gallery, darkroom, kitchen, reading} from './rooms-inside.mjs';
 import {roof, finish, balcony, cabin} from './rooms-outside.mjs';
 import {train, gym, library, meditation} from './rooms-places.mjs';
+import {cabinTurn} from './cabin-turn.mjs';
+import {works, TURN} from './carryistic.mjs';
 
 const frames = new URL('../../docs/redesign/ideation/round3/frames/', import.meta.url);
 const print = (file, alt, detail) => ({type:'print', src:new URL(file, frames).href, alt, ...detail});
 const link = {type:'link'};
 const door = (enter, href) => ({type:'door', enter, href});
+
+export const carryisticTurn = {
+  title:'The Turn', duration:TURN.end, accent:'#ffce8c', backdrop:'#362321', make:cabinTurn,
+  lines:[[0,'Carry’s first portfolio was one long scroll.','pages'],[1.84,'Carry’s first portfolio was one long scroll.','tally'],[3.86,'Carry’s first portfolio was one long scroll.','tally'],[6,'A note slides under the door.','pages'],[8,'Carry wanted a way to choose.','cabin-note'],[10,'The scroll rolls up into a log.','pages'],[11.36,'Bob throws the log into the hearth.','throw'],[12.44,'One ray for each of Carry’s fifteen works.','turn']],
+  actions:{
+    photo:{...print('76.jpg','At sunset, Bob lifts a log over his head.'), type:'lens'},
+    note:{type:'read-note'},
+    log:{type:'throw-log'},
+    handle:{type:'close-room'},
+    ...Object.fromEntries(works.map(({id,href})=>['ray-'+id,{type:'link',href,ray:true}]))
+  }
+};
 
 // Each marked prop either reveals something or has a destination.
 export const plays = {
@@ -101,10 +115,7 @@ export const plays = {
   cabin: {
     title:'Carry That Weight', duration:8.4, accent:'#ffd79d', backdrop:'#3a261f', make:cabin,
     lines:[[.4,'Bob brings a log to the hearth.'],[2.6,'The little fire catches.'],[4.7,'One flame opens into fifteen coloured rays.']],
-    actions:{
-      photo:print('76.jpg','At sunset, Bob lifts a log over his head.'),
-      fire:door('Enter Carryistic')
-    }
+    actions:{photo:print('76.jpg','At sunset, Bob lifts a log over his head.'),fire:door('Enter Carryistic')}
   },
   meditation: {
     title:'Enlightenment, Briefly', duration:9, accent:'#ffddab', backdrop:'#2b2244', make:meditation,

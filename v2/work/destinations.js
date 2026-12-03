@@ -84,9 +84,19 @@
     'Log cabin': {
       title: 'Carryistic',
       bridge: 'The log goes into the fire and the colours fan out. That’s how I built Carry’s portfolio. Each of fifteen coloured rays leads you into a piece of her art or photography.',
-      action: 'Follow a ray into Carry’s work',
+      action: 'Open Carryistic',
       credit: 'Design, build and interactive rays by Bob · Art and photography by Carry',
       href: 'https://carryistic.vercel.app/',
+      type: 'lit',
+      why: 'Carry wanted visitors to choose what to see. I turned one long scroll into fifteen coloured rays, one for each of her works.',
+      turn: {
+        noticed: 'It took about 74 flicks on a phone to reach Proud Daddy.',
+        changed: 'Pick a work first, then watch it.',
+        whoseCall: 'Carry asked for a choice. I designed and built the rays.',
+        quote: 'there’s so many steps to go through. and i cannot choose what i wanna go through',
+        alternatives: 'https://github.com/bobshenruililin/Carryistic/blob/main/direction/next-paths.md',
+        walkthrough: 'https://github.com/bobshenruililin/Carryistic/blob/main/direction/scroll-walkthrough.mp4',
+      },
     },
     Meditation: {
       title: 'The original Bob’s Room',

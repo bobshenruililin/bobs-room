@@ -1,7 +1,8 @@
 import { Three, Kit, WIDTH, DEPTH, smooth, pulse } from './kit.mjs';
-import { plays } from './plays.mjs';
+import { plays, carryisticTurn } from './plays.mjs';
 import { castArt } from './art/cast.mjs';
 import { buildDrawer } from './drawer-shell.mjs';
+import { miniature } from './miniature.mjs';
 
 const SCREEN_UNIT = 86;
 const CAMERA_DEPTH = 36;
@@ -28,8 +29,8 @@ function visibleInScene(node) {
   return true;
 }
 
-export function makeWorld({id, host, stage, source, face, still, onState, onLine, onSound, onActivate, onMarkers, onLost}) {
-  const play=plays[id];
+export function makeWorld({id, host, stage, source, face, still, turn:story, onState, onLine, onSound, onActivate, onHover, onMarkers, onLost}) {
+  const play=story?carryisticTurn:plays[id];
   const renderer = new Three.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
   renderer.setClearColor(0x000000,0);
   const gl=renderer.getContext();
@@ -39,27 +40,28 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   renderer.setPixelRatio(Math.min(devicePixelRatio,navigator.connection?.saveData?1:software?.90:pixelCap));
   renderer.outputColorSpace=Three.SRGBColorSpace;
   renderer.toneMapping=Three.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.25;
+  renderer.toneMappingExposure=story?1.14:1.25;
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=Three.PCFShadowMap;
+  renderer.shadowMap.type=story?Three.PCFSoftShadowMap:Three.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;
   renderer.domElement.setAttribute('aria-hidden','true');
+  const post=story&&!still&&!software&&innerWidth>=1200&&(navigator.deviceMemory??8)>4&&!navigator.connection?.saveData?miniature(renderer):null;
 
   const scene=new Three.Scene();
   const camera=new Three.PerspectiveCamera(35,1,.05,100);
   camera.position.set(0,0,CAMERA_DEPTH);
-  const sceneFit=new Three.Box3(new Three.Vector3(-4.38,-1.96,-3.80),new Three.Vector3(4.38,2.1,3.80));
+  const sceneFit=new Three.Box3(new Three.Vector3(-4.38,-1.96,-3.80),new Three.Vector3(4.38,story?2.60:2.1,3.80));
   const rotationMatrix=new Three.Matrix4();
   const area=new Three.Vector3();
-  const baseline=new Three.Euler(.35,-.375,.013,'XYZ');
+  const baseline=new Three.Euler(story?.32:.35,story?-.29:-.375,.013,'XYZ');
   const openPose=new Three.Vector3(), homePose=new Three.Vector3(), pointer=new Three.Vector2();
   const rays=new Three.Raycaster();
   const target = new Three.Group(); scene.add(target);
   const marker = new Three.Vector3();
-  const light=new Three.DirectionalLight(0xffe1b8,2.48);
+  const light=story?new Three.SpotLight(0xffd9ad,220,0,Math.PI/3,.59,2):new Three.DirectionalLight(0xffe1b8,2.48);
   light.position.set(-6,11,7);
   light.castShadow=true;
-  const shadowSize=software||innerWidth<600?640:1024;
+  const shadowSize=software||innerWidth<600?(story?512:640):1024;
   light.shadow.mapSize.set(shadowSize,shadowSize);
   light.shadow.radius=2;
   light.shadow.normalBias=.019;
@@ -67,7 +69,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   light.shadow.camera.left=light.shadow.camera.bottom=-9;
   light.shadow.camera.right=light.shadow.camera.top=9;
   light.shadow.camera.far=35;
-  scene.add(light,new Three.HemisphereLight(0xf8ebdc,0x7f6a84,2.06));
+  scene.add(light,new Three.HemisphereLight(story?0xe9e2ff:0xf8ebdc,story?0x583229:0x7f6a84,story?.94:2.06));
   const rim=new Three.DirectionalLight(0xd8d6ff,.62);
   rim.position.set(4,5,-6); scene.add(rim);
   const kit=new Kit(castArt,renderer.capabilities.getMaxAnisotropy(),refresh);
@@ -76,16 +78,17 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     && matchMedia('(min-width: 900px) and (min-aspect-ratio: 6/5)').matches;
   const animate=play.make(kit);
   const entrance=kit.entrance;
-  const openDuration=entrance?.duration ?? OPEN_MS;
+  const openDuration=entrance?.duration ?? (story?900:OPEN_MS);
   kit.root.position.y=-1.69;
   target.add(kit.root);
   const closedKit=new Kit({},renderer.capabilities.getMaxAnisotropy(),refresh);
   const startRect=source();
-  const drawer=buildDrawer(closedKit,Math.max(.7,startRect.width/startRect.height),face);
+  const drawer=buildDrawer(closedKit,Math.max(.7,startRect.width/startRect.height),face,Boolean(story));
   target.add(closedKit.root);
 
   const props = [...kit.effects.values()].filter(effect=>play.actions[effect.id]);
   const hits = props.map(effect=>{
+    if(effect.surface){effect.surface.userData.prop=effect.id;return effect.surface;}
     const box = new Three.Mesh(new Three.BoxGeometry(...effect.size),new Three.MeshBasicMaterial());
     box.visible=false;
     box.position.fromArray(effect.offset);
@@ -99,6 +102,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   let openSince=null, playSince=null, playTime=still?play.duration:0;
   let closeSince=null, amount=0, selectedCue=-1, hover=null, playing=!still;
   let view, scaleTo, scaleFrom, scaleClosed, turns=0, tilt=0, lookX=0, lookY=0, shownYaw=0, shownPitch=0;
+  let focus=0, magnification=1, cameraSettling=false;
   let press=null, mutedVisually=false, drawNumber=0, entranceCue=false, entranceSettled=false;
   host.append(renderer.domElement);
   const c=renderer.domElement;
@@ -108,6 +112,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   function resize() {
     view=viewport(host);
     renderer.setSize(view.width,view.height,false);
+    post?.resize();
     camera.aspect=view.width/Math.max(1,view.height);
     camera.fov=2*Math.atan(view.height/(2*SCREEN_UNIT*CAMERA_DEPTH))*180/Math.PI;
     camera.updateProjectionMatrix();
@@ -118,7 +123,8 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     rotationMatrix.makeRotationFromEuler(baseline);
     const framing=sceneFit.clone().applyMatrix4(rotationMatrix);
     framing.getSize(area);
-    scaleTo=Math.min(region.width/area.x,region.height/area.y)/SCREEN_UNIT*.948;
+    const reach=story?view.width<720?1.48:1.10:1;
+    scaleTo=Math.min(region.width*reach/area.x,region.height*reach/area.y)/SCREEN_UNIT*.948;
     const centre=framing.getCenter(new Three.Vector3());
     openPose.addScaledVector(centre,-scaleTo);
     scaleFrom=dock.width/WIDTH/SCREEN_UNIT;
@@ -139,6 +145,15 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     begun=true;
     playSince=performance.now();
     onState('open');
+  }
+
+  function usable(id) {
+    if(!story) return true;
+    const action=play.actions[id];
+    if(action.ray) return story.phase()==='use';
+    if(action.type==='read-note') return story.phase()==='note';
+    if(action.type==='throw-log') return story.phase()==='read';
+    return true;
   }
 
   function switchPosition(state, now) {
@@ -177,12 +192,21 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     const depth=dockDepth*(1-carry)+2.08*reach+1.2*lift;
     const anchorDepth=depth-dockDepth*(1-carry);
     target.position.copy(homePose).lerp(openPose,carry);
+    if(story && (view.width<=790 || view.width<view.height)) {
+      const phase=story.phase();
+      const desired=phase==='draft'?.86:phase==='note'?-1.13:phase==='read'?-.52:-.58;
+      const zoom=phase==='use'?.88:1;
+      focus=still?desired:lerp(focus,desired,.085);
+      magnification=still?zoom:lerp(magnification,zoom,.09);
+      cameraSettling=Math.abs(focus-desired)+Math.abs(magnification-zoom)>.005;
+      target.position.x+=focus*scaleTo*carry;
+    }else{magnification=1;cameraSettling=false;}
     target.position.y+=scaleTo*.47*lift+.18*reach;
     target.position.multiplyScalar(1-anchorDepth/CAMERA_DEPTH);
     target.position.z=depth;
     const intermediateScale=Math.min(scaleTo,scaleClosed);
-    target.scale.setScalar(lerp(scaleFrom,intermediateScale,carry)
-      +(scaleTo-intermediateScale)*smooth(.45,.99,amount));
+    const scale=lerp(scaleFrom,intermediateScale,carry)+(scaleTo-intermediateScale)*smooth(.45,.99,amount);
+    target.scale.setScalar(scale*lerp(1,magnification,carry));
     target.rotation.set(
       baseline.x*turn+.14*reach+.055*lift+shownPitch,
       baseline.y*turn-.32*reach+shownYaw,
@@ -203,7 +227,11 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       hasEffects=true;
       effectAmounts[key]=effect.sample?.(age) ?? (still?.73:pulse(0,.19,effect.duration*.32,effect.duration,age));
     }
-    if(begun&&playing){
+    if(story){
+      const sample=story.sample(now);
+      playTime=sample.time;
+      playing=begun&&closeSince===null&&sample.moving;
+    } else if(begun&&playing){
       playTime=clamp((now-playSince)/1000,0,play.duration);
       if(playTime===play.duration) playing=false;
     }
@@ -212,7 +240,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       effectAmounts[key]=value;
       hasEffects ||= value<1;
     }
-    animate(playTime,(key,fallback=0)=>effectAmounts[key]??fallback,mutedVisually || closeSince!==null);
+    animate(playTime,(key,fallback=0)=>effectAmounts[key]??fallback,(story&&still)||mutedVisually||closeSince!==null,hover);
     if(entranceInView && !begun) entranceInView.pose(amount);
     if(entrance && begun && !entranceSettled){
       entranceSettled=true;
@@ -234,7 +262,8 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       }
     }
     renderer.shadowMap.needsUpdate=drawNumber++%3===0 || (!playing&&!hasEffects&&!press);
-    renderer.render(scene,camera);
+    if(post)post.render(scene,camera);
+    else renderer.render(scene,camera);
     if(begun && closeSince===null && onMarkers) {
       for(const effect of props){
         const [x,y,z]=effect.offset;
@@ -243,12 +272,12 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
         else marker.set(x+effect.size[0]*.40,y+effect.size[1]*.27,z+.26);
         anchor.localToWorld(marker).project(camera);
         const value=effectAmounts[effect.id]??effect.baseline?.(playTime)??0;
-        onMarkers(effect.id,(marker.x+1)*view.width/2,(1-marker.y)*view.height/2,visibleInScene(anchor),value>=.97);
+        onMarkers(effect.id,(marker.x+1)*view.width/2,(1-marker.y)*view.height/2,usable(effect.id)&&visibleInScene(anchor),value>=.97);
       }
     }
 
     const settling=Math.abs(shownYaw-nextYaw)+Math.abs(shownPitch-nextPitch)>.0005;
-    if(amount<1 || playing || hasEffects || settling || press) refresh();
+    if(amount<1 || playing || hasEffects || settling || cameraSettling || press) refresh();
   }
 
   function hit(event) {
@@ -256,7 +285,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     const bounds=c.getBoundingClientRect();
     pointer.set((event.clientX-bounds.left)/bounds.width*2-1,1-(event.clientY-bounds.top)/bounds.height*2);
     rays.setFromCamera(pointer,camera);
-    return rays.intersectObjects(hits.filter(mesh=>visibleInScene(mesh.parent)),false)[0]?.object?.userData?.prop??null;
+    return rays.intersectObjects(hits.filter(mesh=>usable(mesh.userData.prop)&&visibleInScene(mesh.parent)),false)[0]?.object?.userData?.prop??null;
   }
 
   function poke(name) {
@@ -296,11 +325,15 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
       lookY=inStage?clamp(.5-(event.clientY-box.top)/box.height,-.5,.5)*.09:0;
       const next=inStage?hit(event):null;
       c.style.cursor=next?'pointer':inStage&&!still?'grab':'default';
-      if(hover!==next){hover=next; c.dataset.prop=next??'';}
+      if(hover!==next){
+        hover=next;
+        c.dataset.prop=next??'';
+        onHover?.(next);
+      }
     }
     refresh();
   });
-  listen(c,'pointerleave',()=>{lookX=lookY=0;hover=null;delete c.dataset.prop;refresh();});
+  listen(c,'pointerleave',()=>{lookX=lookY=0;hover=null;delete c.dataset.prop;onHover?.(null);refresh();});
   listen(c,'pointerup',event=>{
     if(!press) return;
     const prop=press.moved?null:hit(event);
@@ -324,6 +357,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     if(handle) cancelAnimationFrame(handle);
     kit.dispose();
     closedKit.dispose();
+    post?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
     c.remove();
@@ -334,6 +368,7 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
     play,
     props:props.map(({id,label})=>({id,label})),
     poke,
+    hover(name){hover=name;refresh();},
     refresh,
     close(done) {
       if(close || dead) return;
@@ -346,4 +381,4 @@ export function makeWorld({id, host, stage, source, face, still, onState, onLine
   };
 }
 
-export { plays };
+export { plays, carryisticTurn };

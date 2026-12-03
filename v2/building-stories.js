@@ -239,20 +239,10 @@
 
   function nightStory(){
     building.dataset.night=String(night());
-    building.querySelectorAll('.night-actor').forEach(node=>node.remove());
     if(!night())return;
-    for(const [id,file,label] of [
-      ['cabin','reader-goat','Goat sleeps by the cabin fire'],
-      ['roof','museum-statue','Statue watches the moon from the roof'],
-      ['kitchen','kitchen-duck','Duck cracks the fridge open for light'],
-    ]){
-      const tile=isWindow(id);
-      if(!tile)continue;
-      const cutout=img(file,'night-actor');
-      cutout.alt=label;
-      tile.append(cutout);
-      if(id==='roof')tile.append(element('span','night-moon'));
-    }
+    // Night is told by the light and the moon; the windows keep their own art.
+    const roof=isWindow('roof');
+    if(roof)roof.append(element('span','night-moon'));
   }
 
   function render() {

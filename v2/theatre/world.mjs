@@ -277,7 +277,7 @@ export function makeWorld({id, host, stage, source, face, still, turn:story, onS
     }
 
     const settling=Math.abs(shownYaw-nextYaw)+Math.abs(shownPitch-nextPitch)>.0005;
-    if(amount<1 || playing || hasEffects || settling || cameraSettling || press) refresh();
+    if(close || amount<1 || playing || hasEffects || settling || cameraSettling || press) refresh();
   }
 
   function hit(event) {

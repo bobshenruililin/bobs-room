@@ -60,6 +60,10 @@ Prior proposed URL map for eventual release: / for the cover, /room for the enha
 
 Open [the photo sourcebook](docs/redesign/photo-sourcebook/README.md) before the first visual review. It includes a ranked shortlist, four illustrated storyboard strips, the climbing-frame cover experiment, the lakeside alternate and a numbered catalog of all 90 photos. Start by comparing the cover invitation in frame 40 with the quiet entrance in frame 57.
 
+## Latest · the Turn in every room (4 December 2026)
+
+Bob played GPT’s Carryistic Turn and wants that level everywhere, with better 3D craft. **Read [round 11](docs/redesign/ideation/round11/README.md):** WORKFLOW (the method), CRAFT-3D (the cabin rebuild and miniature rules), SCENES (all thirteen rooms), CONNECTIONS (rooms that talk to each other), LEARNINGS (keep it updated).
+
 ## Next direction · fresh eyes (3 December 2026)
 
 Opus walked the live site and wrote [round 10](docs/redesign/ideation/round10/README.md) with a [vision board](docs/redesign/ideation/round10/board.webp). Headline: stage the moment Bob changed his mind (“The Turn”: each lit room’s three-act play *is* the real decision), make the 3D read as paper (card stock, white cut edges, tilt-shift, camera projection of the room painting), light three rooms instead of labelling them, and test with five people on a phone. Build first: the Carryistic cabin on `proto/the-turn`. **Full implementation spec for GPT: [round10/BUILD.md](docs/redesign/ideation/round10/BUILD.md), then [round10/MORE.md](docs/redesign/ideation/round10/MORE.md)**: every surface, every room, file map, milestones and acceptance.

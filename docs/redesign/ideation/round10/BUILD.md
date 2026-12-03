@@ -11,6 +11,14 @@ This is the complete specification. The *why* and the critique are in [README.md
 
 Work on `proto/the-turn` (branched from `redesign/v2`), and open a draft PR. Production deploys only on Bob’s go.
 
+> **Bob’s answers (3 Dec), which override any `TODO(Bob)` below:**
+> 1. **Quotes approved:** quote Carry’s note and Jamie’s feedback verbatim; set `quote.approved: true`.
+> 2. **Heat & Health:** GPT, dig. Read Bob’s Laidlaw research diary (Weeks 2–5, linked from the [report page](https://laidlawscholars.network/documents/heat-cold-and-first-hospitalisation-after-cardiovascular-diagnosis-in-hong-kong)) and write the Noticed / Changed lines from his own words. Show Bob the draft before it ships.
+> 3. **Roles:** Bob is **the builder** of Six Flights, Asterwind, Pocket Rain and Glutamate Atlas. Add “Built by Bob” to each credit, keeping the collaborator credits.
+> 4. **Eating Simulator is still being built and is secret.** No link, no name in public copy. See [MORE.md §Kitchen](MORE.md#kitchen--something-is-cooking).
+> 5. **The subtitle is approved:** “I turn research and ideas into things people can explore.”
+> 6. Bob’s mentor loved the vision board. **Bob wants this level of creativity on every part of the experience: also implement [MORE.md](MORE.md).**
+
 ---
 
 ## 0 · The baseline in one paragraph
@@ -200,7 +208,7 @@ With reduced motion, every transition becomes a 150 ms cross-fade; plays show th
 | 0 ms | Paper background, “Bob’s Room” title already painted (no flash of empty). The speaker chip shows muted | same |
 | 0–4 s | Blocks fall bottom floor first, on the waltz beats (existing); if audio is blocked, the visual timing still follows the beat clock | same |
 | last 3 beats | **Lamps switch on** in the three lit rooms, one per beat (lamp click; a warm glow fades in over 300 ms; a brass nameplate slides up from the bottom edge of the tile) | same |
-| +200 ms | **Subtitle writes itself** in crayon (stroke-dash animation of an SVG path or a per-letter reveal) under the title: *“I turn research and ideas into things people can explore.”* (draft line; Bob approves) | under the title, wraps to two lines |
+| +200 ms | **Subtitle writes itself** in crayon (stroke-dash animation of an SVG path or a per-letter reveal) under the title: *“I turn research and ideas into things people can explore.”* (approved) | under the title, wraps to two lines |
 | +400 ms | A small row appears under the subtitle: **Hi, I’m Bob** (opens the roof film) · **3 rooms · 90 s** (tour) · **Say hello** | same row, wrapping as needed |
 | rest | The roof Bob’s head turns slightly toward the cursor (±8°); on phones toward device tilt, after permission, else idle sway | — |
 

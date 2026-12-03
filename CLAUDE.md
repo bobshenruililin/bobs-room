@@ -62,7 +62,7 @@ Open [the photo sourcebook](docs/redesign/photo-sourcebook/README.md) before the
 
 ## Next direction · fresh eyes (3 December 2026)
 
-Opus walked the live site and wrote [round 10](docs/redesign/ideation/round10/README.md) with a [vision board](docs/redesign/ideation/round10/board.webp). Headline: stage the moment Bob changed his mind (“The Turn”: each lit room’s three-act play *is* the real decision), make the 3D read as paper (card stock, white cut edges, tilt-shift, camera projection of the room painting), light three rooms instead of labelling them, and test with five people on a phone. Build first: the Carryistic cabin on `proto/the-turn`. **Full implementation spec for GPT: [round10/BUILD.md](docs/redesign/ideation/round10/BUILD.md)**: every surface, every room, file map, milestones and acceptance.
+Opus walked the live site and wrote [round 10](docs/redesign/ideation/round10/README.md) with a [vision board](docs/redesign/ideation/round10/board.webp). Headline: stage the moment Bob changed his mind (“The Turn”: each lit room’s three-act play *is* the real decision), make the 3D read as paper (card stock, white cut edges, tilt-shift, camera projection of the room painting), light three rooms instead of labelling them, and test with five people on a phone. Build first: the Carryistic cabin on `proto/the-turn`. **Full implementation spec for GPT: [round10/BUILD.md](docs/redesign/ideation/round10/BUILD.md), then [round10/MORE.md](docs/redesign/ideation/round10/MORE.md)**: every surface, every room, file map, milestones and acceptance.
 
 ## Current direction · drawer theatre
 

@@ -73,20 +73,7 @@
       why:'In Asterwind, you choose what to say. The people around you respond, and you get to sit with the consequences.',
       credit:'Built by Bob · Asterwind, a group project on leadership',
       href:'https://asterwind.vercel.app/#seam',
-      turn:{
-        openLabel:'Hear the choices',turnLabel:'Raise the curtain',
-        captions:captions('Holding it together alone.','The chains slip.','What do you say?','The chains were the curtain ropes.','Begin Asterwind’s first night.'),
-        noticed:'Asterwind’s nine situations turn on what a character says.',
-        changed:'Let the player speak and see consequences.',
-        whoseCall:'Group project. I built the paper theatre.',
-        note:'Asterwind adapts nine workbook situations as conversations. This room has its own three choices.',
-        choices:[
-          {id:'pull',label:'Keep pulling',feedback:'The chains slip a little further.'},
-          {id:'help',label:'Call for help',advances:true,confirm:true,feedback:'The building answers.'},
-          {id:'drop',label:'Let go',feedback:'The floor has an opinion.'},
-        ],
-        photoLabel:'See the chain photograph',
-      },
+      // The accepted tug: Bob takes the chains and they lift the curtain.
     },
     Stage:{
       // The accepted interview: the duck asks, Bob tap-dances, two tens go up

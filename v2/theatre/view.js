@@ -6,6 +6,7 @@
   const space = view.querySelector('.theatre-centre');
   const markers = view.querySelector('.theatre-markers');
   const close = view.querySelector('.theatre-close');
+  const next = view.querySelector('.theatre-next');
   const caption = view.querySelector('.theatre-room-caption');
   const workLink = view.querySelector('a.theatre-destination');
   const workReveal = view.querySelector('[data-open-reveal]');
@@ -161,6 +162,7 @@
 
   function clear(record) {
     if(!record) return;
+    window.BobBuilding?.clearStage();
     clearTimeout(record.linkTimer);
     pending.textContent='';
     record.turn?.destroy();
@@ -190,7 +192,7 @@
     if (action.type==='throw-log' || action.type==='make-turn') { record.turn?.advance(); return; }
     if (action.type==='choice') { record.turn?.choose(action.index); return; }
     if (action.type==='lens' && record.openPhoto) { record.openPhoto(trigger); return; }
-    if (action.type==='link' || (action.type==='door' && trigger.dataset.enter==='true')) {
+    if (action.type==='link' || (action.type==='door' && trigger?.dataset.enter==='true')) {
       followingLink(record);
       location.assign(action.href || record.link);
       return;
@@ -221,14 +223,18 @@
     const tile=source();
     const previousRect=normalized(tile?.getBoundingClientRect());
     const record={id,source,link,voices:new Set(),hotspots:new Map(),requestClose,fromURL,started:false,closing:false};
+    record.delivery=window.BobBuilding?.delivery(id);
     visit=record;
     view.dataset.room=id;
+    next.hidden=!window.BobBuilding?.nextFor(id);
+    next.onclick=()=>window.BobBuilding?.next(id);
     markers.replaceChildren();
     delete view.dataset.playedProp;
     caption.textContent='';
     const title=view.querySelector('h2');
     title.textContent=work.title;
     view.querySelector('.theatre-bridge').textContent=work.why || work.bridge;
+    view.querySelector('.theatre-connection').textContent=record.delivery?.message || '';
     view.querySelector('.theatre-credit').textContent=work.credit || '';
     workLink.textContent=work.action+' ↗';
     workLink.href=link;
@@ -371,7 +377,7 @@
       record.description=description;
       workReveal.disabled=false;
       record.game = module.makeWorld({
-        id,host:field,stage:space,source:()=>normalized(source()?.getBoundingClientRect()),face:front,
+        id,host:field,stage:space,source:()=>normalized(source()?.getBoundingClientRect()),face:front,delivery:record.delivery,
         still:reduced.matches,
         turn:record.turn?.story,
         onState(phase){

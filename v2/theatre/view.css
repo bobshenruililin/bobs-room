@@ -157,6 +157,7 @@
 @media (max-width: 790px), (max-aspect-ratio: 1/1) {
   #theatre-view {
     overflow-y: auto;
+    overflow-x: hidden;
     overscroll-behavior: contain;
     font-size: 16px;
   }
@@ -206,6 +207,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: hidden;
 }
 #theatre-view .theatre-pin {
   position: absolute;

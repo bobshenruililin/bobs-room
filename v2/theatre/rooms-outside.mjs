@@ -1,6 +1,7 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, rail, chair, table } from './scenery.mjs';
 import { finishStory } from './story-acts.mjs';
+import { balconyStory } from './prop-scenes.mjs';
 import { drawTravelMap, loadMap } from '../../travel.mjs';
 
 const baseWood = kit => kit.surface(0xa78463,'walnut');
@@ -96,7 +97,9 @@ export function balcony(kit) {
     mapFace.visible=true;
     kit.invalidate();
   }).catch(()=>{});
-  return(t,fx)=>{
+  const playTurn=kit.story?balconyStory(kit,{map,bob}):null;
+  return(t,fx,still)=>{
+    if(playTurn){playTurn(t,still);return;}
     const chase=smooth(1.87,4.69,t);
     const land=smooth(4.55,6.12,t);
     map.position.set(-1.57+chase*3.33,1.69+Math.sin(chase*Math.PI)*1.31-land*(1.69-mapLanding)+.19*fx('map'),

@@ -72,6 +72,7 @@
     Gym:{
       why:'In Asterwind, you choose what to say. The people around you respond, and you get to sit with the consequences.',
       credit:'Built by Bob · Asterwind, a group project on leadership',
+      href:'https://asterwind.vercel.app/#seam',
       turn:{
         openLabel:'Hear the choices',turnLabel:'Raise the curtain',
         captions:captions('Holding it together alone.','The chains slip.','What do you say?','The chains were the curtain ropes.','Begin Asterwind’s first night.'),
@@ -98,6 +99,12 @@
           {prompt:'What did you research?',answer:'Analysing the relationship between extreme temperatures and cardiovascular admissions in Hong Kong using Hospital Authority data.'},
           {prompt:'Anything else?',answer:'City Literary Awards: New Poetry Recommended Award for Temple of Cement.'},
         ],
+        résumé:[
+          ['Education','BASc in Global Health and Development, HKUMed.'],
+          ['Research','Laidlaw undergraduate research on extreme temperatures and cardiovascular admissions.'],
+          ['Selected work','Interactive visualisations for Jamie Ko’s research through AsiaGlobal Fellows.'],
+          ['Award','City Literary Awards · Temple of Cement.'],
+        ],
         note:'BASc in Global Health and Development, HKUMed. Laidlaw undergraduate researcher. City Literary Awards, New Poetry Recommended Award for Temple of Cement.',
         links:[link('Say hello ↗','mailto:bobshenruililin@gmail.com')],
         photoLabel:'See the award photograph',
@@ -105,6 +112,7 @@
     },
     Darkroom:{
       why:'Six Flights hands you Yan’s notebook and asks you to get everyone to a rooftop screening.',
+      href:'https://six-flights.vercel.app/?show=find,round&at=thu',
       credit:'Built by Bob · Co-created in a CCGL group project · Workbook by Amanda, refined by Hannah',
       turn:{
         openLabel:'Open the notebook',turnLabel:'Develop the prints',
@@ -112,7 +120,7 @@
         noticed:'On Thursday the chairs all go upstairs. Earlier decisions change who helps.',
         changed:'Let earlier choices change who carries the chairs.',
         whoseCall:'CCGL group project. I built Yan’s notebook. Workbook by Amanda, refined by Hannah.',
-        note:'On Thursday there are twenty-four chairs and six flights. Who comes along depends on what happened earlier in the week.',
+        note:'Twenty-four chairs go up six flights. Who helps depends on your earlier choices.',
         photoLabel:'See the darkroom photograph',
       },
     },
@@ -144,6 +152,7 @@
       },
     },
     Gallery:{
+      reveal:'album',
       turn:{
         openLabel:'Look through the prints',turnLabel:'Pick a pose',
         captions:captions('Bob answers the statue.','Six prints fly in.','Which pose would you try?','The visitor was the exhibit.','Spot the exchange in the photograph.'),

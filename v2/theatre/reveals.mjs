@@ -75,7 +75,7 @@ function lens({src, alt, paper}) {
   return figure;
 }
 
-function album(body) {
+function album(body, initial) {
   body.append(element('h3', 'reveal-heading', 'Answer the museum'));
   const orbit = element('div', 'reveal-orbit');
   const selected = print({src:museum[0][1], alt:museum[0][2], caption:museum[0][0]});
@@ -114,9 +114,27 @@ function album(body) {
     image.alt = alt;
     selected.querySelector('figcaption').textContent = title;
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i===index)));
+    observation.textContent=observations[index];
   }
-  choose(0);
-  body.append(orbit);
+  const observations=[
+    'Look at the open hands. Bob holds his palms below the figure’s.',
+    'Follow the raised hands. The space between them makes the exchange.',
+    'Bob’s hand comes up toward the dish the angel is holding.',
+    'The lifted hands follow the downward arc of the discus thrower.',
+    'Compare the height of the shape with the height of Bob’s hands.',
+    'Three chairs line up across the picture and the room.',
+  ];
+  const observation=element('p','reveal-observation');
+  observation.hidden=true;
+  const spot=element('button','reveal-observe-button','Spot the exchange');
+  spot.type='button';
+  spot.setAttribute('aria-expanded','false');
+  spot.onclick=()=>{
+    observation.hidden=!observation.hidden;
+    spot.setAttribute('aria-expanded',String(!observation.hidden));
+  };
+  choose(Number.isInteger(initial) && museum[initial]?initial:0);
+  body.append(orbit,spot,observation);
 }
 
 function atlas(body) {
@@ -169,7 +187,7 @@ export function mountReveals(view) {
     const type = action.wide ? 'wide' : action.type;
     panel.dataset.kind = type;
     panel.setAttribute('aria-label', {album:'Museum photographs',atlas:'Travel atlas',lens:'Sunset photograph'}[type] || action.caption || 'Photograph');
-    if (type==='album') album(body);
+    if (type==='album') album(body,action.selected);
     else if (type==='atlas') atlas(body);
     else if (type==='lens') body.append(lens(action));
     else {

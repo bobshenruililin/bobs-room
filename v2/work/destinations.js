@@ -107,9 +107,7 @@
     },
   };
 
-  for(const name of ['Train','Library','Finish line']){
-    Object.assign(rooms[name],window.BobRoomStories?.[name]);
-  }
+  for(const [name,story] of Object.entries(window.BobRoomStories || {}))Object.assign(rooms[name],story);
 
   window.BobDestinations = {
     rooms,

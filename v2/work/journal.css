@@ -1,0 +1,31 @@
+@font-face{font-family:Fraunces;src:url('../../assets/fonts/fraunces-latin.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'DM Sans';src:url('../../assets/fonts/dm-sans-latin.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#352923;background:#efe2c9;font:500 1rem/1.53 'DM Sans',system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.23em}
+a:focus-visible,button:focus-visible{outline:3px solid #885148;outline-offset:4px}
+.journal{width:min(100% - 36px,1040px);margin:auto;padding:26px 0 52px}
+.journal-back{display:inline-flex;min-height:44px;align-items:center;font-weight:750}
+.journal h1,.journal h2{font-family:Fraunces,Georgia,serif;letter-spacing:-.04em}
+.journal h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:.99;max-width:13ch;margin:.35em 0 .22em}
+.journal header>p{font-size:clamp(1.1rem,2vw,1.31rem);max-width:49ch;margin:0 0 2rem}
+.journal h2{font-size:clamp(1.57rem,3vw,2.35rem);margin:.7em 0 .28em}
+.journal-pages{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:min(81%,460px);gap:14px;margin:0;padding:6px 5px 16px;overflow-x:auto;scroll-snap-type:x mandatory}
+.journal-pages:focus-visible{outline:3px solid #885148}
+.journal-pages li,.journal-photos figure,.journal-decisions div{background:#fff2d8;padding:10px;box-shadow:3px 5px 0 #80624b48}
+.journal-pages li{scroll-snap-align:start;padding:10px 10px 16px}
+.journal-pages img,.journal-photos img{display:block;width:100%;object-fit:cover}
+.journal-pages img{aspect-ratio:16/9;object-position:center}
+.journal-pages h2{font-size:1.4rem;margin:.55em 3px 0}
+.journal-pages p{margin:.23em 3px 0;font-size:.93rem}
+.journal-decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,226px),1fr));gap:13px}
+.journal-decisions div{padding:15px}
+.journal-decisions dt{font-weight:800;color:#824739}
+.journal-decisions dd{margin:.18em 0 .75em}
+.journal-decisions dd:last-child{margin-bottom:0}
+.journal-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,226px),1fr));gap:15px}
+.journal-photos figure{margin:0}
+.journal-photos img{aspect-ratio:4/5;object-position:center}
+.journal-photos figcaption{padding:9px 2px 3px;font-weight:700}
+.journal footer{margin-top:2.25rem;display:flex;gap:1.1rem;flex-wrap:wrap}
+.journal a[href*=".pdf"],.journal footer a{min-height:44px;display:inline-flex;align-items:center}

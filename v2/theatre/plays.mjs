@@ -49,6 +49,54 @@ export const turnPlays = {
     lines:cues('pages','tally','pages','spark'),
     actions:{tape:read,yarn:change,pip:after(),photo:print('21.jpg','Bob holds a medal and a bright cardboard heart after the race.')},
   },
+  gym:{
+    title:'The building answers',accent:'#ffd19d',backdrop:'#293641',duration:TURN.end,make:gym,
+    camera:{draft:[0,0,1.07],note:[0,.02,.96],read:[0,.02,.94],throw:[-.24,.02,.94],use:[-.16,0,.95]},
+    lines:cues('rails','pages','drawer','spark'),
+    actions:{choices:read,curtain:{...change,choiceRequired:true},chain:after(),photo:print('54.jpg','Bob holds two chains with his arms stretched out.')},
+  },
+  stage:{
+    title:'The CV was the scenery',accent:'#ffcc9e',backdrop:'#482832',duration:TURN.end,make:interview,
+    camera:{draft:[.14,0,1],note:[0,0,.95],read:[-.10,.045,.93],throw:[0,.03,.94],use:[0,.06,.96]},
+    lines:cues('pages','tally','drawer','spark'),
+    actions:{interview:read,question:change,cv:after(),photo:print('09.jpg','Bob with his award at the 2026 City Literary Awards.')},
+  },
+  darkroom:{
+    title:'The prints were paper planes',accent:'#ffc0a4',backdrop:'#451e2d',duration:TURN.end,make:darkroom,dragProp:'develop',
+    camera:{draft:[.42,0,1],note:[-.41,0,1],read:[-.40,.06,.97],throw:[-.03,.10,.94],use:[-.30,.06,.97]},
+    lines:cues('tally','pages','pages','throw'),
+    actions:{notebook:read,develop:change,exit:after(),photo:print('screen/34.jpg','Bob is caught midair beside a red-lit developing bench.')},
+  },
+  reading:{
+    title:'One lamp, two rooms',accent:'#ffd0a5',backdrop:'#35233c',duration:TURN.end,make:reading,
+    camera:{draft:[.35,0,1.02],note:[-.33,0,.95],read:[-.42,0,.94],throw:[-.35,.04,1],use:[-.23,.05,.97]},
+    lines:cues('pages','tally','spark','spark'),
+    actions:{clock:read,sync:change,magnifier:after(),photo:print('67.jpg','A goat peers back over Bob’s shoulder beside the sea.')},
+  },
+  meditation:{
+    title:'The old room was a tile',accent:'#ffdcab',backdrop:'#362a49',duration:TURN.end,make:meditation,
+    camera:{draft:[0,0,1],note:[-.25,.03,.99],read:[-.10,.03,.97],throw:[.02,.07,.95],use:[0,.04,.96]},
+    lines:cues('pages','bark','pages','spark'),
+    actions:{note:read,tile:change,doorway:after(),photo:print('85.jpg','Bob sits cross-legged inside the illuminated exhibit.')},
+  },
+  gallery:{
+    title:'The visitor was the exhibit',accent:'#ffdfa6',backdrop:'#34322a',duration:TURN.end,make:gallery,
+    camera:{draft:[.36,0,1.02],note:[.05,.02,.93],read:[.05,.01,.93],throw:[.06,.10,.90],use:[.06,.10,.93]},
+    lines:cues('pages','pages','tally','spark'),
+    actions:{statue:read,album:{type:'album'},photo:print('03.jpg','Bob opens his palms beneath the marble figure’s outstretched hands.')},
+  },
+  kitchen:{
+    title:'The cloche',accent:'#ffdf9f',backdrop:'#273633',duration:TURN.end,make:kitchen,
+    camera:{draft:[-.32,0,1],note:[-.38,0,1],read:[.21,.06,.98],throw:[.45,.06,1],use:[.21,.04,.99]},
+    lines:cues('drawer','duck','pages','drawer'),
+    actions:{fridge:read,cloche:change,dish:after('mailto:bobshenruililin@gmail.com?subject=Save%20me%20a%20taste'),photo:print('screen/26.jpg','Bob shows the open museum fridge. A duck sits on its top shelf.')},
+  },
+  balcony:{
+    title:'The map was a notebook',accent:'#f9d7a4',backdrop:'#253a33',duration:TURN.end,make:balcony,
+    camera:{draft:[.36,0,1],note:[-.35,0,.97],read:[-.31,0,.96],throw:[-.32,.09,.92,.095],use:[-.29,.07,.94,.12]},
+    lines:cues('pages','throw','pages','spark'),
+    actions:{catch:read,unfold:change,map:{type:'atlas',phase:'use'},photo:print('15.jpg','Bob uses a map as a sunshade in a deckchair.')},
+  },
 };
 
 // Each marked prop either reveals something or has a destination.

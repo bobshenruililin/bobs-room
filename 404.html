@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wrong floor · Bob’s Room</title>
+  <style>
+    body{display:grid;place-items:center;min-height:100dvh;margin:0;color:#362a25;background:#efe1c6;font:1.05rem/1.45 system-ui,sans-serif}
+    main{width:min(86%,365px);padding:23px;background:#fff1d6;box-shadow:5px 5px 0 #8e7063}
+    h1{font:700 clamp(2.6rem,8vw,4rem)/1 Georgia,serif;margin:.4em 0 .1em}
+    img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+    a{display:inline-flex;min-height:44px;align-items:center;color:inherit;text-underline-offset:4px;font-weight:700}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/art/room-v4.webp" alt="The original pixel room">
+    <h1>Wrong floor.</h1>
+    <a href="/">Take the stairs ↗</a>
+  </main>
+  <script>
+    if(location.pathname.startsWith('/bobs-room/')){
+      document.querySelector('img').src='/bobs-room/assets/art/room-v4.webp';
+      document.querySelector('a').href='/bobs-room/';
+    }
+  </script>
+</body>
+</html>

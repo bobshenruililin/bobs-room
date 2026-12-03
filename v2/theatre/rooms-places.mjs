@@ -2,6 +2,8 @@ import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, lamp, table, shelves, hingedBook } from './scenery.mjs';
 import { trainEntrance } from './train-entrance.mjs';
 import { libraryStory, trainStory } from './story-acts.mjs';
+import { gymStory } from './ensemble-scenes.mjs';
+import { meditationStory } from './prop-scenes.mjs';
 import { buildDuoji } from './duoji.mjs';
 
 const metal = kit => kit.surface(0xa78a6a,'',.42);
@@ -327,6 +329,7 @@ export function gym(kit) {
   const curtainMotion=t=>smooth(5.08,7.20,t);
   const chainTap=kit.prop('chain','Pull the chains',kit.group(),.86,'drawer',[1.71,.98,1.22],[0,.05,0],curtainMotion);
   const entrance=new Three.Vector3(1.5,1.18,-2.35);
+  const playTurn=kit.story?gymStory(kit,{bob,chains,curtains,crane,cheer,chainTap,entrance}):null;
   if(walls) kit.entrance={
     duration:1610, carry:[.16,.61], fold:[.12,.51], cue:[.60,'drawer'],
     pose(amount) {
@@ -347,7 +350,8 @@ export function gym(kit) {
       chains[1].follow(bob.matrix,strain,walls.right.position);
     }
   };
-  return(t,fx)=>{
+  return(t,fx,still,hover,context)=>{
+    if(playTurn){playTurn(t,still,context);return;}
     const tug=fx('chain');
     const pull=Math.max(pulse(.50,1.4,4.63,6.3,t),tug);
     const open=fx('chain',curtainMotion(t));
@@ -387,7 +391,7 @@ export function library(kit) {
   kit.ball(.112,.11,.096,0,-.48,.095,kit.surface(0xb56544),scale);
   const bob=kit.sprite('p52',2.56,-1.0,FLOOR,.74);
   if(kit.story && !kit.roomEntrances)bob.scale.setScalar(1.12);
-  const playTurn=kit.story?libraryStory(kit,{desk,bob,shade,sun,scale}):null;
+  const playTurn=kit.story?libraryStory(kit,{desk,bob,shade,sun,scale,column}):null;
   return(t,fx,still)=>{
     const hot=pulse(.9,3.75,5.31,7.47,t);
     const fanning=fx('photo',-1)<0 ? fan(t) : 0;
@@ -444,13 +448,14 @@ export function meditation(kit) {
   const aureole=kit.group(0,1.83,-.57);
   const mats=[0xdab271,0xcd8c87,0x9481ac].map(color=>new Three.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.68,roughness:.87}));
   for(let i=0;i<3;i++)kit.ring(.69+i*.21,.025,0,0,-.015*i,mats[i],aureole);
-  return(t,fx)=>{
+  const playTurn=kit.story?meditationStory(kit,{dog,panels}):null;
+  return(t,fx,still)=>{
     const lift=Math.max(pulse(1.05,3.65,4.6,6.59,t),.66*fx('photo'));
     aureole.visible=lift>.03;
     aureole.scale.setScalar(.47+lift*.63);
     aureole.rotation.y=.37*Math.sin(t*.81);
     brand.position.y=.77+.57*lift;
-    const pass=fx('doorway',openDoor(t));
+    const pass=fx('doorway',openDoor(playTurn?t+1.17:t));
     panels.forEach((door,i)=>door.position.x=(i?1:-1)*(.83+1.33*pass));
     banners.forEach((banner,i)=>banner.rotation.z=.017*Math.sin(t*2.32+i)+.056*beat(t,2.32,6.23,2.5));
     const run=Math.max(0,Math.min(1,(t-5.70)/3.16));
@@ -464,5 +469,6 @@ export function meditation(kit) {
     dog.rotation.y=-.14*tangent.z;
     dog.rotation.z=running ? -.08*tangent.x : 0;
     dogPose(t-5.70,running ? facing : 1,running);
+    playTurn?.(t,still);
   };
 }

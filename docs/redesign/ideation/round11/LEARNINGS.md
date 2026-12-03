@@ -38,3 +38,54 @@ Add an entry after each room: what you tried, what Bob said, what the test showe
 - **Reuse:** link to the exact chapter whose mechanic already matches the transition.
 
 The three rooms have browser checks. First-time audience review is pending.
+
+## Gym · Asterwind
+- **Tried:** three replies, each with its own consequence. Calling for help brings four familiar characters out of their windows. They grip the chains before the back wall reveals the theatre.
+- **Phone check:** the two short responses, façade run, curtain and Asterwind entrance all worked. The cast uses the same paper assets across the rooms.
+- **Reuse:** movement between rooms should mean something inside the story.
+
+## Stage · CV
+- **Tried:** three questions drop painted scenery into the interview. Each answer is from the published CV. The goat’s page becomes a direct PDF action.
+- **Phone check:** the question sequence and PDF target worked.
+- **Reuse:** borrow the physical format of the source. Put exact words where the reader can read them.
+
+## Darkroom · Six Flights
+- **Tried:** develop six pictures drawn from the actual project plates. Each folds into a plane and passes through the door. Yan’s notebook opens on the chair-carrying chapter.
+- **Phone check:** the notebook, development, exit and chapter target worked.
+- **Reuse:** keep links to the scene that makes the source-specific story concrete.
+
+## Reading room · Glutamate Atlas
+- **Tried:** a single clock gives two lamps the same starting point. The full poster comes from the live project.
+- **Phone check:** clock, synchronized lamps and comparison target worked.
+- **Reuse:** animate the interface principle. Keep scientific content in the poster. A decision owner for the clock could not be verified, so the room credits the poster team and Bob’s build.
+
+## Meditation · The original Bob’s Room
+- **Tried:** Duoji still runs out of the shoji. A miniature of the old room folds and heads for its own window. The visitor can enter the original room or read the making-of.
+- **Phone check:** the note, fold, original room and the making-of route worked.
+- **Reuse:** keep the original product reachable as evidence of what changed.
+
+## Roof · About
+- **Tried:** keep the wide and portrait films, then have six objects land on the paper card and fold into the building. The thermal finale carries the introduction, contact choices and CV.
+- **Phone check:** film, fold and contact sheet worked.
+- **Reuse:** fit the invitation to the last frame of an existing introduction.
+
+## Gallery · Answer the museum
+- **Tried:** a visitor chooses one of six poses and sees it land as a real print. The album explains the exchange in each picture.
+- **Phone check:** pose choices and the six-photo result worked.
+- **Reuse:** the photograph can be the entire reward.
+
+## Kitchen · Cloche
+- **Tried:** keep the museum photo and the duck’s arrival. The cloche lifts, the duck peeks, and the lid drops. The visitor can open a prefilled email.
+- **Phone check:** fridge, lid, photograph and contact action worked.
+- **Reuse:** a quick reveal can leave a genuine question for a later visit.
+
+## Balcony · Travel
+- **Tried:** the map catches the wind and settles as a three-print notebook, with the original atlas alongside it.
+- **Phone check:** the catch, fold, atlas and notebook worked.
+- **Reuse:** use photographs and plain captions when first-person notes are unavailable. Bob’s location observations are still to come.
+
+## Across the building
+- **Tried:** the crane stitches the red thread after two featured rooms. The paper lift carries the visitor into the next room. The three carry pairs change their destinations. Night moves the goat, duck and statue into their own small story.
+- **Phone check:** all pairs, the comparison, the lift, night and the contact card worked in Chromium at 390 × 844.
+- **Score:** the 120 BPM timings and program choices are preserved in the rearranged MIDI. The pitched tracks share the entrance’s F-major collection. Visiting rooms adds their motifs to the building’s return cue.
+- **Review still open:** the five-person phone study, performance on physical devices, Bob’s Heat & Health wording and preferred paper link. The second thread remains scheduled after launch.

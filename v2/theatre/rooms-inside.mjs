@@ -4,6 +4,8 @@ import { cutoutMotion } from './cutout-motion.mjs';
 import { buildFridge } from './fridge.mjs';
 import { museum } from './museum.mjs';
 import { buildMagnifier } from './magnifier.mjs';
+import { actor, interviewStory } from './ensemble-scenes.mjs';
+import { darkroomStory, galleryStory, kitchenStory, readingStory } from './prop-scenes.mjs';
 
 const wood = kit => kit.surface(0xb78a61,'walnut');
 const brass = kit => kit.surface(0xc38e53,'',.37);
@@ -35,23 +37,25 @@ export function interview(kit) {
   }
   lamp(kit,2.73,1.54,-.63,gold,kit.surface(0xd7a274),{height:.66});
   const bob=kit.sprite('interview-bob',2.58,-1.89,FLOOR+.19,.35);
-  const danceClip=kit.still ? () => false : cutoutMotion(kit,bob,'interview-dance.mp4',2.95,7.13);
-  const duck=kit.sprite('panel-duck',1.05,.12,1.03,-1.08);
-  const goat=kit.sprite('panel-goat',1.26,1.34,1.05,-1.08);
-  const statue=kit.sprite('panel-statue',1.34,2.48,1.08,-1.27);
+  const danceClip=kit.still || kit.story ? () => false : cutoutMotion(kit,bob,'interview-dance.mp4',2.95,7.13);
+  const duck=actor(kit,'duck',1.05,.12,1.03,-1.08,{stand:true});
+  const goat=actor(kit,'goat',1.26,1.34,1.05,-1.08,{stand:true});
+  const statue=actor(kit,'statue',1.34,2.48,1.08,-1.27,{stand:true});
   const score=kit.group(2.50,2.45,-.57);
   kit.photo(score,'See the real award photo',[.91,.68,.41],[.08,.03,0],1.1);
   kit.block(.73,.50,.028,0,0,0,kit.surface(0xdbc195),score,.02);
   kit.sign('10',.67,.46,0,0,.017,{ink:'#5b353e',size:96,parent:score});
   const duckScore=kit.sign('10',.58,.42,.12,1.70,-.56,{ink:'#5b353e',size:96});
   const cvMotion=t=>smooth(7.0,7.87,t);
-  const sheet=kit.prop('cv','Have the goat raise the CV',kit.group(1.33,1.60,-.49),.64,'pages',[.72,.85,.45],[0,.02,0],cvMotion);
+  const sheet=kit.prop('cv',kit.story?'Download the CV':'Have the goat raise the CV',kit.group(1.33,1.60,-.49),.64,'pages',[.72,.85,.45],[0,.02,0],cvMotion);
   kit.block(.63,.79,.028,0,0,0,kit.surface(0xe8d8b6),sheet,.02);
   kit.sign('CV',.51,.29,0,.18,.018,{ink:'#593b47',background:'#e8d8b6',size:74,parent:sheet});
   for(let i=0;i<4;i++)kit.block(.36-i*.027,.013,.014,-.02,-.044-.092*i,.02,kit.surface(0xa18376),sheet);
   const papers=Array.from({length:11},(_,i)=>kit.block(.32+(i%3)*.09,.29,.019,0,0,0,kit.surface(i%3===0?0xc5a67e:0xe8d4ac),undefined,.01));
   const quip=kit.sign('?',.27,.3,.02,2.20,-.80,{size:115});
-  return (time,fx,quiet) => {
+  const playTurn=kit.story?interviewStory(kit,{bob,duck,goat,statue,score,duckScore,sheet,papers,quip}):null;
+  return (time,fx,quiet,hover,context) => {
+    if(playTurn){playTurn(time,quiet,context);return;}
     const hasClip=danceClip(time,quiet);
     const dance = pulse(2.7,3.35,5.95,6.8,time);
     const feet = beat(time,3,6.8,5.2);
@@ -169,7 +173,8 @@ export function gallery(kit) {
       }
     };
   }
-  return (t,fx)=>{
+  const playTurn=kit.story?galleryStory(kit,{bob,statue,cards,taps}):null;
+  return (t,fx,still,hover,context)=>{
     // Bob poses, waits, and hears the sculpture answer with the same motion.
     const invite=pulse(.36,1.29,1.87,2.82,t);
     const answer=pulse(1.77,2.49,3.03,4.18,t);
@@ -198,6 +203,7 @@ export function gallery(kit) {
       card.scale.setScalar(.18+.82*release+.06*fx('statue'));
     });
     taps.visible=t>=6.05;
+    if(playTurn){firstPrint.visible=false;playTurn(t,still,context);}
   };
 }
 
@@ -240,7 +246,9 @@ export function darkroom(kit) {
   kit.prop('notebook','Open Yan’s notebook',book,.66,'pages',[1.63,.89,.94],[-.30,.25,.08],openNotebook);
   const bob=kit.sprite('p34',2.58,-1.78,FLOOR,.05);
   kit.photo(paper,'See the original darkroom photograph',[2.45,1.18,2.0],[-1.64,.12,0],.95);
-  return (t,fx)=>{
+  const playTurn=kit.story?darkroomStory(kit,{book,cover,paper,photos,bob,glow}):null;
+  return (t,fx,still)=>{
+    if(playTurn){playTurn(t,still);return;}
     const charge=smooth(5.0,7.96,t);
     glow.intensity=7.6+2.1*Math.sin(t*.7);
     cover.rotation.z=2.99*fx('notebook',openNotebook(t));
@@ -323,7 +331,8 @@ export function kitchen(kit) {
       }
     };
   }
-  return (t)=>{
+  const playTurn=kit.story?kitchenStory(kit,{counter,duck,door,light}):null;
+  return (t,fx,still)=>{
     // Three knocks. A light inside answers, then the duck steals Bob's pose.
     const knock=.05*(pulse(.53,.62,.69,.78,t)+pulse(.86,.96,1.02,1.13,t)+pulse(1.19,1.31,1.38,1.49,t));
     const crack=smooth(1.28,1.75,t);
@@ -349,6 +358,7 @@ export function kitchen(kit) {
     foot.copy(toes).multiply(duck.scale).applyQuaternion(duck.quaternion);
     duck.position.sub(foot);
     cabinetTap.visible=t>=3.05;
+    playTurn?.(t,still);
   };
 }
 
@@ -373,7 +383,9 @@ export function reading(kit) {
   const lensAction=kit.group(0,0,0,lens);
   kit.prop('magnifier','Look through the magnifier at Glutamate Atlas',lensAction,.65,'pages',
     [1.42,1.37,.40],[.03,-.11,0]);
-  return t=>{
+  const playTurn=kit.story?readingStory(kit,{bob,goat,bulb,lens,lensAction}):null;
+  return (t,fx,still)=>{
+    if(playTurn){playTurn(t,still);return;}
     const read=pulse(.52,1.13,2.48,3.2,t);
     const notice=smooth(3.10,4.56,t);
     const reveal=smooth(3.62,5.97,t);

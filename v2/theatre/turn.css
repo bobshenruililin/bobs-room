@@ -143,6 +143,9 @@
 .turn-comparison img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; border: 3px solid #ebcea1; }
 .turn-comparison span { padding-top: 4px; }
 .turn-text-link { background: none; border: 0; padding: 0; margin-right: 9px; font-size: .81rem; text-decoration: underline; text-underline-offset: 4px; }
+.turn-resume { margin: 10px 3px; line-height: 1.36; }
+.turn-resume dt {color:#f6c39e;font-weight:800;}
+.turn-resume dd {margin:2px 0 8px;}
 
 #theatre-view[data-turn] .theatre-pin[data-ray] { width: 44px; height: 44px; }
 #theatre-view[data-turn] .theatre-pin[data-ray]::after { content: ''; width: 6px; height: 6px; background: #fff5d7; opacity: .77; }

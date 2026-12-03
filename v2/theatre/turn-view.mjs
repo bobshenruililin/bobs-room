@@ -38,6 +38,7 @@ export function mountTurn(view, work, {
   const options = config.choices || [];
   const questions = config.questions || [];
   const context = {choice:null,step:0,lastAction:0};
+  let selectedRay;
   const shownDecision = decisions.querySelectorAll('[data-turn-copy]');
   const auto = config.auto === false || cabin ? undefined : () => advance(true);
   const turn = createTurn({still,atEnd,onChange:render,auto});
@@ -90,6 +91,7 @@ export function mountTurn(view, work, {
 
   function highlight(id, fromStage=false) {
     const work=works.find(entry=>entry.id===id);
+    if(work)selectedRay=work;
     rayName.textContent=work?.title || 'Choose a colour to open a work.';
     if(!fromStage)onRay(id);
   }
@@ -186,6 +188,18 @@ export function mountTurn(view, work, {
   ] : config.papers || [];
   const docLinks = cabin ? [{title:'See the alternatives ↗',href:config.alternatives,external:true}] : config.links || [];
   receipts.replaceChildren();
+  if(config.résumé){
+    const résumé=document.createElement('dl');
+    résumé.className='turn-resume';
+    for(const [label,text] of config.résumé){
+      const term=document.createElement('dt');
+      term.textContent=label;
+      const detail=document.createElement('dd');
+      detail.textContent=text;
+      résumé.append(term,detail);
+    }
+    receipts.append(résumé);
+  }
   if(papers.length){
     const prints=document.createElement('div');
     prints.className='turn-comparison';
@@ -199,9 +213,18 @@ export function mountTurn(view, work, {
     photo.dataset.turnPhoto='';
     receipts.append(photo);
   }
-  if(config.carry){
-    const carry=button(config.carry.label,()=>onUse('carry',config.carry));
+  if(cabin || config.carry){
+    let held=false, holdTimer;
+    const pickUp=()=>onUse('carry',cabin?{id:'ray',color:(selectedRay||works[0]).color}:config.carry);
+    const carry=button(cabin?'Carry a ray':config.carry.label,()=>{if(!held)pickUp();});
     carry.className='turn-text-link';
+    listen(carry,'pointerdown',event=>{
+      if(event.pointerType!=='touch')return;
+      held=false;
+      holdTimer=setTimeout(()=>{held=true;pickUp();},475);
+    });
+    for(const type of ['pointerup','pointercancel','pointerleave'])listen(carry,type,()=>clearTimeout(holdTimer));
+    listeners.signal.addEventListener('abort',()=>clearTimeout(holdTimer),{once:true});
     receipts.append(carry);
   }
 

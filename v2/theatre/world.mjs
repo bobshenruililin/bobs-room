@@ -29,7 +29,7 @@ function visibleInScene(node) {
   return true;
 }
 
-export function makeWorld({id, host, stage, source, face, still, turn:story, onState, onLine, onSound, onActivate, onHover, onMarkers, onLost}) {
+export function makeWorld({id, host, stage, source, face, delivery, still, turn:story, onState, onLine, onSound, onActivate, onHover, onMarkers, onLost}) {
   const play=(story && turnPlays[id]) || plays[id];
   const renderer = new Three.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
   renderer.setClearColor(0x000000,0);
@@ -58,6 +58,7 @@ export function makeWorld({id, host, stage, source, face, still, turn:story, onS
   const rays=new Three.Raycaster();
   const target = new Three.Group(); scene.add(target);
   const marker = new Three.Vector3();
+  let handle=0, dead=false, ready=false;
   const light=story?new Three.SpotLight(0xffd9ad,220,0,Math.PI/3,.59,2):new Three.DirectionalLight(0xffe1b8,2.48);
   light.position.set(-6,11,7);
   light.castShadow=true;
@@ -75,9 +76,12 @@ export function makeWorld({id, host, stage, source, face, still, turn:story, onS
   const kit=new Kit(castArt,renderer.capabilities.getMaxAnisotropy(),refresh);
   kit.still=still;
   kit.story=story;
+  kit.delivery=delivery;
   kit.roomEntrances=!still && !navigator.connection?.saveData
     && matchMedia('(min-width: 900px) and (min-aspect-ratio: 6/5)').matches;
-  const animate=play.make(kit);
+  let animate;
+  try { animate=play.make(kit); }
+  catch(error){kit.dispose();post?.dispose();renderer.dispose();throw error;}
   const entrance=kit.entrance;
   const openDuration=entrance?.duration ?? (story?900:OPEN_MS);
   kit.root.position.y=-1.69;
@@ -99,7 +103,7 @@ export function makeWorld({id, host, stage, source, face, still, turn:story, onS
   });
   const activeEffects=new Map();
   const switches=new Map();
-  let handle=0, dead=false, begun=false, close=null;
+  let begun=false, close=null;
   let openSince=null, playSince=null, playTime=still?play.duration:0;
   let closeSince=null, amount=0, selectedCue=-1, hover=null, playing=!still;
   let view, scaleTo, scaleFrom, scaleClosed, turns=0, tilt=0, lookX=0, lookY=0, shownYaw=0, shownPitch=0;
@@ -138,7 +142,7 @@ export function makeWorld({id, host, stage, source, face, still, turn:story, onS
   }
 
   function refresh() {
-    if(!dead && !handle) handle=requestAnimationFrame(frame);
+    if(ready && !dead && !handle) handle=requestAnimationFrame(frame);
   }
 
   function begin() {
@@ -152,6 +156,7 @@ export function makeWorld({id, host, stage, source, face, still, turn:story, onS
     if(!story) return true;
     const action=play.actions[id];
     if(action.ray) return story.phase()==='use';
+    if(action.choiceRequired && !story.context?.().choice?.advances)return false;
     if(action.phase) return story.phase()===action.phase;
     if(action.type==='read-note') return story.phase()==='note';
     if(action.type==='throw-log' || action.type==='make-turn' || action.type==='choice') return story.phase()==='read';
@@ -379,6 +384,7 @@ export function makeWorld({id, host, stage, source, face, still, turn:story, onS
     c.remove();
   }
 
+  ready=true;
   resize();
   return {
     play,

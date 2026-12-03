@@ -148,6 +148,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 <link rel="stylesheet" href="../../../../v2/reveal.css">
 <link rel="stylesheet" href="../../../../v2/theatre/view.css">
 <link rel="stylesheet" href="../../../../v2/theatre/turn.css">
+<link rel="stylesheet" href="../../../../v2/building-stories.css">
 </head>
 <body>
 <div class="building-sound">
@@ -169,6 +170,12 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     <div class="bar"><p id="room-title"></p><h2 id="ft" tabindex="-1"></h2><p id="fbridge" hidden></p><p id="fc"></p><a class="go" id="fgo"></a></div>
   </div>
   <div class="paper" id="fpaper"><img id="fplate" alt="" hidden><img class="fig" id="ff" alt=""><video id="fv" playsinline muted preload="metadata" aria-labelledby="ft"></video><span id="namecard" hidden>BOB · global health · builds things</span></div>
+  <section id="roof-paper-turn" class="roof-paper-turn" aria-label="The name card was the building" hidden>
+    <div class="roof-parts" aria-hidden="true"></div>
+    <div class="roof-paper-card"><img src="../../../../docs/redesign/ideation/round6/building.jpg" alt="" loading="lazy"><strong></strong></div>
+    <p data-roof-caption aria-live="polite"></p>
+    <button type="button">Show contact details</button>
+  </section>
   <div id="roof-contact" hidden>
     <picture class="roof-still">
       <source media="(orientation: portrait)" data-srcset="../../../../v2/theatre/art/roof-finale-phone.webp">
@@ -176,7 +183,8 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     </picture>
     <div class="roof-intro">
       <h2 id="roof-welcome" tabindex="-1">Hi, I’m Bob.</h2>
-      <p>I build websites, games and tools. I study global health at HKU.</p>
+      <p>I study global health at HKU. I turn research and ideas into things people can explore.</p>
+      <button type="button" class="roof-bring" onclick="window.BobBuilding?.bring()">What would you bring me?</button>
     </div>
     <nav id="roof-channels" aria-label="Contact Bob">
       <a class="roof-cv" href="../../../../assets/Shen-Ruililin-CV.pdf" aria-label="Read my CV (PDF)">CV ↗</a>
@@ -198,6 +206,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
 </div>
 <dialog id="theatre-view" aria-labelledby="theatre-title">
   <button type="button" class="theatre-close">← Building</button>
+  <button type="button" class="theatre-next" hidden>Next room →</button>
   <span class="theatre-sound" data-music-for="scene" hidden><button type="button" data-sound>Sound off</button></span>
   <div class="theatre-world"></div>
   <div class="theatre-centre"><img class="theatre-still" alt="" hidden></div>
@@ -211,6 +220,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
   <article class="theatre-info">
     <h2 id="theatre-title"></h2>
     <p class="theatre-bridge"></p>
+    <p class="theatre-connection" role="status"></p>
     <a class="theatre-destination"></a>
     <button type="button" class="theatre-destination" data-open-reveal hidden></button>
     <p class="theatre-pending" role="status"></p>
@@ -242,12 +252,39 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     </div>
   </dialog>
 </dialog>
+<dialog id="thread-comparison" class="story-dialog" aria-labelledby="thread-heading">
+  <header><h2 id="thread-heading">What the first view hid</h2><form method="dialog"><button aria-label="Close comparisons">×</button></form></header>
+  <p>The scroll hid the choice. The policy hid everyday life. The heat question hid the cold.</p>
+  <div class="story-comparisons">
+    <article><h3>Carryistic</h3><figure><img src="../../../../v2/theatre/art/turn-carry-before.webp" alt="Archived scroll view" loading="lazy"><figcaption>Before · One long scroll</figcaption></figure><figure><img src="../../../../docs/redesign/ideation/round10/board/carryistic-live.webp" alt="Carryistic’s colour rays" loading="lazy"><figcaption>After · Choose a work first</figcaption></figure><a href="?room=cabin&act=use">Open the cabin</a></article>
+    <article><h3>Crossing Lives</h3><figure><img src="../../../../v2/theatre/art/evidence/train-before.webp" alt="Archived chapter starts with a healthcare programme" loading="lazy"><figcaption>Before · Healthcare first</figcaption></figure><figure><img src="../../../../v2/theatre/art/evidence/train-parcels.webp" alt="A parcel delivery point from the field photographs" loading="lazy"><figcaption>After · Field observations first</figcaption></figure><a href="?room=train&act=use">Open the train</a></article>
+    <article><h3>Heat &amp; Health</h3><figure><span class="calendar-receipt" aria-hidden="true"></span><figcaption>Before · A heat question</figcaption></figure><figure><span class="calendar-receipt both" aria-hidden="true"></span><figcaption>After · Heat and cold, by month</figcaption></figure><p>The calendars illustrate the question.</p><a href="?room=library&act=use">Open the library</a></article>
+  </div>
+</dialog>
+<dialog id="bring-dialog" class="story-dialog" aria-labelledby="bring-heading">
+  <header><h2 id="bring-heading">What would you bring me?</h2><form method="dialog"><button aria-label="Close contact card">×</button></form></header>
+  <div class="bring-options">
+    <a href="mailto:bobshenruililin@gmail.com?subject=I%20have%20a%20dataset%2C%20from%20bobshen.dev&amp;body=What%20it%20is%2C%20who%20it%E2%80%99s%20for%2C%20what%20you%20hope%20people%20do%20with%20it%3A">A dataset</a>
+    <a href="mailto:bobshenruililin@gmail.com?subject=I%20have%20a%20field%20archive%2C%20from%20bobshen.dev&amp;body=What%20it%20is%2C%20who%20it%E2%80%99s%20for%2C%20what%20you%20hope%20people%20do%20with%20it%3A">A field archive</a>
+    <a href="mailto:bobshenruililin@gmail.com?subject=I%20have%20a%20creative%20project%2C%20from%20bobshen.dev&amp;body=What%20it%20is%2C%20who%20it%E2%80%99s%20for%2C%20what%20you%20hope%20people%20do%20with%20it%3A">A creative project</a>
+  </div>
+  <div class="bring-direct"><a href="mailto:bobshenruililin@gmail.com">Email</a><a href="https://wa.me/85255736530">WhatsApp</a><a href="https://www.instagram.com/bob_shen_ruililin/">Instagram</a><a href="../../../../assets/Shen-Ruililin-CV.pdf">CV</a></div>
+</dialog>
+<main class="print-summary">
+  <h1>Shen Ruililin · Bob’s Room</h1><p>I turn research and ideas into things people can explore.</p>
+  <h2>Selected work</h2>
+  <p><b>Carryistic.</b> Carry wanted a way to choose. I built fifteen rays, each leading to one work.</p>
+  <p><b>Crossing Lives.</b> I built Jamie Ko’s interactive visualisation. The Services chapter now starts with her field observations.</p>
+  <p><b>Heat &amp; Health.</b> I studied heat, cold and first hospital stays after a cardiovascular diagnosis, using monthly data in Hong Kong.</p>
+  <p>bobshen.dev · bobshenruililin@gmail.com · <a href="../../../../assets/Shen-Ruililin-CV.pdf">CV (PDF)</a></p>
+</main>
 <script src="../../../../v2/work/room-stories.js"></script>
 <script src="../../../../v2/work/destinations.js"></script>
 <script src="room-films.js"></script>
 <script src="../../../../v2/door.js"></script>
 <script src="../../../../v2/room-hovers.js"></script>
 <script src="../../../../v2/scene-music.js?v=turn"></script>
+<script src="../../../../v2/building-stories.js"></script>
 <script src="../../../../v2/arrival.js?v=arrival"></script>
 <script src="../../../../v2/theatre/view.js"></script>
 <script>
@@ -344,7 +381,7 @@ function buildingTitle(size, withAbout=false){
  return `<div class="building-title" style="--title-size:${size}px"><h1>Bob’s<br>Room</h1><p>I turn research and ideas into things people can explore.</p>${withAbout?'<a class="side-title-link">Hi, I’m Bob <span aria-hidden="true">↗</span></a>':''}</div>`;
 }
 function wireDoor(link,room,shortcut=false){
-  if(!shortcut)link.dataset.room=room.n;
+  if(!shortcut){link.dataset.room=room.n;link.dataset.roomId=slug(room);}
   const address=new URL(location.pathname,location.origin);
   address.searchParams.set('room',BobFilms.idFor(room.n));
   link.href=address.href;
@@ -354,6 +391,7 @@ function wireDoor(link,room,shortcut=false){
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
     event.preventDefault();
     if(event.isTrusted) BobScore.gesture();
+    if(window.BobBuilding?.drop(slug(room)))return;
     open(room);
   });
 }
@@ -361,6 +399,7 @@ function render(animateArrival=false){
  BobArrival.settle();BobHovers.stop();const W=innerWidth,H=innerHeight,L=layout(W,H),b=document.getElementById('b');b.innerHTML='';
  if(!L)return;
  document.body.classList.add('fit');b.style.height=H+'px';
+ b.style.setProperty('--tools-y',Math.max(0,L.roofH-40)+'px');
  // optional side margin: paper, title in black
  if(L.side){const sd=document.createElement('div');sd.className='side';sd.style.cssText=`position:absolute;left:0;top:0;bottom:0;width:${L.sideW}px;background:var(--paper)`;
   sd.innerHTML=buildingTitle(Math.min(L.sideW*.26,110),true);wireDoor(sd.querySelector('a'),roofRoom,true);b.append(sd);}
@@ -387,6 +426,7 @@ function render(animateArrival=false){
   figure(art,room.c,geo,L.cw,L.ch);
   print.insertAdjacentHTML('beforeend',`<span class="nm">${room.n==='Gallery'?'Side quest · Photos':room.to}</span>`);
   wireDoor(btn,room);});
+ window.BobBuilding?.render();
  if(animateArrival)BobArrival.firstVisit(gridAtlas());
  window.__L=L;
 }
@@ -428,6 +468,7 @@ const photoTitles={
 };
 function disposeFilm(){
   generation++;
+  window.BobBuilding?.stopRoof();
   entrance?.cancel();entrance=null;
   revealAnimation?.cancel();revealAnimation=null;
   if(film)film.stop();
@@ -494,7 +535,7 @@ function drawPaper(room){
 }
 function setURL(room,method='replaceState'){
   const url=new URL(location.href);
-  for(const key of ['open','room','take','stay','clean','print'])url.searchParams.delete(key);
+  for(const key of ['open','room','take','stay','clean','print','act'])url.searchParams.delete(key);
   if(room){url.searchParams.set('room',slug(room));if(reviewing||currentTake!==defaultTake(room))url.searchParams.set('take',currentTake);}
   const openedFromBuilding=!!room&&(method==='pushState'||history.state?.openedFromBuilding===true);
   history[method]({openedFromBuilding},'',url);
@@ -563,6 +604,7 @@ $('fgo').addEventListener('click',event=>{
 });
 async function open(room,stay,fromURL=false,resume=null){
   if(!room)return;
+  window.BobBuilding?.stopMusic();
   const work=window.BobDestinations?.rooms[room.n];
   if(room!==roofRoom && window.BobTheatre && work && !stay && !reviewing && !document.body.classList.contains('clean') && screeningQuery.get('view') !== 'film'){
     const previous=active;
@@ -636,13 +678,19 @@ async function open(room,stay,fromURL=false,resume=null){
     const arrive=()=>{
       if(version!==generation||active!==room)return;
       if(rooftop){
+        const roofAlreadyPlayed=history.state?.roofIntro;
         history.replaceState({...history.state,roofIntro:true},'');
         F.classList.remove('projecting');
-        F.classList.add('roof-contact-open');
-        F.setAttribute('aria-labelledby','roof-welcome');
-        $('roof-contact').hidden=false;
         $('fv').style.display='none';
-        $('roof-welcome').focus({preventScroll:true});
+        const revealContact=()=>{
+          if(version!==generation || active!==room)return;
+          F.classList.add('roof-contact-open');
+          F.setAttribute('aria-labelledby','roof-welcome');
+          $('roof-contact').hidden=false;
+          $('roof-welcome').focus({preventScroll:true});
+        };
+        if(window.BobBuilding && !roofAlreadyPlayed)BobBuilding.roof(revealContact);
+        else revealContact();
       }else{
         showProof(room,restoredNote||BobFilms.motion.matches?'photo':null);
       }
@@ -676,20 +724,24 @@ async function open(room,stay,fromURL=false,resume=null){
   $('freplay').hidden=false;
   film=BobFilms.play(info,()=>{if(generation===version)showProof(room);},resume);
 }
-function closeRoom(changeURL=true){
-  const room=active;if(!room)return;
+function closeRoom(changeURL=true,onClosed=()=>{}){
+  const room=active;if(!room){onClosed();return;}
   if(window.BobTheatre?.open()){
     BobScore.select('building',{playing:false});
     if(changeURL)setURL(null);
     BobTheatre.hide(()=>{
       active=null;
       document.querySelector('[data-room="'+room.n+'"]')?.focus({preventScroll:true});
+      window.BobBuilding?.ready();
+      onClosed();
     });
     return;
   }
   disposeFilm();BobScore.select('building',{playing:false});active=null;$('full').classList.remove('on');document.body.classList.remove('open');$('b').inert=false;
   if(changeURL)setURL(null);
   if(!document.querySelector('dialog[open]'))document.querySelector('[data-room="'+room.n+'"]')?.focus({preventScroll:true});
+  window.BobBuilding?.ready();
+  onClosed();
 }
 $('fskip').addEventListener('click',()=>{if($('full').classList.contains('direct'))BobScore.stop();});
 $('fx').onclick=()=>{if(history.state?.openedFromBuilding)history.back();else closeRoom();};
@@ -723,6 +775,11 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)$('fx').click(
 window.addEventListener('popstate',readLocation);
 window.addEventListener('pageshow',event=>{if(event.persisted)readLocation();});
 const animateArrival=settleOnArrival();
+window.BobBuilding?.configure({
+  open(id){open(requestedRoom(id));},
+  active:()=>Boolean(active),
+  close(done){closeRoom(true,done);},
+});
 render(animateArrival);
 let viewportShape=BobFilms.format();
 window.addEventListener('resize',()=>{

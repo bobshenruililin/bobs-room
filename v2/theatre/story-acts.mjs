@@ -120,7 +120,7 @@ export function trainStory(kit) {
   };
 }
 
-export function libraryStory(kit, {desk, bob, shade, sun, scale}) {
+export function libraryStory(kit, {desk, bob, shade, sun, scale, column}) {
   const random=randomFrom(5213);
   const cream=card(kit), blue=kit.surface(0xa5c9d5);
   const wood=kit.surface(0x8b614a), green=kit.surface(0x7b894c);
@@ -185,6 +185,8 @@ export function libraryStory(kit, {desk, bob, shade, sun, scale}) {
   });
   const cool=practical(kit.group(-1.78,1.68,-2.45),0x8ab9fa,9,.48);
   const deskLight=practical(kit.group(1.88,1.49,-.77),0xffc886,4.2,.29);
+  const visitor=kit.delivery?.id==='pip'?kit.sprite('crochet-pip',.86,2.80,1.15,-.36):null;
+  const rain=visitor?Array.from({length:13},(_,i)=>kit.ball(.032,.109,.025,0,0,0,kit.surface(i%2?0xb5d6e6:0x90bed5))):[];
   const shelf=kit.group(-2.92,FLOOR,-2.73);
   books(kit,{count:12,length:1.87,x:0,y:2.50,z:0,random,parent:shelf});
   const radiator=kit.group(2.97,FLOOR,-.09);
@@ -218,6 +220,18 @@ export function libraryStory(kit, {desk, bob, shade, sun, scale}) {
     const unwind=smooth(10.19,12.99,t);
     const wind=still?0:beat(t,1.9,6.0,2.9);
     sun.intensity=8+39*warm;
+    if(visitor){
+      const rainstorm=pulse(.25,1.18,5.08,6.1,t);
+      sun.intensity*=1-.62*rainstorm;
+      column.scale.y*=1-.55*rainstorm;
+      column.position.y-=.12*rainstorm;
+      visitor.position.y=1.15+.16*rainstorm;
+      rain.forEach((drop,i)=>{
+        drop.visible=rainstorm>.015;
+        drop.position.set(2.48+Math.sin(i*3)*.66,FLOOR+.14+((i*.23-t*.89+14)%1.24),-.38+Math.cos(i)*.47);
+        drop.scale.setScalar(.68+.32*rainstorm);
+      });
+    }
     sunDisk.position.x=-1.12+2.42*smooth(.2,5.6,t);
     sunDisk.position.y=2.29+.44*Math.sin(smooth(.2,5.6,t)*Math.PI);
     sunDisk.scale.setScalar(1-.31*smooth(6,8,t));

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob’s Room · fresh eyes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1e9da;--ink:#1f1a16;--muted:#6e6255;--red:#c7432b;--gold:#e7b55a;--card:#fbf7ef}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:56px 64px;max-width:2000px}
+h1{font:700 64px/1 Fraunces,serif;letter-spacing:-.01em}
+.lede{font:500 24px/1.4 Fraunces,serif;color:var(--muted);max-width:1100px;margin:14px 0 8px}
+h2{font:700 13px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:54px 0 14px;padding-top:18px;border-top:2px solid #d9ccb6}
+h3{font:700 30px/1.15 Fraunces,serif;margin-bottom:8px}
+.row{display:grid;gap:22px;align-items:start}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+figure{position:relative}
+figure img{width:100%;display:block;border-radius:6px;box-shadow:0 8px 22px rgba(40,25,10,.16)}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.note{background:var(--card);border-radius:8px;padding:18px 20px;box-shadow:0 2px 0 #e2d6c1}
+.note b{font-weight:700}.note>b:first-child{display:block;font:700 15px Inter;margin-bottom:4px}
+.quote{font:600 30px/1.3 Caveat,cursive;color:var(--ink)}
+.tag{display:inline-block;font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 8px;border-radius:3px;margin-bottom:8px}
+.lamp{position:absolute;z-index:2;border-radius:3px;box-shadow:0 0 0 3px #ffd27a,0 0 28px 10px rgba(255,190,80,.95);background:rgba(255,214,140,.28)}
+.plate{position:absolute;transform:translate(-50%,-50%);background:#b58b3c;color:#fff7e6;font:700 10px Inter;letter-spacing:.1em;padding:3px 7px;border-radius:2px;box-shadow:0 1px 0 #6b4f1d}
+.sub{position:absolute;z-index:2;left:2.2%;top:10%;font:600 20px Caveat,cursive;color:var(--ink);width:26%;line-height:1.1}
+.frame{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:16/10;background:#222}
+.frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-shadow:none;border-radius:0}
+.t{font:700 12px Inter;color:var(--ink);background:var(--gold);display:inline-block;padding:2px 8px;border-radius:3px;margin-top:10px}
+.s{font:600 12px Inter;color:var(--muted);margin-left:6px}
+.overlay-card{position:absolute;left:8%;right:8%;top:16%;background:var(--card);border-radius:4px;padding:18px 22px;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
+.panel{background:var(--card);border-radius:8px;padding:22px 24px;font-size:15px;box-shadow:0 8px 22px rgba(40,25,10,.12)}
+.panel h4{font:700 34px Fraunces,serif;margin-bottom:6px}
+.panel .why{font:500 19px/1.4 Fraunces,serif;margin-bottom:14px}
+.decision{border-left:4px solid var(--red);padding:8px 14px;background:#f6ecdb;margin:12px 0;font-size:14px}
+.decision div{margin:3px 0}.decision span{font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:inline-block;width:110px}
+.credit{font-size:12.5px;color:var(--muted);margin:10px 0 14px}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);font:700 13px Inter;padding:10px 14px;border-radius:4px;margin-right:8px}
+.cta.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.lens{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;left:30%;top:18%;box-shadow:0 0 0 4px #fff,0 10px 24px rgba(0,0,0,.4);background:url(board/photo-76.jpg) 50% 40%/260% no-repeat}
+.phone{width:100%;aspect-ratio:9/15;border-radius:26px;border:7px solid #1f1a16;overflow:hidden;position:relative;background:var(--paper)}
+.phone .top{position:absolute;left:0;right:0;top:0;height:62%;background-size:cover;background-position:center}
+.phone .bottom{position:absolute;left:0;right:0;bottom:0;top:62%;padding:14px 16px;font-size:14px;line-height:1.4}
+.phone .bottom h5{font:700 24px Fraunces,serif}
+.thread{stroke:var(--red);stroke-width:7;stroke-linecap:round;fill:none;stroke-dasharray:2 0}
+.small{font-size:14px;color:var(--muted)}
+ul.clean{padding-left:18px}ul.clean li{margin:3px 0}
+</style></head><body>
+
+<h1>Bob’s Room · fresh eyes</h1>
+<div class="lede">The building is charming and the room copy is honest. But the site shows Bob’s <i>outcomes</i> and hides his <i>thinking</i>. Stage the moment he changed his mind, and make the 3D look like the paper world it came from.</div>
+
+<h2>1 · First visit, as a stranger with the link</h2>
+<div class="row c3">
+ <figure><img src="board/live-landing.webp"><figcaption><b>6 s in, I still can’t say what Bob does.</b> Twelve equal tiles, seven project names a stranger can’t decode, and nothing that says health, research or builds. “Meet Bob” is a 10 px chip on the roof.</figcaption></figure>
+ <figure><img src="board/live-train.webp"><figcaption><b>The panel copy is the best thing on the site:</b> exact, modest, and credited (“Research by Jamie Ko · Interactive visualisation by Bob”). But I learn <i>what</i> he built, never <i>what he noticed or changed</i>. Then the room ends in an exit link.</figcaption></figure>
+ <figure><img src="board/live-roof.webp"><figcaption><b>The roof film is the strongest personal moment, and it’s hidden.</b> “Hi, I’m Bob. I build websites, games and tools. I study global health at HKU.” plus contacts. Most visitors never open it.</figcaption></figure>
+</div>
+<div class="row c2" style="margin-top:22px">
+ <figure><img src="board/live-phone.webp"><figcaption><b>Phone:</b> the building fits well. In a room the set is a thin strip and Bob is about 40 px tall, so the play can’t be read and the text below does all the work. Sound defaults to on.</figcaption></figure>
+ <div class="note"><b>Audience to design for first (hypothesis)</b>A researcher, policy or health person with material they care about (a dataset, field notes, a report), told “talk to Bob, he makes research explorable”. Phone, between meetings, 90 seconds.
+ <ul class="clean" style="margin-top:10px"><li><b style="display:inline">5 s</b> · what he does, in one line</li><li><b style="display:inline">30 s</b> · one case where he changed something after new evidence, and whose call it was</li><li><b style="display:inline">60 s</b> · proof he respects evidence (his own caveats)</li><li><b style="display:inline">90 s</b> · one tap to reach him, with a nudge about what to bring</li></ul>
+ <div class="small" style="margin-top:10px"><b style="display:inline;color:var(--ink)">Test:</b> 5 people, phone, 90 s, no explanation. Ask: What does Bob do? Name one thing he noticed or changed. What would you bring him? Pass if 3 of 5 answer the second question concretely. Run on the live site first as the baseline.</div></div>
+</div>
+
+<h2>2 · The material Bob already has (verified)</h2>
+<div class="row c3">
+ <figure><img src="board/crossing-now.webp"><figcaption><span class="tag">Crossing Lives</span><br><b>The services chapter now leads with field observations</b> (the Sheung Shui licence sign), then policy. Bob’s caveats are the proof of how he thinks: <i>“Advertising, not completed applications.”</i> <i>“This is a policy intention, not evidence that pressure or waiting times have fallen.”</i> On 6 Nov it opened with the healthcare programme; Jamie’s feedback moved field observations to the front.</figcaption></figure>
+ <div><div class="note"><span class="tag">Carryistic</span><div class="quote">“there’s so many steps to go through. and i cannot choose what i wanna go through”</div><div class="small">— Carry, on the first draft (Carryistic/direction/next-paths.md)</div><p style="margin-top:10px">The first site was <b>one 74-screen scroll</b>: about 74 flicks on a phone to reach <i>Proud Daddy</i>. Bob changed it to <b>choose first, then watch</b>, with one coloured ray per work.</p></div>
+ <figure style="margin-top:14px"><img src="board/carryistic-live.webp"><figcaption>The fifteen rays, live.</figcaption></figure></div>
+ <div class="note"><span class="tag">Heat &amp; Health</span><p>Bob’s own research diary on the Laidlaw network:</p>
+ <p class="quote" style="font-size:24px;margin:8px 0">Week 2: My Research Question Changed Its Mind<br>Week 3: How Many Ways Can a Month Be Hot?<br>Week 4: The Results Section Was Blank</p>
+ <p>The study is <b>heat <i>and</i> cold</b>; the cartoon shows only heat. <b>Ask Bob</b> what the question was before and after week 2.</p>
+ <p class="small" style="margin-top:8px">In all three, <b>the first view hid something</b>: the scroll hid the choice, the policy hid the daily life, the heat hid the cold. That is Bob’s intersection, made visible.</p></div>
+</div>
+
+<h2>3 · The 3D: make it Bob’s world, not a stock diorama</h2>
+<div class="row c2">
+ <figure><img src="board/now-cabin.webp"><figcaption><b>Now:</b> competent modelling, but photoreal walnut and stone with a small paper sticker of Bob. The crayon world disappears at exactly the moment it should deepen. The set fills about 30% of the screen.</figcaption></figure>
+ <figure><img src="board/proposed-paper-cabin.webp"><figcaption><b>Proposed (concept still):</b> everything is card stock and crayon; <b>white card core on every cut edge</b>; tissue-paper fire lit from inside; Bob on a folded stand; warm key light; <b>tilt-shift depth of field</b> so it reads as a real handmade miniature (the lesson of Lumino City). Bigger stage: 62–70% of viewport height.</figcaption></figure>
+</div>
+<div class="note" style="margin-top:18px"><b>The transition that makes it Bob’s: camera projection</b>At the moment of the pull, the 3D set renders <i>exactly the room’s crayon painting</i> from the tile’s viewpoint. Then the camera moves about 12° and the painting gains depth. The tile doesn’t get swapped for a different room; it <b>becomes</b> 3D. Workflow: fSpy (match the painting’s camera) → Blender block-out → project the painting → inpaint clean plates → bake → GLB (meshopt, KTX2).</div>
+
+<h2>4 · Storyboard · “The Turn”, one complete visit (Carryistic)</h2>
+<div class="row c4">
+ <div><div class="frame"><img src="board/live-landing.webp">
+   <div class="lamp" style="left:82.7%;top:25.7%;width:17.3%;height:24.7%"></div>
+   <div class="lamp" style="left:65.4%;top:50.4%;width:17.3%;height:24.7%"></div>
+   <div class="lamp" style="left:65.4%;top:75.1%;width:17.3%;height:24.7%"></div>
+   <div class="sub">I turn research and ideas into things people can explore.</div></div>
+  <span class="t">1 · Landing · 0–4 s</span><span class="s">waltz · 3 lamp clicks</span>
+  <figcaption>Blocks fall on the beat. On the last three beats, <b>the lights switch on</b> in Carryistic, Crossing Lives and Heat &amp; Health: hierarchy without labels. The subtitle writes itself in crayon.</figcaption></div>
+ <div><div class="frame"><img src="board/proposed-paper-cabin.webp" style="object-position:50% 60%;filter:saturate(.7) brightness(.95)"></div>
+  <span class="t">2 · The pull · 0.9 s</span><span class="s">drawer slide · guitar on the downbeat</span>
+  <figcaption>The tile lifts from its slot. The 3D set <i>is</i> the painting; the camera dollies and depth appears. It settles centre-right at 66% of screen height; the panel slides in on the left.</figcaption></div>
+ <div><div class="frame"><img src="board/act1-the-scroll.webp"></div>
+  <span class="t">3 · Act 1 · The scroll · 0–6 s</span><span class="s">paper rustle · tally ticks</span>
+  <figcaption>Paper Bob unrolls an endless strip of thumbnails across the floor and up the walls. A crayon tally on the wall counts <i>12… 41… 74</i>. He’s buried to the waist. A note glows under the door.</figcaption></div>
+ <div><div class="frame"><img src="board/act1-the-scroll.webp" style="filter:brightness(.55)"><div class="overlay-card"><div class="quote" style="font-size:24px">“there’s so many steps to go through. and i cannot choose what i wanna go through”</div><div class="small">— Carry</div></div></div>
+  <span class="t">4 · Act 2 · The note · tap</span><span class="s">music drops to guitar</span>
+  <figcaption>The visitor taps the note. Carry’s words, verbatim (with her OK). This is the evidence that changed the design.</figcaption></div>
+</div>
+<div class="row c4" style="margin-top:20px">
+ <div><div class="frame"><img src="board/proposed-paper-cabin.webp" style="object-position:55% 35%;transform:scale(1.35)"></div>
+  <span class="t">5 · Act 3 · The log was the scroll</span><span class="s">whoosh · full band on the bar line</span>
+  <figcaption>Bob rolls the scroll into a log, lifts it in his real pose from photo 76, and throws it into the hearth. The fire blooms into <b>fifteen paper rays, one per work</b>.</figcaption></div>
+ <div><div class="frame"><img src="board/carryistic-live.webp"></div>
+  <span class="t">6 · Use it</span><span class="s">one note per ray</span>
+  <figcaption>Hover a ray: it fills and names a work. Click: open <i>that work</i> on Carryistic directly. The transition explains a decision, then you use it.</figcaption></div>
+ <div class="panel"><h4>Carryistic</h4><div class="why">Carry asked for a way to choose. I replaced a 74-screen scroll with fifteen rays, one per work, so you can start anywhere.</div>
+  <div class="decision"><div><span>Noticed</span>74 flicks to reach one work on a phone</div><div><span>Changed</span>choose first, then watch</div><div><span>Whose call</span>Carry’s request · my design and build</div></div>
+  <div class="credit">Design, build and interactive rays by Bob · Art and photography by Carry</div>
+  <span class="cta">Pick a ray</span><span class="cta alt">Open Carryistic ↗</span>
+  <div style="margin-top:12px"><span class="t" style="margin:0">7 · The panel</span></div></div>
+ <div><div class="frame"><img src="board/proposed-paper-cabin.webp" style="object-position:30% 50%;transform:scale(1.6) translate(14%,0)"><div class="lens"></div></div>
+  <span class="t">8 · The photo · tap the star</span><span class="s">shutter</span>
+  <figcaption>A paper print of the moment; the cursor becomes a lens onto the real photograph (76, log overhead at sunset). Then: <b>Next lit room → Crossing Lives</b>.</figcaption></div>
+</div>
+
+<h2>5 · Phone composition (portrait)</h2>
+<div class="row c4">
+ <div class="phone"><div class="top" style="background-image:url(board/act1-the-scroll.webp);background-position:40% 60%"></div><div class="bottom"><h5>Carryistic</h5>Carry asked for a way to choose…<div style="margin-top:6px;font-weight:700">Tap the note under the door ↓</div></div></div>
+ <div class="phone"><div class="top" style="background-image:url(board/act1-the-scroll.webp);filter:brightness(.5)"></div><div class="bottom" style="background:var(--card)"><div class="quote" style="font-size:19px">“there’s so many steps to go through…”</div><div class="small">— Carry</div><div style="margin-top:8px;font-weight:700">Bottom sheet · swipe down to close</div></div></div>
+ <div class="phone"><div class="top" style="background-image:url(board/proposed-paper-cabin.webp);background-position:55% 40%;background-size:180%"></div><div class="bottom"><h5>Fifteen rays</h5><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px"><span class="cta" style="padding:4px 6px;font-size:10px;background:#c7432b">Dusk til Dawn</span><span class="cta" style="padding:4px 6px;font-size:10px;background:#d98a2b">Fly</span><span class="cta" style="padding:4px 6px;font-size:10px;background:#3b62b0">Domus Dei</span><span class="cta" style="padding:4px 6px;font-size:10px;background:#7b4fb0">Proud Daddy</span><span class="small">+11</span></div><div class="small" style="margin-top:6px">Rays also as tappable chips</div></div></div>
+ <div class="note"><b>Portrait rules</b><ul class="clean"><li>Stage = top 58–60%, framed tight on the prop or gesture that matters (the note, the hearth), not the whole room</li><li>Bob at 35–45% of the stage height</li><li>Panel below, in reading order; the evidence opens as a bottom sheet</li><li>Interactive objects also exist as buttons and chips (touch, keyboard, screen readers)</li><li>Sound starts muted; the first deliberate tap unmutes</li></ul></div>
+</div>
+
+<h2>6 · Across rooms · the red thread (one connection that pays off)</h2>
+<div class="row c2">
+ <div class="frame" style="aspect-ratio:16/10"><img src="board/live-landing.webp">
+  <svg viewBox="0 0 100 62.5" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;z-index:3"><path class="thread" vector-effect="non-scaling-stroke" d="M91.4 23.75 C 88 32, 80 34, 74 39.25 C 69 45, 79 50, 74 54.7"/></svg>
+  <div class="lamp" style="left:82.7%;top:25.7%;width:17.3%;height:24.7%"></div><div class="lamp" style="left:65.4%;top:50.4%;width:17.3%;height:24.7%"></div><div class="lamp" style="left:65.4%;top:75.1%;width:17.3%;height:24.7%"></div></div>
+ <div class="note"><b>After a visitor opens two of the three lit rooms</b>a red thread draws itself across the building between them and on to the third. Hover it:<div class="quote" style="font-size:26px;margin:10px 0">In each of these, the first view hid something. The scroll hid the choice. The policy hid the daily life. The heat hid the cold.</div>That single sentence is Bob’s angle (“question what we measure and what the viewer is asked to do”), discovered by the visitor rather than claimed. Ship one thread before any wider network.</div>
+</div>
+
+<h2>7 · Also in the vision</h2>
+<div class="row c3">
+ <div class="note"><b>Music as one score</b>Same theme, key and tempo in every room, arranged in the room’s genre. Transitions land on the beat: the drawer starts on a downbeat, the turn lands on the bar line. Opening a room brings its instrument forward over the building’s bed. Everything still reads in silence.</div>
+ <div class="note"><b>“What would you bring me?”</b>The contact card offers three paper objects: a dataset, a field archive, a creative project. Picking one opens email with that subject. It’s the call to action and a live test of the audience hypothesis.</div>
+ <div class="note"><b>Tour: 3 rooms · 90 s</b>One small button runs the three lit rooms back to back, decision beat included, and ends on the contact card. For the busy visitor; wanderers ignore it.</div>
+</div>
+
+<h2>8 · Precedents · the mechanism to learn</h2>
+<div class="row c3">
+ <div class="note"><b>Lumino City (State of Play)</b>A game shot on a real 10-foot paper-and-cardboard city. <i>Mechanism:</i> warmth comes from real material and real light, not polygon detail. Hence the paper material kit, key light and tilt-shift.</div>
+ <div class="note"><b>Bartosz Ciechanowski’s explainers</b>Every control changes exactly one variable the reader needs. <i>Mechanism:</i> interaction earns its place by explaining. Hence Act 3: the visitor flips the one variable that mattered (scroll → choose).</div>
+ <div class="note"><b>Bruno Simon’s portfolio</b>Drive a toy car through the work. <i>Mechanism:</i> play is the navigation, and a plain escape hatch is always there. Hence tour mode and the always-visible contact and CV.</div>
+</div>
+
+<h2>9 · Build first</h2>
+<div class="note" style="font-size:17px"><b style="font-size:20px">“The Turn” in the Carryistic cabin, on branch proto/the-turn</b>(1) paper-material restyle of the cabin set with a bigger stage; (2) Acts 1–3 exactly as above, with Carry’s quote after her OK and fifteen rays that deep-link to her works; (3) the panel with the What-changed card; (4) on the building: the subtitle, sound muted by default, a visible “Hi, I’m Bob”. <b style="display:inline">Test it</b> with 5 people on the live site, then the prototype. If a before/after screenshot does the job as well as the play, let the screenshot win and keep the theatre for delight.</div>
+
+</body></html>

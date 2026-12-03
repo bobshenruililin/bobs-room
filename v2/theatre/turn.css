@@ -19,6 +19,7 @@
 }
 
 #theatre-view[data-turn] .theatre-info h2 { font-size: clamp(30px, 3.2vw, 53px); }
+#theatre-view .theatre-info h2:focus:not(:focus-visible), #theatre-view .theatre-info h2[tabindex="-1"]:focus { outline: none; }
 #theatre-view[data-turn] .theatre-info .theatre-bridge { font-size: clamp(15px, 1.2vw, 18px); }
 #theatre-view[data-turn] .theatre-credit { margin-top: 16px; }
 

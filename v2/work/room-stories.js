@@ -89,26 +89,10 @@
       },
     },
     Stage:{
-      why:'Three judges ask about the things in my CV. The answers come straight from the PDF.',
-      action:'Download CV (PDF)',
-      turn:{
-        openLabel:'Begin the interview',turnLabel:'Ask the next question',useLabel:'Download CV',
-        captions:captions('The interview.','Three questions from three judges.','The judges are listening.','The CV was the scenery.','Take a copy of the CV.'),
-        questions:[
-          {prompt:'Where do you study?',answer:'BASc in Global Health and Development, HKUMed.'},
-          {prompt:'What did you research?',answer:'Analysing the relationship between extreme temperatures and cardiovascular admissions in Hong Kong using Hospital Authority data.'},
-          {prompt:'Anything else?',answer:'City Literary Awards: New Poetry Recommended Award for Temple of Cement.'},
-        ],
-        résumé:[
-          ['Education','BASc in Global Health and Development, HKUMed.'],
-          ['Research','Laidlaw undergraduate research on extreme temperatures and cardiovascular admissions.'],
-          ['Selected work','Interactive visualisations for Jamie Ko’s research through AsiaGlobal Fellows.'],
-          ['Award','City Literary Awards · Temple of Cement.'],
-        ],
-        note:'BASc in Global Health and Development, HKUMed. Laidlaw undergraduate researcher. City Literary Awards, New Poetry Recommended Award for Temple of Cement.',
-        links:[link('Say hello ↗','mailto:bobshenruililin@gmail.com')],
-        photoLabel:'See the award photograph',
-      },
+      // The accepted interview: the duck asks, Bob tap-dances, two tens go up
+      // and the goat raises the CV. One route out: the PDF.
+      why:'Three judges, one tap dance, two tens. The goat has the CV.',
+      action:'Open the CV (PDF)',
     },
     Darkroom:{
       why:'Six Flights hands you Yan’s notebook and asks you to get everyone to a rooftop screening.',

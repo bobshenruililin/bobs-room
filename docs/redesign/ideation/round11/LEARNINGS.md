@@ -87,5 +87,7 @@ The three rooms have browser checks. First-time audience review is pending.
 ## Across the building
 - **Tried:** the crane stitches the red thread after two featured rooms. The paper lift carries the visitor into the next room. The three carry pairs change their destinations. Night moves the goat, duck and statue into their own small story.
 - **Phone check:** all pairs, the comparison, the lift, night and the contact card worked in Chromium at 390 × 844.
+- **Fallback check:** every room still reached its evidence or destination at 360 × 640 with reduced motion, Data Saver and WebGL disabled. The roof showed all four contact links when opened directly.
+- **Review material:** thirty seconds of phone footage per room and three desktop angles of the cabin are in the protected review linked from draft pull request #17.
 - **Score:** the 120 BPM timings and program choices are preserved in the rearranged MIDI. The pitched tracks share the entrance’s F-major collection. Visiting rooms adds their motifs to the building’s return cue.
 - **Review still open:** the five-person phone study, performance on physical devices, Bob’s Heat & Health wording and preferred paper link. The second thread remains scheduled after launch.

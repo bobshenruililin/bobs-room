@@ -237,7 +237,6 @@
   .story-comparisons article{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;}
   .story-comparisons :is(h3,p,a){grid-column:1/-1;}
   .story-comparisons figure{grid-row:auto;}
-  #roof-contact .roof-intro{padding:8px 9px;background:#fff0cbe8;box-shadow:3px 4px 0 #33294d57;}
 }
 @media(prefers-reduced-motion:reduce){
   .roof-paper-turn[data-roof-step="build"] .roof-paper-card img{transition:none}

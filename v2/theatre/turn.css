@@ -4,11 +4,13 @@
 
 #theatre-view [hidden] { display: none !important; }
 
+/* The stage keeps a clear lane between the story on the left and the notes
+   on the right, so no card ever lies over the set. */
 #theatre-view[data-turn] .theatre-centre {
-  width: min(60vw, 1070px);
-  height: min(74dvh, 815px);
+  width: min(56vw, 1000px);
+  height: min(72dvh, 790px);
   top: 46%;
-  left: 51%;
+  left: 49.5%;
 }
 
 #theatre-view[data-turn] .theatre-info {
@@ -231,4 +233,24 @@
 
 @media (prefers-reduced-motion: reduce) {
   .turn-ray-choices a::after { transition: none; }
+}
+
+/* One screen on phones: the scene, what Bob did and one way in. The notes,
+   receipts and the decision lines wait behind “How it changed”. */
+.turn-more { display: none; }
+@media (max-width: 790px), (max-aspect-ratio: 1/1) {
+  #theatre-view[data-turn]:not([data-more]) { overflow: hidden; }
+  #theatre-view[data-turn]:not([data-more]) :is(.turn-decisions, .turn-evidence) { display: none !important; }
+  #theatre-view[data-turn] .turn-more { display: inline-block; margin-top: 12px; color: #ffd9a6; font-size: .86rem; }
+  #theatre-view[data-turn] .theatre-credit { margin-top: 10px; font-size: .74rem; line-height: 1.35; }
+  #theatre-view[data-turn] .turn-stage-copy { top: calc(min(25.5dvh, 250px) + min(26dvh, 228px) + 2px); }
+  #theatre-view[data-turn] .theatre-info { margin-top: calc(min(25.5dvh, 250px) + min(26dvh, 228px) + 74px); }
+}
+@media (max-width: 790px) and (max-height: 720px) {
+  #theatre-view[data-turn] .theatre-centre { top: 22dvh; height: 40dvh; }
+  #theatre-view[data-turn] .turn-stage-copy { top: calc(42dvh - 4px); }
+  #theatre-view[data-turn] .theatre-info { margin-top: calc(42dvh + 76px); }
+  #theatre-view[data-turn] .theatre-info h2 { font-size: 27px; }
+  #theatre-view[data-turn] .theatre-info .theatre-bridge { font-size: .84rem; line-height: 1.32; margin-top: 4px; }
+  #theatre-view[data-turn] .theatre-destination { margin-top: 8px; }
 }

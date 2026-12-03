@@ -4,7 +4,6 @@
   const photo=(id,format='jpg')=>local('../../docs/redesign/ideation/round3/frames/'+id+'.'+format);
   const evidence=file=>local('../theatre/art/evidence/'+file+'.webp');
   const crossing='https://bobshenruililin.github.io/jamie-crossing-lives-site/';
-  const crossingArchive=crossing+'review/connected-20261106/snapshot/#services';
   const heat='https://github.com/bobshenruililin/Laidlaw-Heat-Project/blob/main/';
   const diary=heat+'reports/blog/';
   const study=heat+'outputs/ShenRuililin_Laidlaw_Stage3Report.pdf';
@@ -20,21 +19,12 @@
       href:crossing+'#services',
       turn:{
         openLabel:'Open the parcel',turnLabel:'Fold the poster',
-        captions:captions('The first draft began with a policy poster.','A parcel comes through the train doors.','Jamie put daily life first.','The poster was the parcel.','Follow the everyday crossings.'),
+        captions:captions('The chapter opened with a healthcare poster.','A parcel comes through the doors.','Jamie put daily life first.','The poster was the parcel.','Follow an everyday crossing.'),
         noticed:'The services chapter opened with a healthcare programme.',
-        changed:'Start with field observations and their limits.',
+        changed:'Start with an everyday crossing from the fieldwork.',
         whoseCall:'Jamie Ko’s research and feedback. I designed and built the site.',
-        quote:'Advertising, not completed applications.',
-        quoteCredit:'Crossing Lives · Caveat on licence conversion',
-        papers:[
-          {title:'Before · Healthcare first ↗',href:crossingArchive,image:evidence('train-before')},
-          fieldPhoto('After · Licence sign ↗','train-licence'),
-          fieldPhoto('After · Parcel delivery ↗','train-parcels'),
-          {title:'Read the tuition account ↗',href:crossing+'#service-trail'},
-        ],
-        links:[link('See the 6 November version ↗',crossingArchive)],
+        papers:[fieldPhoto('Parcels at the border · field photo ↗','train-parcels')],
         photoLabel:'See the train photograph',
-        carry:{id:'parcel',label:'Carry the parcel',target:'kitchen'},
       },
     },
     Library:{
@@ -53,7 +43,7 @@
           {title:'Bob with the research poster ↗',href:photo('52'),image:photo('52')},
           {title:'Open the full poster ↗',href:heatPoster,image:evidence('heat-poster')},
         ],
-        links:[link('How a question changed ↗',diary+'week1_recalibration.md'),link('How many ways can a month be hot? ↗',diary+'week2_definitions_and_waiting.md'),link('The study design ↗',heat+'reports/laidlaw_stage3/README.md')],
+        links:[link('Read the diary entry: how a question changed ↗',diary+'week1_recalibration.md')],
       },
     },
     'Finish line':{
@@ -126,15 +116,13 @@
       reveal:'album',
       turn:{
         openLabel:'Look through the prints',turnLabel:'Pick a pose',
-        captions:captions('Bob answers the statue.','Six prints fly in.','Which pose would you try?','The visitor was the exhibit.','Spot the exchange in the photograph.'),
+        captions:captions('Bob answers the statue.','Six prints fly in.','Pick a pose to borrow.','The visitor was the exhibit.','Spot the exchange in the photograph.'),
         note:'Six photographs of Bob borrowing a pose, answering a gesture or lining himself up with something in the room.',
         useLabel:'See the six photographs',
         choices:[
+          // Three poses fit one row on a phone; the album still holds all six.
           {id:'palms',label:'Open palms',advances:true,photo:0},
-          {id:'offer',label:'Reach out',advances:true,photo:1},
           {id:'angel',label:'Offer a hand',advances:true,photo:2},
-          {id:'catch',label:'Ready to catch',advances:true,photo:3},
-          {id:'scale',label:'Match the scale',advances:true,photo:4},
           {id:'seat',label:'Take a seat',advances:true,photo:5},
         ],
       },

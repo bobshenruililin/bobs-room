@@ -30,6 +30,7 @@ export function mountTurn(view, work, {
   const rayChoices = rays.querySelector('.turn-ray-choices');
   const rayName = rays.querySelector('.turn-ray-name');
   const receipts = evidence.querySelector('.turn-receipts');
+  const more = view.querySelector('.turn-more');
   const listeners = new AbortController();
   const listen = (node,type,handler)=>node.addEventListener(type,handler,{signal:listeners.signal});
   const config = work.turn;
@@ -41,7 +42,7 @@ export function mountTurn(view, work, {
   let selectedRay;
   const shownDecision = decisions.querySelectorAll('[data-turn-copy]');
   const auto = config.auto === false || cabin ? undefined : () => advance(true);
-  const turn = createTurn({still,atEnd,onChange:render,auto});
+  const turn = createTurn({still,atEnd,onChange:render,auto,release:cabin?undefined:8});
   let started = false;
   let previous;
   turn.context = () => context;
@@ -86,7 +87,21 @@ export function mountTurn(view, work, {
       onPhase?.(phase,previous);
       previous = phase;
     }
+    more.hidden = !playable || (!config.changed && !receipts.childElementCount && !cabin);
+    more.textContent = view.dataset.more!==undefined ? 'Back to the scene' : config.changed ? 'How it changed' : 'More from this room';
     onChange();
+  }
+
+  // Phones show one screen: the scene, what Bob did and one way in.
+  // Everything else waits behind this one button.
+  function toggleMore() {
+    const open=view.dataset.more===undefined;
+    if(open)view.dataset.more='';
+    else delete view.dataset.more;
+    more.setAttribute('aria-expanded',String(open));
+    render(turn.phase());
+    if(open)(decisions.hidden?evidence:decisions).scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
+    else view.scrollTo({top:0,behavior:still?'auto':'smooth'});
   }
 
   function highlight(id, fromStage=false, replay=false) {
@@ -288,6 +303,7 @@ export function mountTurn(view, work, {
     skip.focus({preventScroll:true});
   });
   listen(skip,'click',event=>{event.preventDefault();finish();});
+  listen(more,'click',toggleMore);
   render(turn.phase());
 
   return {
@@ -303,8 +319,10 @@ export function mountTurn(view, work, {
     destroy(){
       turn.destroy();
       listeners.abort();
-      main.hidden=decisions.hidden=evidence.hidden=true;
+      main.hidden=decisions.hidden=evidence.hidden=more.hidden=true;
+      more.setAttribute('aria-expanded','false');
       delete view.dataset.turn;
+      delete view.dataset.more;
     },
   };
 }

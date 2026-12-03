@@ -61,20 +61,12 @@ export function trainStory(kit) {
     return hand;
   });
   const grid=kit.group(2.65,2.10,-2.43);
-  const shots=[
-    framed(kit,'train-licence.webp',.64,.81,-.62,.31,0,grid),
-    framed(kit,'train-parcels.webp',.68,.81,.18,.36,.01,grid),
-    kit.group(.63,-.38,.071,grid),
-  ];
-  kit.sign('TUITION',.67,.29,0,0,.055,{parent:shots[2],size:69,background:'#ede0c4'});
-  kit.sign('REPORTED',.67,.20,0,-.202,.055,{parent:shots[2],size:63,background:'#ede0c4'});
-  for(const [i,shot] of shots.entries()){
-    shot.rotation.z=(i-1)*.085;
-    kit.ball(.029,.032,.027,0,.387,.034,red,shot);
-  }
-  const caveat=kit.sign('Advertising, not completed applications.',1.60,.30,-.17,-.42,.052,{parent:grid,size:44});
-  caveat.rotation.z=-.034;
-  const tiny=kit.surfacePlane(.45,.31,-.76,-.78,.015,stock(gloss,0xffffff),grid);
+  // One real field photograph replaces the poster. The healthcare programme
+  // stays in the carriage as a small ad pinned beside it.
+  const shots=[framed(kit,'train-parcels.webp',.92,1.22,0,.06,.01,grid)];
+  shots[0].rotation.z=-.03;
+  kit.ball(.034,.036,.03,0,.68,.034,red,shots[0]);
+  const tiny=kit.surfacePlane(.42,.28,-.86,-.52,.015,stock(gloss,0xffffff),grid);
   tiny.rotation.z=.069;
   const highlight=practical(kit.group(0,1.36,-2.34),0xffbc6e,7,1.1);
   const strip=kit.group(0,3.36,-2.56);

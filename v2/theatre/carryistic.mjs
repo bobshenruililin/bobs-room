@@ -21,7 +21,10 @@ export const works = Object.freeze([
 
 export const TURN = Object.freeze({draft: 6, noteHold: 6, release: 10, end: 13.8});
 
-export function createTurn({atEnd = false, still = false, onChange, auto, now = () => performance.now()}) {
+// Rooms other than the cabin stage their turn on one continuous clock: the
+// turn picks up at second 8, exactly where the evidence pause holds, so the
+// set never jumps. The cabin keeps its accepted beat at 10.
+export function createTurn({atEnd = false, still = false, onChange, auto, release = TURN.release, now = () => performance.now()}) {
   let phase = atEnd ? 'use' : 'draft';
   let started, timer;
 
@@ -32,7 +35,7 @@ export function createTurn({atEnd = false, still = false, onChange, auto, now = 
     if (next === 'draft') timer = setTimeout(() => change('note'), still ? 900 : TURN.draft * 1000);
     if (next === 'note') timer = setTimeout(() => change('read'), TURN.noteHold * 1000);
     if (next === 'read' && auto) timer = setTimeout(auto, 6500);
-    if (next === 'throw') timer = setTimeout(() => change('use'), still ? 0 : (TURN.end - TURN.release) * 1000);
+    if (next === 'throw') timer = setTimeout(() => change('use'), still ? 0 : (TURN.end - release) * 1000);
     onChange(next);
   }
 
@@ -51,8 +54,8 @@ export function createTurn({atEnd = false, still = false, onChange, auto, now = 
   function sample(at) {
     const seconds = started === undefined ? 0 : Math.max(0, (at - started) / 1000);
     if (phase === 'draft') return {time: still ? TURN.draft - .02 : Math.min(TURN.draft - .02, seconds), moving: !still && started !== undefined};
-    if (phase === 'note') return {time: 6 + (still ? 1.6 : Math.min(1.6, seconds)), moving: !still && seconds < TURN.noteHold};
-    if (phase === 'throw') return {time: Math.min(TURN.end, TURN.release + seconds), moving: true};
+    if (phase === 'note') return {time: 6 + (still ? 2 : Math.min(2, seconds)), moving: !still && seconds < TURN.noteHold};
+    if (phase === 'throw') return {time: Math.min(TURN.end, release + seconds), moving: true};
     return {time: phase === 'use' ? TURN.end : 8, moving: false};
   }
 

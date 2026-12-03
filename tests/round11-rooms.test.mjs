@@ -24,7 +24,10 @@ test('Round 11 data keeps the thirteen destinations and the existing project ent
   }
   const {rooms,destinationFor}=context.window.BobDestinations;
   assert.equal(Object.keys(rooms).length,13);
-  assert.equal(Object.values(rooms).filter(room=>room.turn).length,12);
+  // The CV interview and Asterwind's chain tug keep their accepted performances.
+  assert.equal(Object.values(rooms).filter(room=>room.turn).length,10);
+  assert.equal(rooms.Stage.turn,undefined);
+  assert.equal(rooms.Gym.turn,undefined);
   assert.equal(new URL(destinationFor('Train')).hash,'#services');
   assert.equal(new URL(destinationFor('Finish line')).hash,'#journey');
   assert.equal(new URL(destinationFor('Reading room')).hash,'#compare');

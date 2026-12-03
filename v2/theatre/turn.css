@@ -121,7 +121,7 @@
 .turn-rays { margin: 12px 0; }
 .turn-rays h3 { font: 600 1.3rem/1.2 'Abril Fatface', Georgia, serif; margin-bottom: 4px; }
 .turn-ray-choices { display: grid; grid-template-columns: repeat(5, minmax(36px, 1fr)); }
-.turn-ray-choices a { min-width: 0; min-height: 44px; display: grid; place-items: center; }
+.turn-ray-choices a { min-width: 0; min-height: 44px; display: grid; position: relative; place-items: center; }
 .turn-ray-choices a span { display: none; }
 .turn-ray-choices a:focus-visible { outline-offset: -2px !important; }
 .turn-ray-choices a::after {
@@ -134,7 +134,11 @@
   box-shadow: inset 0 -3px 0 #28141d43;
   transition: transform .15s ease;
 }
-.turn-ray-choices a:is(:hover,:focus-visible)::after { transform: translateY(-3px) rotate(-5deg); }
+.turn-ray-choices a:is(:hover,:focus-visible,[data-armed])::after { transform: translateY(-3px) rotate(-5deg); }
+.turn-ray-choices a[data-armed]::after { box-shadow: 0 0 0 3px #fff5d7, 0 0 14px var(--ray); }
+.turn-ray-choices a[data-armed] span::after { content: ' · open ↗'; color: #ffd79a; }
+.turn-ray-choices a::before { content: attr(data-key); position: absolute; translate: 15px -14px; font: 700 9px/1 ui-monospace, monospace; color: #f8dcad; opacity: 0; }
+@media (hover: hover) and (pointer: fine) { #theatre-view[data-turn="use"] .turn-ray-choices a::before { opacity: .55; } }
 .turn-ray-name { min-height: 2.7em; color: #f6ddbc; font-size: .79rem; }
 .turn-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .turn-comparison a { flex-direction: column; font-size: .72rem; text-decoration: none; white-space: nowrap; }
@@ -212,21 +216,16 @@
   }
   #theatre-view[data-turn="use"] .turn-evidence { display: flex; flex-direction: column; }
   #theatre-view[data-turn="use"] .turn-rays { order: -1; }
-  #theatre-view[data-turn="read"] .turn-evidence { position: absolute; top: max(24%, 112px); right: 12px; width: min(55vw, 250px); margin: 0; pointer-events: none; }
-  #theatre-view[data-turn="read"] .turn-note { opacity: .98; rotate: 2deg; }
-  #theatre-view[data-turn="read"]:is([data-room="train"],[data-room="library"]) .turn-evidence { top: max(35%, 185px); }
-  #theatre-view[data-turn="read"]:is([data-room="train"],[data-room="library"]) .turn-note { padding: 8px 10px; }
-  #theatre-view[data-turn="read"]:is([data-room="train"],[data-room="library"]) .turn-note blockquote { font-size: .85rem; }
+  #theatre-view[data-turn="read"] .turn-note { rotate: -1deg; }
   #theatre-view[data-turn="read"]:has(.turn-choices:not([hidden])) .theatre-info { margin-top: clamp(490px, 66dvh, 584px); }
   #theatre-view[data-turn="throw"] .turn-note { display: none; }
   .turn-ray-choices { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 10px; }
   .turn-ray-choices a { display: flex; gap: 7px; color: #f6e5cb; font-size: .81rem; text-decoration: none; }
   .turn-ray-choices a::after { order: -1; flex: 0 0 18px; height: 19px; }
   .turn-ray-choices a span { display: inline; }
-  .turn-ray-name { display: none; }
-  .turn-note blockquote { font-size: 18px; }
+  .turn-ray-name { min-height: 0; margin-top: 6px; font-size: .78rem; }
+  .turn-note blockquote { font-size: 17px; }
   .turn-comparison { max-width: 400px; }
-  #theatre-view[data-turn] .theatre-pin[data-ray] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

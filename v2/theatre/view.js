@@ -70,38 +70,60 @@
     const gain=audio.createGain();
     const pitch=[0,2,3,5,7,8,10][index%7]+Math.floor(index/7)*12;
     const now=audio.currentTime;
+    const shimmer=audio.createOscillator();
+    const shimmerGain=audio.createGain();
     voice.type='sine';
+    shimmer.type='triangle';
     voice.frequency.value=261.63*2**(pitch/12);
+    shimmer.frequency.value=voice.frequency.value*2;
+    shimmerGain.gain.value=.22;
     voice.connect(gain);
+    shimmer.connect(shimmerGain);
+    shimmerGain.connect(gain);
     gain.connect(audio.destination);
     gain.gain.setValueAtTime(.0001,now);
-    gain.gain.exponentialRampToValueAtTime(.055,now+.028);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+.48);
+    gain.gain.exponentialRampToValueAtTime(.075,now+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+.9);
     record.voices.add(voice);
-    voice.onended=()=>{record.voices.delete(voice);voice.disconnect();gain.disconnect();};
+    voice.onended=()=>{record.voices.delete(voice);voice.disconnect();shimmer.disconnect();shimmerGain.disconnect();gain.disconnect();};
     voice.start(now);
-    voice.stop(now+.49);
+    shimmer.start(now);
+    voice.stop(now+.92);
+    shimmer.stop(now+.92);
   }
 
   function stopRay() {
     if (!rayTrack) return;
     clearTimeout(rayTrack.timer);
-    rayTrack.player.pause();
+    rayTrack.player?.pause();
     rayTrack = null;
   }
 
+  // Every ray answers at once with its note. Resting on a ray for a moment
+  // lets Carry's real track for that work fade in underneath.
   function previewRay(record, id, index) {
     stopRay();
-    if (!id || !window.BobScore.isEnabled() || document.hidden) return;
-    const player = new Audio('https://carryistic.vercel.app/sound/track-'+id+'.mp3');
-    player.volume = .18;
-    const track = {player, timer:setTimeout(stopRay,1900)};
+    if (!id) return;
+    unlockSound();
+    raySound(record,index);
+    if (!window.BobScore.isEnabled() || document.hidden) return;
+    const track = {player:null, timer:setTimeout(()=>{
+      if (rayTrack!==track || visit!==record) return;
+      const player = new Audio('https://carryistic.vercel.app/sound/track-'+id+'.mp3');
+      player.volume = 0;
+      track.player = player;
+      player.play().then(()=>{
+        const begin=performance.now();
+        const fade=()=>{
+          if(rayTrack!==track) return;
+          player.volume=Math.min(.2,(performance.now()-begin)/1800*.2);
+          if(player.volume<.2) requestAnimationFrame(fade);
+        };
+        fade();
+        track.timer=setTimeout(stopRay,4200);
+      }).catch(()=>{});
+    },700)};
     rayTrack = track;
-    player.play().catch(()=>{
-      if (rayTrack !== track) return;
-      stopRay();
-      raySound(record,index);
-    });
   }
 
   function imageOfTile(tile, rect) {
@@ -187,6 +209,12 @@
     const action = record.description?.actions[name];
     if (visit!==record || record.closing || !action) return;
     view.dataset.playedProp=name;
+    if (action.ray && trigger?.dataset.touch==='true' && record.inspected!==name) {
+      // On a phone the first tap plays the ray; the second opens the work.
+      record.inspect(name,trigger.title,true);
+      record.game?.hover(name);
+      return;
+    }
     if (action.type==='close-room') { record.requestClose(); return; }
     if (action.type==='read-note') { record.turn?.read(); return; }
     if (action.type==='throw-log' || action.type==='make-turn') { record.turn?.advance(); return; }
@@ -342,7 +370,8 @@
           followingLink(record);
           location.assign(link);
         },
-        onRay(id){
+        onRay(id,replay){
+          if(replay && record.inspected==='ray-'+id){previewRay(record,id,module.turnNoteIndex(id));return;}
           record.inspect(id?'ray-'+id:null);
           record.game?.hover(id?'ray-'+id:null);
         },
@@ -427,8 +456,9 @@
         if(action.ray){
           pin.dataset.ray='';
           pin.tabIndex=-1;
-          pin.onpointerenter=()=>record.inspect(prop.id,prop.label,true);
-          pin.onpointerleave=()=>record.inspect(null,null,true);
+          pin.onpointerdown=event=>{pin.dataset.touch=String(event.pointerType==='touch');};
+          pin.onpointerenter=event=>{if(event.pointerType!=='touch')record.inspect(prop.id,prop.label,true);};
+          pin.onpointerleave=event=>{if(event.pointerType!=='touch')record.inspect(null,null,true);};
         }
         pin.hidden=true;
         if(['print','album','atlas','lens'].includes(action.type)){

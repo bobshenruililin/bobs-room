@@ -89,10 +89,13 @@ export function mountTurn(view, work, {
     onChange();
   }
 
-  function highlight(id, fromStage=false) {
+  function highlight(id, fromStage=false, replay=false) {
     const work=works.find(entry=>entry.id===id);
     if(work)selectedRay=work;
-    rayName.textContent=work?.title || 'Choose a colour to open a work.';
+    if(replay){window.BobScore?.gesture?.();onRay(id,true);}
+    rayName.textContent=work?.title || (matchMedia('(hover: hover) and (pointer: fine)').matches
+      ? 'Play the colours: hover, or keys 1–0 and Q–T. Click to open a work.'
+      : 'Tap a colour to hear it. Tap again to open the work.');
     if(!fromStage)onRay(id);
   }
 
@@ -228,17 +231,28 @@ export function mountTurn(view, work, {
     receipts.append(carry);
   }
 
-  rayChoices.replaceChildren(...(cabin?works.map(({id,title,color,href})=>{
+  rayChoices.replaceChildren(...(cabin?works.map(({id,title,color,href},index)=>{
     const chip=makeLink(title,href);
+    chip.dataset.key='1234567890QWERT'[index];
     chip.style.setProperty('--ray',color);
     chip.title=title;
     chip.setAttribute('aria-label',title+' on Carryistic');
-    listen(chip,'pointerenter',()=>highlight(id));
-    listen(chip,'pointerleave',()=>highlight(null));
+    let touched=false;
+    listen(chip,'pointerdown',event=>{touched=event.pointerType==='touch';});
+    listen(chip,'pointerenter',event=>{if(event.pointerType!=='touch')highlight(id);});
+    listen(chip,'pointerleave',event=>{if(event.pointerType!=='touch')highlight(null);});
     listen(chip,'focus',()=>highlight(id));
-    listen(chip,'blur',()=>highlight(null));
+    listen(chip,'click',event=>{
+      // A tap plays the ray first, so a phone can be played like the laptop.
+      if(!touched || selectedRay?.id===id && 'armed' in chip.dataset)return;
+      event.preventDefault();
+      for(const other of rayChoices.children)delete other.dataset.armed;
+      chip.dataset.armed='';
+      highlight(id,true,true);
+    });
     return chip;
   }):[]));
+  if(cabin){highlight(null,true);selectedRay=undefined;}
   choices.replaceChildren(...options.map(option=>button(option.label,()=>choose(option))));
   if(config.useOptions){
     for(const [i,label] of config.useOptions.entries()){
@@ -248,6 +262,18 @@ export function mountTurn(view, work, {
     }
   }
 
+  const keys='1234567890qwert';
+  if(cabin)listen(view,'keydown',event=>{
+    if(turn.phase()!=='use' || event.ctrlKey || event.metaKey || event.altKey || event.repeat)return;
+    if(event.target.closest?.('input,textarea'))return;
+    const index=keys.indexOf(event.key.toLowerCase());
+    if(index<0)return;
+    event.preventDefault();
+    const chip=rayChoices.children[index];
+    if(!chip)return;
+    if(document.activeElement===chip)highlight(works[index].id,true,true);
+    else{window.BobScore?.gesture?.();chip.focus({preventScroll:true});}
+  });
   listen(action,'click',()=>{
     if(read() || advance())return;
     if(turn.phase()==='use'){

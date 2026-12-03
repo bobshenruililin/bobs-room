@@ -4,6 +4,8 @@
 
 **About the experiment (rounds 7–9):** it already found the right instinct. The Darkroom holds on Bob’s photo with one sentence about the chair-carrying decision in Yan’s notebook, and the Reading room lands on the poster’s real comparison. This round takes that instinct (one decision, in Bob’s voice) and makes it the *plot* of the room instead of a caption after the film.
 
+**Implementation spec for every surface: [BUILD.md](BUILD.md).**
+
 **The one-sentence verdict:** the building is charming and the room copy is honest, but the site shows Bob’s *outcomes* and hides his *thinking*. The rooms should stage the moment he changed his mind, and the 3D should look like the paper world it came from.
 
 ---

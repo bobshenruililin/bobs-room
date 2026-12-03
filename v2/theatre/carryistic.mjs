@@ -21,7 +21,7 @@ export const works = Object.freeze([
 
 export const TURN = Object.freeze({draft: 6, noteHold: 6, release: 10, end: 13.8});
 
-export function createTurn({atEnd = false, still = false, onChange, now = () => performance.now()}) {
+export function createTurn({atEnd = false, still = false, onChange, auto, now = () => performance.now()}) {
   let phase = atEnd ? 'use' : 'draft';
   let started, timer;
 
@@ -31,6 +31,7 @@ export function createTurn({atEnd = false, still = false, onChange, now = () => 
     started = now();
     if (next === 'draft') timer = setTimeout(() => change('note'), still ? 900 : TURN.draft * 1000);
     if (next === 'note') timer = setTimeout(() => change('read'), TURN.noteHold * 1000);
+    if (next === 'read' && auto) timer = setTimeout(auto, 6500);
     if (next === 'throw') timer = setTimeout(() => change('use'), still ? 0 : (TURN.end - TURN.release) * 1000);
     onChange(next);
   }

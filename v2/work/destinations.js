@@ -107,6 +107,10 @@
     },
   };
 
+  for(const name of ['Train','Library','Finish line']){
+    Object.assign(rooms[name],window.BobRoomStories?.[name]);
+  }
+
   window.BobDestinations = {
     rooms,
     contactURL,

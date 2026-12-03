@@ -11,6 +11,8 @@ const door = (enter, href) => ({type:'door', enter, href});
 
 export const carryisticTurn = {
   title:'The Turn', duration:TURN.end, accent:'#ffce8c', backdrop:'#362321', make:cabinTurn,
+  mobileReach:1.48,
+  camera:{draft:[.86,0,1],note:[-1.13,0,1],read:[-.52,0,1],throw:[-.58,0,1],use:[-.58,0,.88]},
   lines:[[0,'Carry’s first portfolio was one long scroll.','pages'],[1.84,'Carry’s first portfolio was one long scroll.','tally'],[3.86,'Carry’s first portfolio was one long scroll.','tally'],[6,'A note slides under the door.','pages'],[8,'Carry wanted a way to choose.','cabin-note'],[10,'The scroll rolls up into a log.','pages'],[11.36,'Bob throws the log into the hearth.','throw'],[12.44,'One ray for each of Carry’s fifteen works.','turn']],
   actions:{
     photo:{...print('76.jpg','At sunset, Bob lifts a log over his head.'), type:'lens'},
@@ -20,6 +22,33 @@ export const carryisticTurn = {
     handle:{type:'close-room'},
     ...Object.fromEntries(works.map(({id,href})=>['ray-'+id,{type:'link',href,ray:true}]))
   }
+};
+
+const read = {type:'read-note'};
+const change = {type:'make-turn'};
+const after = (href) => ({type:'link',phase:'use',href});
+const cues = (draft,note,turn,use='spark') => [[0,'',draft],[6,'',note],[10,'',turn],[12.64,'',use]];
+
+export const turnPlays = {
+  cabin:carryisticTurn,
+  train:{
+    title:'The poster was the parcel',accent:'#ffdcab',backdrop:'#292e42',duration:TURN.end,make:train,
+    camera:{draft:[-.38,.09,1],note:[.22,0,.97],read:[0,0,.95],throw:[0,0,.91],use:[-.55,.02,.93]},
+    lines:cues('bite','spark','rails','pages'),
+    actions:{parcel:read,poster:change,doors:after(),apple:{type:'performance'},photo:print('screen/63.jpg','Bob holds an apple beside the red rail of a train.')},
+  },
+  library:{
+    title:'The thermometer was a calendar',accent:'#ffce93',backdrop:'#3c302e',duration:TURN.end,make:library,
+    camera:{draft:[.20,0,1.06],note:[-.22,.04,1.01],read:[-.38,.02,1],throw:[-.16,.18,.93,.11],use:[-.13,.24,.95,.14]},
+    lines:cues('pages','spark','pages','spark'),
+    actions:{diary:read,thermometer:change,photo:print('screen/52.jpg','Bob stands with his Heat & Health poster.')},
+  },
+  finish:{
+    title:'The tape was yarn',accent:'#ffdfa2',backdrop:'#243c49',duration:TURN.end,make:finish,dragProp:'yarn',
+    camera:{draft:[.25,0,1.03],note:[.32,0,1.02],read:[-.33,0,.93],throw:[-.23,.14,.92],use:[-.48,.09,.95]},
+    lines:cues('pages','tally','pages','spark'),
+    actions:{tape:read,yarn:change,pip:after(),photo:print('21.jpg','Bob holds a medal and a bright cardboard heart after the race.')},
+  },
 };
 
 // Each marked prop either reveals something or has a destination.

@@ -204,6 +204,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
   <div class="turn-stage-copy" tabindex="-1" hidden>
     <p class="theatre-caption" aria-live="polite"></p>
     <button class="turn-play" type="button" hidden></button>
+    <div class="turn-choices" hidden></div>
     <button class="turn-replay turn-text-link" type="button" hidden>Replay the scene</button>
     <a class="turn-skip" href="#turn-rays">Skip to the rays</a>
   </div>
@@ -224,21 +225,14 @@ body.open #hello{right:12px;top:12px;font-size:11px}
   <aside class="turn-evidence" aria-label="Carryistic evidence and works" hidden>
     <div class="turn-note" hidden tabindex="-1">
       <blockquote></blockquote>
-      <p>Carry · Shared with permission</p>
+      <p data-turn-note-credit></p>
     </div>
     <nav id="turn-rays" class="turn-rays" aria-labelledby="turn-rays-title" hidden>
       <h3 id="turn-rays-title" tabindex="-1">Pick a ray</h3>
       <div class="turn-ray-choices"></div>
       <p class="turn-ray-name" aria-hidden="true">Choose a colour to open a work.</p>
     </nav>
-    <div class="turn-receipts" hidden>
-      <div class="turn-comparison">
-        <a data-turn-receipt="before"><img alt="" width="216" height="136"><span>Before · Scroll ↗</span></a>
-        <a data-turn-receipt="after"><img alt="" width="216" height="136"><span>After · Rays ↗</span></a>
-      </div>
-      <a class="turn-text-link" data-turn-alternatives>See the alternatives ↗</a>
-      <button class="turn-text-link" type="button" data-turn-photo>Reveal the sunset photo</button>
-    </div>
+    <div class="turn-receipts" hidden></div>
   </aside>
   <div class="theatre-markers"></div>
   <dialog id="theatre-reveal" class="theatre-reveal">
@@ -248,6 +242,7 @@ body.open #hello{right:12px;top:12px;font-size:11px}
     </div>
   </dialog>
 </dialog>
+<script src="../../../../v2/work/room-stories.js"></script>
 <script src="../../../../v2/work/destinations.js"></script>
 <script src="room-films.js"></script>
 <script src="../../../../v2/door.js"></script>

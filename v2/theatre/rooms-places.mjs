@@ -1,6 +1,7 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, lamp, table, shelves, hingedBook } from './scenery.mjs';
 import { trainEntrance } from './train-entrance.mjs';
+import { libraryStory, trainStory } from './story-acts.mjs';
 import { buildDuoji } from './duoji.mjs';
 
 const metal = kit => kit.surface(0xa78a6a,'',.42);
@@ -167,7 +168,9 @@ export function train(kit) {
     const bench=kit.group(side*2.96,FLOOR,-1.57);
     bench.rotation.y=-side*.27;
     kit.block(2.18,.178,.77,0,.47,0,silver,bench,.042);
-    kit.block(2.21,.55,.15,0,.76,-.38,silver,bench,.035);
+    const benchBack=kit.story?kit.surface(0x466b9a):silver;
+    kit.block(2.21,.55,.15,0,.76,-.38,benchBack,bench,.035);
+    if(kit.story)kit.block(2.05,.050,.697,0,.58,.006,benchBack,bench,.012);
     kit.block(2.10,.049,.042,0,.472,.393,graphite,bench,.011);
     for(const p of [-.52,0,.52]) kit.block(.014,.50,.017,p,.77,-.294,graphite,bench);
     for(const p of [-.82,.82]) kit.block(.091,.40,.63,p,.237,.014,graphite,bench,.016);
@@ -201,6 +204,7 @@ export function train(kit) {
   const gate=kit.prop('doors','Enter Crossing Lives',kit.group(0,FLOOR,-2.64),.64,'drawer',[3.49,2.68,.52],[0,1.25,-.04]);
 
   const bob=kit.sprite('train-bob',2.52,-1.07,FLOOR,1.02);
+  if(kit.story && !kit.roomEntrances)bob.scale.setScalar(1.13);
   const photoRail=kit.group(-2.26,2.63,-2.36);
   kit.photo(photoRail,'See the photograph by the red handrail',[.40,.78,.40],[-.10,-.04,.04]);
   const pose=munchPose(kit,bob,bob.children[0]);
@@ -213,6 +217,7 @@ export function train(kit) {
   const stationLight=new Three.PointLight(0xffdbab,0,6,1.9);
   stationLight.position.set(0,2.3,-2.58);
   kit.root.add(stationLight);
+  const playTurn=kit.story?trainStory(kit):null;
   if(kit.roomEntrances){
     const scenery=kit.root.children.slice();
     const interior=kit.group();
@@ -220,11 +225,12 @@ export function train(kit) {
     kit.entrance=trainEntrance(kit,interior);
   }
 
-  return (t,fx)=>{
-    const brake=smooth(2.29,3.76,t);
-    const open=smooth(3.65,4.91,t);
+  return (t,fx,still)=>{
+    const voyage=playTurn?.(t,still);
+    const brake=voyage?voyage.arrived*(1-voyage.crossing):smooth(2.29,3.76,t);
+    const open=voyage?.open??smooth(3.65,4.91,t);
     platform.visible=t>=1.98;
-    platform.position.x=7.85*(1-brake);
+    platform.position.x=7.85*(1-brake)-(voyage?.crossing??0)*3.7;
     viewFromWindow.position.x=.33*(1-brake)*Math.sin(t*2.08);
     lineDisplay(brake>.91 ? 1 : 0);
 
@@ -380,7 +386,9 @@ export function library(kit) {
   const column=kit.round(.033,.79,0,-.38,.12,kit.surface(0xad664f),scale,.034);
   kit.ball(.112,.11,.096,0,-.48,.095,kit.surface(0xb56544),scale);
   const bob=kit.sprite('p52',2.56,-1.0,FLOOR,.74);
-  return(t,fx)=>{
+  if(kit.story && !kit.roomEntrances)bob.scale.setScalar(1.12);
+  const playTurn=kit.story?libraryStory(kit,{desk,bob,shade,sun,scale}):null;
+  return(t,fx,still)=>{
     const hot=pulse(.9,3.75,5.31,7.47,t);
     const fanning=fx('photo',-1)<0 ? fan(t) : 0;
     sun.position.x=-1.27+2.67*smooth(.40,5.5,t);
@@ -392,6 +400,7 @@ export function library(kit) {
     book.rotation.set(.83*fanning+.19*fanning*Math.sin(t*10),.22*fanning,-.13*fanning);
     book.position.y=.99+fanning*.70;
     book.position.x=.41-fanning*.76;
+    playTurn?.(t,still);
   };
 }
 

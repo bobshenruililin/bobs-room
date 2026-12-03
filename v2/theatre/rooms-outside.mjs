@@ -1,5 +1,6 @@
 import { Three, FLOOR, smooth, pulse, beat } from './kit.mjs';
 import { shell, rail, chair, table } from './scenery.mjs';
+import { finishStory } from './story-acts.mjs';
 import { drawTravelMap, loadMap } from '../../travel.mjs';
 
 const baseWood = kit => kit.surface(0xa78463,'walnut');
@@ -181,6 +182,7 @@ export function finish(kit) {
     kit.ring(.165,.018,3.44,FLOOR+.874,z,kit.surface(0xd9c6a0)).rotation.x=-Math.PI/2;
     cup.rotation.y=z;
   }
+  const playTurn=kit.story?finishStory(kit,{runner,heart,pip,track,tapes,droplets,cloud}):null;
   if(kit.roomEntrances){
     const fast=sprinter(kit,[0xc46356,0x54465d,0xb78265,0xeee2c5]);
     const next=sprinter(kit,[0x5d908e,0x454754,0xbb8d65,0xeee1bd]);
@@ -201,7 +203,8 @@ export function finish(kit) {
       }
     };
   }
-  return t=>{
+  return (t,fx,still)=>{
+    if(playTurn){playTurn(t,still);return;}
     const finish=smooth(.16,3.55,t);
     const splash=pulse(2.95,3.33,5.68,6.65,t);
     runner.visible=t<3.83;heart.visible=t>=3.83;

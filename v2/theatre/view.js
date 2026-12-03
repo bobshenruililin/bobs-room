@@ -187,7 +187,8 @@
     view.dataset.playedProp=name;
     if (action.type==='close-room') { record.requestClose(); return; }
     if (action.type==='read-note') { record.turn?.read(); return; }
-    if (action.type==='throw-log') { record.turn?.throwLog(); return; }
+    if (action.type==='throw-log' || action.type==='make-turn') { record.turn?.advance(); return; }
+    if (action.type==='choice') { record.turn?.choose(action.index); return; }
     if (action.type==='lens' && record.openPhoto) { record.openPhoto(trigger); return; }
     if (action.type==='link' || (action.type==='door' && trigger.dataset.enter==='true')) {
       followingLink(record);
@@ -221,6 +222,7 @@
     const previousRect=normalized(tile?.getBoundingClientRect());
     const record={id,source,link,voices:new Set(),hotspots:new Map(),requestClose,fromURL,started:false,closing:false};
     visit=record;
+    view.dataset.room=id;
     markers.replaceChildren();
     delete view.dataset.playedProp;
     caption.textContent='';
@@ -269,7 +271,7 @@
 
     const turnReady = work.turn ? (turnModule ||= import(new URL('turn-view.mjs',base))).then(module=>{
       if(visit!==record || record.closing) return;
-      record.trackTurn=module.trackTurn;
+      record.trackTurn=name=>module.trackTurn(name,id);
       const tip=document.createElement('span');
       tip.className='turn-tip';
       tip.hidden=true;
@@ -291,18 +293,49 @@
       record.openPhoto=trigger=>import(new URL('reveals.mjs',base)).then(panel=>{
         if(visit!==record || record.closing) return;
         reveals ||= panel.mountReveals(view);
-        reveals.show({
+        const photo=id==='cabin'?{
           type:'lens',
           src:new URL('../../docs/redesign/ideation/round3/frames/76.jpg', base).href,
           paper:new URL('../../docs/redesign/ideation/round3/figures/p76.webp', base).href,
           alt:'At sunset, Bob lifts a log over his head.',
-        },trigger);
+        }:record.description?.actions.photo;
+        if(photo)reveals.show(photo,trigger,link);
       }).catch(()=>{});
       record.turn=module.mountTurn(view,work,{
+        id,
         still:reduced.matches,
         atEnd:reduced.matches || new URLSearchParams(location.search).get('act')==='use',
         onChange:()=>record.game?.refresh(),
         onPhoto:record.openPhoto,
+        onPhase:(phase,previous)=>window.BobBuilding?.phase(id,phase,previous),
+        onChoice:choice=>{
+          if(id==='gym' && choice?.id==='help'){
+            record.game?.pullBack();
+            window.BobBuilding?.answer();
+          }
+        },
+        onUse(kind,value,trigger){
+          if(kind==='carry'){
+            window.BobBuilding?.carry(value);
+            record.requestClose();
+            return;
+          }
+          if(id==='gallery'){
+            const selected=record.turn.story.context().choice?.photo;
+            reveals?.show({type:'album',selected},trigger);
+            return;
+          }
+          if(id==='balcony'){
+            reveals?.show({type:'atlas'},trigger);
+            return;
+          }
+          if(id==='kitchen'){
+            location.href='mailto:bobshenruililin@gmail.com?subject=Save%20me%20a%20taste';
+            return;
+          }
+          followingLink(record);
+          location.assign(link);
+        },
         onRay(id){
           record.inspect(id?'ray-'+id:null);
           record.game?.hover(id?'ray-'+id:null);
@@ -322,7 +355,7 @@
       view.dataset.phase='still';
       markers.replaceChildren();
       const slide = space.querySelector('img');
-      const plate=record.turn?'round10/board/proposed-paper-cabin.webp':'round7/'+(id==='gallery'?'gallery':'doors/'+id)+'/wide.jpg';
+      const plate=record.turn && id==='cabin'?'round10/board/proposed-paper-cabin.webp':'round7/'+(id==='gallery'?'gallery':'doors/'+id)+'/wide.jpg';
       slide.src=new URL('../../docs/redesign/ideation/'+plate,base);
       slide.alt='Illustration from the '+work.title+' room';
       slide.hidden=false;
@@ -331,7 +364,7 @@
 
     Promise.all([prepare(),face,turnReady]).then(([module,front])=>{
       if(visit!==record || record.closing) return;
-      const description=record.turn?module.carryisticTurn:module.plays[id];
+      const description=(record.turn && module.turnPlays[id]) || module.plays[id];
       if(!description){fallback();return;}
       view.style.setProperty('--room-accent',description.accent);
       view.style.setProperty('--room-backdrop',description.backdrop);

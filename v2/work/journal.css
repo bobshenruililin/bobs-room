@@ -29,3 +29,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #885148;outline-offset:4p
 .journal-photos figcaption{padding:9px 2px 3px;font-weight:700}
 .journal footer{margin-top:2.25rem;display:flex;gap:1.1rem;flex-wrap:wrap}
 .journal a[href*=".pdf"],.journal footer a{min-height:44px;display:inline-flex;align-items:center}
+.journal-decision-list{display:grid;gap:18px}
+.journal-decision{background:#fff2d8;padding:14px;box-shadow:3px 5px 0 #80624b48;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center}
+.journal-step{margin:0;grid-column:1/-1;font-weight:800;color:#824739;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem}
+.journal-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.journal-pair figure{margin:0}
+.journal-pair img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid #ead2a8}
+.journal-pair figcaption{font-size:.8rem;font-weight:750;padding-top:4px}
+.journal-decision dl{margin:0}
+.journal-decision dt{font-weight:800;color:#824739}
+.journal-decision dd{margin:.15em 0 .7em}
+@media (max-width:640px){.journal-decision{grid-template-columns:1fr}}

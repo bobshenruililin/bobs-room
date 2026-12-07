@@ -1,0 +1,33 @@
+[
+  {
+    "id": "avanis-ai-ml",
+    "company": "Avanis AI",
+    "title": "AI/ML Engineering Intern",
+    "locations": [
+      "Hong Kong"
+    ],
+    "category": "Engineering",
+    "employment": "Internship",
+    "work_mode": "Hybrid · HKUST",
+    "duration_months": 3,
+    "duration_text": "3–6 months",
+    "days_per_week": null,
+    "hours_text": "About 10–20 hours / week · at least one in-person meeting per week",
+    "cohort": [],
+    "eligibility": "Students or recent graduates with hands-on LLM work, strong Python and experience with PyTorch or Hugging Face.",
+    "salary_text": "Current students: first 8 weeks unpaid, then paid. Pay rate and recent-graduate terms are not specified on the current page.",
+    "summary": "Build AI pipelines for financial documents.",
+    "source_url": "https://www.avanisai.com/careers",
+    "source_type": "Employer",
+    "checked_on": "2026-12-07",
+    "status": "closed",
+    "verification": "page_read",
+    "caveat": "Employer careers page explicitly says the AI/ML Engineering Intern role is closed and no longer accepting applications.",
+    "evidence_note": "Employer page read 7 Dec 2026 and explicitly marked this role closed. Removed from the active collection.",
+    "source_id": "employer-1",
+    "source_published_at": null,
+    "source_updated_at": null,
+    "last_fetched_at": null,
+    "closed_checked_on": "2026-12-07"
+  }
+]

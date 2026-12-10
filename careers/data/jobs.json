@@ -307,6 +307,21 @@
       "last_attempt_at": null,
       "last_success_at": null,
       "result_count": null
+    },
+    {
+      "id": "employer-hku-aimed",
+      "name": "HKU AIMed Laboratory",
+      "company": "The University of Hong Kong",
+      "type": "Employer",
+      "url": "https://aimed.hku.hk/opportunity",
+      "note": "Official laboratory opportunity page reviewed 10 Dec 2026. It advertises voluntary summer and winter research internships for local undergraduates in medical AI projects; exact hours, duration, selection timing and available places are not stated.",
+      "checked_on": "2026-12-10",
+      "coverage": "Undergraduate internship section and application route; not an exhaustive laboratory opportunity scan",
+      "collection_status": "partial",
+      "collection_complete": false,
+      "last_attempt_at": null,
+      "last_success_at": null,
+      "result_count": null
     }
   ],
   "jobs": [
@@ -402,6 +417,37 @@
       "source_updated_at": null,
       "last_fetched_at": null,
       "hours_text": "Full-time or part-time · exact minimum hours not stated"
+    },
+    {
+      "id": "hku-aimed-undergraduate-research-intern",
+      "company": "The University of Hong Kong",
+      "title": "AIMed Undergraduate Research Intern — AI and Digital Health",
+      "locations": [
+        "Hong Kong"
+      ],
+      "category": "Research",
+      "employment": "Voluntary Internship",
+      "work_mode": "Not specified",
+      "duration_months": null,
+      "days_per_week": null,
+      "cohort": [],
+      "eligibility": "Local undergraduate students seeking research experience. The laboratory highlights medical big data, AI, digital health, computer vision, large language models, distributed systems, medical databases, surgical robotics and vision navigation; project-specific technical requirements are not stated.",
+      "salary_text": "Voluntary; no stipend or pay stated.",
+      "summary": "Join an HKUMed research project such as Spine Nurse-GPT or Spine ScolioVis, working on health-focused LLM applications, databases, front ends or AI-assisted scoliosis detection and monitoring.",
+      "source_url": "https://aimed.hku.hk/opportunity",
+      "source_type": "Employer",
+      "checked_on": "2026-12-10",
+      "status": "listed",
+      "caveat": "The official page advertises summer and winter vacation internships and provides an application form, but is undated. Exact minimum hours, duration, start date, deadline and confirmed unfilled places are not stated; verify these before committing.",
+      "evidence_note": "Official HKU AIMed opportunity page read 10 Dec 2026; the undergraduate section describes voluntary internship projects and links an application form.",
+      "intake_text": "Summer or winter vacation",
+      "verification": "page_read",
+      "duration_text": "Summer or winter vacation · exact length not stated",
+      "source_id": "employer-hku-aimed",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "last_fetched_at": null,
+      "hours_text": "Exact minimum hours not stated"
     },
     {
       "id": "hkstp-summer-internship-2027",

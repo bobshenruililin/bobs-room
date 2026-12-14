@@ -30,7 +30,8 @@ class DataToolsTest(unittest.TestCase):
         self.assertTrue(any('graduation years' in x for x in validator.validate(self.data)))
 
     def test_indexed_evidence_cannot_be_marked_reviewed(self):
-        self.data['jobs'][0]['verification'] = 'indexed_only'
+        job = next(job for job in self.data['jobs'] if job['status'] == 'listed')
+        job['verification'] = 'indexed_only'
         self.assertTrue(any('page_read' in x for x in validator.validate(self.data)))
 
     def test_page_fingerprint_ignores_scripts_and_spacing(self):
